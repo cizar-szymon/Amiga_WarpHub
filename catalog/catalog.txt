@@ -20,16 +20,16 @@ REQ de AmiSSL 5 (WarpSSL)
 REQ de TCP/IP, Internet
 REPO cizar-szymon/Amiga_WarpHub
 BRANCH main
-VERSION 0.20
+VERSION 0.21
 FLAT
-ZIP WarpHub-0.20.zip 109652
-SIZE 137000
+ZIP WarpHub-0.21.zip 109841
+SIZE 137088
 IMAGE 2485 e4c6fcc78037abd22d90858afbae99e98f8ac59fe96be8cd324f5c6d7de4cf86 images/warphub.png
 NOTES en WarpHub/doc/WarpHub_release_en.txt
 NOTES pl WarpHub/doc/WarpHub_release.txt
 NOTES de WarpHub/doc/WarpHub_release_de.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 X WarpHub.info
-FILE 133680 282694e3299bfe04204c297bf1bf228d821315a0d833da86d659615e59ec16b7 N WarpHub/WarpHub
+FILE 133768 c2092e0f0055a95fea64155e4710adce4ed6c299ab4a10da6d196f1ccdf620d7 N WarpHub/WarpHub
 FILE 3320 ec8027ba82761c6c5ee4058c742bea0f7b7a44f393d1a2beb5ca325df12211f8 K WarpHub/WarpHub.info
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b X WarpHub/doc.info
 FILE 4484 754632c3ac4260c1db63e94f817f975cbe44392c9dbfdf3a1d3625d66d8db47f X WarpHub/doc/WarpHub.txt
@@ -38,11 +38,11 @@ FILE 4885 e9499b37f7f481fcbeb7ad1ae48aff7a57addc957f0cbe9156ac161ea69148ea X War
 FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb X WarpHub/doc/WarpHub_de.txt.info
 FILE 4571 2feb03a2637975b546c76894cfe242ce0a8f7785949a121044ab2ac80c0f795b X WarpHub/doc/WarpHub_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 X WarpHub/doc/WarpHub_en.txt.info
-FILE 8232 cf20267f46e64a2bf18a67e79cd694220a3adbe08a4100d0534c9149b7839907 X WarpHub/doc/WarpHub_release.txt
+FILE 8395 aa2b1aa81098c48f65fcbd14c4ff7b615ffde0938e2aec5054d78e9b78b7a9b3 X WarpHub/doc/WarpHub_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e X WarpHub/doc/WarpHub_release.txt.info
-FILE 8912 5f14b0f8dd373f55e6998fe15f7133c9bb2d1c684832628cd37d95fc6b165a4c X WarpHub/doc/WarpHub_release_de.txt
+FILE 9087 852ccacf9d16c91dddfba89f4d577c905378b04874d03efd4143068a911074c1 X WarpHub/doc/WarpHub_release_de.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e X WarpHub/doc/WarpHub_release_de.txt.info
-FILE 8588 ab8d4602498037a07476a2d446f9f6a363bf942e3b077c2c41f10c8c72cac909 X WarpHub/doc/WarpHub_release_en.txt
+FILE 8762 75741d4053fc153e3d67b045db5bdecfe0373d2d33c14aa30863947284ea3621 X WarpHub/doc/WarpHub_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 X WarpHub/doc/WarpHub_release_en.txt.info
 END
 GAME warpnetmonitor
@@ -594,15 +594,15 @@ REQ de AmigaOS 3.1+, Picasso96, RTG 8-Bit
 REQ de Spieldaten von der eigenen Warcraft-II-CD (DOS)
 REPO cizar-szymon/Amiga_Game_AmiWargus
 BRANCH main
-VERSION 0.70
-ZIP AmiWargus-0.70.zip 2750831
-SIZE 7947593
+VERSION 0.71
+ZIP AmiWargus-0.71.zip 2762061
+SIZE 7972391
 IMAGE 25894 61d0e16978eaf10706c4ffb0eea56f5958a45e871e6c3b4829238b618ed4ad11 images/amiwargus.png
 NOTES en AmiWargus/doc/AmiWargus_release_en.txt
 NOTES pl AmiWargus/doc/AmiWargus_release.txt
 README AmiWargus/data/ReadMe.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K AmiWargus.info
-FILE 5828984 17b170cd7d237f9d594bcd97e2f2fe16334ab66da9014e81584cb96efa070857 N AmiWargus/AmiWargus
+FILE 5848156 94b778f29ee1604edc9778b27886242a2479cda9466fd184baa6a20d20382a75 N AmiWargus/AmiWargus
 FILE 5574 347df7a9c5c1cf9575c1b146d0c3688b910644200f8e33272d90bef694b823ee K AmiWargus/AmiWargus.info
 FILE 1506 7a89c60f502341e963cdc028b101bf7252fe697da60540d62d88ae1a24d2f34e N AmiWargus/data/ReadMe.txt
 FILE 26699 907ce11ebb9a6c749c655328bba20e43d3f101af91288fb4486e57c5973d4ba9 N AmiWargus/data/scripts/ai.lua
@@ -618,6 +618,7 @@ FILE 16843 11009a79da9cf6e3944da436b925b2e65fdef444e9a30aa5def5e7cd27ca74e2 N Am
 FILE 2433 627a659abb2640bcadb0e975d06b82385a46289e7613bf3f63845d79d26290a7 N AmiWargus/data/scripts/ai/names.lua
 FILE 1983 6f4a58e83b652dce12a84f759672f9f2c550c99b43b1044ff341e2b6cb215f10 N AmiWargus/data/scripts/ai/passive.lua
 FILE 8730 6328644e0240d1eec3368508706d02d1c8f1377f74646b65cf418ae874cb5a01 N AmiWargus/data/scripts/ai/sea_attack.lua
+FILE 3005 07fd42cc6b2c69f5cb18f797b20e9ea3955e5b14cd6f500b35b0166ce58c09a2 N AmiWargus/data/scripts/amiw_report.lua
 FILE 5588 b94e899d98f14759bbad50f15c0615b4d0f6c2479fa1c244cd7bf2e68affc616 N AmiWargus/data/scripts/anim.lua
 FILE 2862 6bc6a23a976bd95987d39d406dbd3da6b29d29693e66215c2cffc59ff9b0a921 N AmiWargus/data/scripts/buttons.lua
 FILE 6767 dbcae5d643281154f17ea82c1afe24797bc726b4e23d465ff09e78027ff01933 N AmiWargus/data/scripts/cheats.lua
@@ -634,7 +635,7 @@ FILE 1702 5d91d78c7ca54f52a4d26a04ed6b7ffe25f45addc5f7b2c72649d1d3bb800f7c N Ami
 FILE 7565 a373b450ceba8ad68938aa208fe900d67cc19afcb041e0a32992325ecc2b7308 N AmiWargus/data/scripts/extract.lua
 FILE 6339 352306b9dab1d87b32881bd3ef2888aeaafa441295c13978a508abe44a344771 N AmiWargus/data/scripts/fonts.lua
 FILE 1933 e813937ab0a1b7d6f1a7bfba1164e064c429537e6f8bb0c246ec541923bd5151 N AmiWargus/data/scripts/fov.lua
-FILE 57772 6a849d463910f7cfb4b4b4a1f3abce609c3cf0344a2bc2c3eea44388c17a9228 N AmiWargus/data/scripts/guichan.lua
+FILE 58325 70b92872eb06b686454a668617bbf92be1fbb85cae27c035d320875b0370d194 N AmiWargus/data/scripts/guichan.lua
 FILE 23833 0c50ea9b6a512189dd3837e57f19f8ee5f2afcc41401859e86693db63da8ddc5 N AmiWargus/data/scripts/human/anim.lua
 FILE 34519 f0895a258f481ff6a31141a274e45b050b5fa9de1d07b6c69cfa7edb627c5997 N AmiWargus/data/scripts/human/buttons.lua
 FILE 3300 0239cce714356df4cf202344c978154ba296e17a91c5e5de2362d1d6c41a0016 N AmiWargus/data/scripts/human/campaign1.lua
@@ -707,7 +708,7 @@ FILE 67866 f2b40552e3bd7e1e491386ba389824c1ef4412e089910d5915ede0977a025def N Am
 FILE 68838 152833013dcc455d325d98002ed04e31e9a1b71cd477b0c37bd2207c8402381d N AmiWargus/data/scripts/translate/fr_FR.po
 FILE 1960 59586ef8fcc5a12526f311da4774d536065231ff7170e36d6b5ab576733be531 N AmiWargus/data/scripts/translate/generate_tables.py
 FILE 67915 4d98ddababdb82ee4cf7250abbcc8a99af5662e2772457e65de42a070912e827 N AmiWargus/data/scripts/translate/it_IT.po
-FILE 39671 217917dfed76da072e38d88fab3efafb64370811a96190b6ce8091348240215c N AmiWargus/data/scripts/translate/pl_PL.po
+FILE 40451 ce1462cd8741ff607d48f6a02b17c67a50ba9deeec64b7cc603bcd4da495e742 N AmiWargus/data/scripts/translate/pl_PL.po
 FILE 75338 06b41528f7424ac41cac4f897c538b161d937df7a2fdf80a72d12f050896f034 N AmiWargus/data/scripts/translate/ru_RU.po
 FILE 9336 e4108d6afd64ace9ae176678cd1f2a66eb79942b147fd5ff93f09584bd13cb26 N AmiWargus/data/scripts/translate/stratagus-cz.po
 FILE 10328 c0905a1c28a8a5c08e4fbe5d838e4144817029989ca6abd42ed451989c6ccfbf N AmiWargus/data/scripts/translate/stratagus-de.po
@@ -724,13 +725,13 @@ FILE 11648 5ea1c6e83d5f7c61158a7395bd08bd2860f596d403662508a71518c74228962d N Am
 FILE 16094 492dd151fc341683909871b07bd6f251059048a5636f0dc2c1711083dd555e96 N AmiWargus/data/scripts/wc2.lua
 FILE 5055 b88bc817585edc1f7852760a8064466821b050aac0c9d3707f57c4607d313dc1 N AmiWargus/data/scripts/widgets.lua
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N AmiWargus/doc.info
-FILE 2811 1ccaf0d400afa4c3a070b0a4cd616648aae9c7f176b231a46fd1ca1ea31688a5 N AmiWargus/doc/AmiWargus.txt
+FILE 2909 8b4f796f374c716cba8f0c31751fb0b719b00270fe21e907164cf53a135e5e77 N AmiWargus/doc/AmiWargus.txt
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N AmiWargus/doc/AmiWargus.txt.info
-FILE 2934 38e2f431e1681d04a0f4df81374ab3b61820f00efff8604384801cd8f8b7636b N AmiWargus/doc/AmiWargus_en.txt
+FILE 3053 4dd970f4dd6f0e67ff3d7967f3c7f18a49f31c1f5bea6c37723383713269e8b9 N AmiWargus/doc/AmiWargus_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N AmiWargus/doc/AmiWargus_en.txt.info
-FILE 643 727d5c819eae3305d461bcf3ec02dbe8aa5b1cd1ef20db8d52f823bfb1d53b35 N AmiWargus/doc/AmiWargus_release.txt
+FILE 1151 2fffa278dedffa6ab057993201e462f6db4d1c8eaa5cd67462f51195bda2c6f1 N AmiWargus/doc/AmiWargus_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N AmiWargus/doc/AmiWargus_release.txt.info
-FILE 664 ed46f4bcbc3d780c94c4d2c9901181f48b1c18377bc4d0531db10afda47e223c N AmiWargus/doc/AmiWargus_release_en.txt
+FILE 1227 4bebb76316153d4ab9bb42f6397ff44d244a1793e0806349e92d1d3d92f8be91 N AmiWargus/doc/AmiWargus_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N AmiWargus/doc/AmiWargus_release_en.txt.info
 FILE 18046 db296f2f7f35bca3a174efb0eb392b3b17bd94b341851429a3dff411b1c2fc73 N AmiWargus/doc/COPYING
 FILE 871 0468b59e7c478811773f0219a59426ccce966dd6076e967cdb81f14c620e4536 N AmiWargus/doc/Install.txt
