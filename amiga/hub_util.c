@@ -42,7 +42,7 @@ char *hub_read_file(const char *name, ULONG max, ULONG *len)
 
 int hub_write_file(const char *name, const void *data, ULONG len)
 {
-  char tmp[300];
+  char tmp[300], old[300];
   BPTR fh;
   int ok;
   snprintf(tmp, sizeof(tmp), "%s.tmp", name);
@@ -55,7 +55,13 @@ int hub_write_file(const char *name, const void *data, ULONG len)
     DeleteFile((CONST_STRPTR)tmp);
     return 0;
   }
-  DeleteFile((CONST_STRPTR)name);
+  snprintf(old, sizeof(old), "%s.old", name);
+  DeleteFile((CONST_STRPTR)old);          /* left by an earlier write, when free now */
+  if (!DeleteFile((CONST_STRPTR)name)) {
+    /* still open (the window keeps the file of a tile picture): moved out
+     * of the way instead, removed at a later write of this file */
+    Rename((CONST_STRPTR)name, (CONST_STRPTR)old);
+  }
   return Rename((CONST_STRPTR)tmp, (CONST_STRPTR)name) != 0;
 }
 

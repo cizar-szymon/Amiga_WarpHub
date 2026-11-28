@@ -1306,3 +1306,20 @@ Tests 40 OK (names with ( ) ' taken and written as FILE2; `"` `#?` `*` refused; 
   The icon replaced by another one (as a player's change), then an update with FULLCHECK: 6 files
   read, 0 downloaded, the changed icon kept; the version still 1.0.
 
+
+## 0.21: a changed tile picture replaced while shown (28.11.2026, user's report)
+
+The WARP NetMonitor tile stayed the old one on Amiga 1 after "Refresh" (new tile in the
+catalog since 26.11). Cause: the window keeps the cache file of every shown tile open
+(picture datatype object), so `hub_write_file` could not delete it: the new picture stayed
+as `<name>.tmp`, without an error (the image only counted as missing). Every tile changed
+after its first download stayed old for good.
+
+Fix (`amiga/hub_util.c`): when the old file cannot be deleted, it is renamed to `<name>.old`
+(FFS allows renaming an open file) and the new one takes its name; `.old` is deleted at a later
+write of the same file. Only cache / settings files go through `hub_write_file`.
+
+Test, Amiga 1 (A1200 + Warp 1260 Extreme), `RAM:WarpHub-test` with a copy of the user's cache
+(old `warpnetmonitor.png`, 13073 B), public catalog, start from the Shell, 60 s:
+0.20 - the old picture stays, the new one in `.tmp` (bug reproduced); the fix - the new picture
+(12496 B, SHA-256 of the catalog) in place, the old one as `.old`.
