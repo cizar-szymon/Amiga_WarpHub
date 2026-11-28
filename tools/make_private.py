@@ -98,10 +98,14 @@ def unpack(zip_path, dest, extra, log, progress=None):
         if rel in out:
             continue
         target = os.path.join(dest, *rel.split('/'))
-        os.makedirs(os.path.dirname(target), exist_ok=True)
-        with open(target, 'wb') as f:
-            f.write(data)
-        out[rel] = (len(data), hashlib.sha256(data).hexdigest())
+        sha = hashlib.sha256(data).hexdigest()
+        # not written again when the same (a new time would make private_sync send it)
+        if not (os.path.exists(target) and os.path.getsize(target) == len(data)
+                and sha_of_file(target) == sha):
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            with open(target, 'wb') as f:
+                f.write(data)
+        out[rel] = (len(data), sha)
     return out
 
 
@@ -202,7 +206,9 @@ def main(argv=None):
             img = os.path.join(here, 'catalog', 'images', game['key'] + '.png')
         if os.path.exists(img):
             os.makedirs(os.path.join(www, 'images'), exist_ok=True)
-            shutil.copyfile(img, os.path.join(www, 'images', game['key'] + '.png'))
+            out = os.path.join(www, 'images', game['key'] + '.png')
+            if not (os.path.exists(out) and sha_of_file(out) == sha_of_file(img)):
+                shutil.copyfile(img, out)       # the same: not again (private_sync)
             g['image'] = make_catalog.image_of(www, game['key'])
         games.append(g)
     if only is None:
