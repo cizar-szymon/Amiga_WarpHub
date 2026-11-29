@@ -20,29 +20,29 @@ REQ de AmiSSL 5 (WarpSSL)
 REQ de TCP/IP, Internet
 REPO cizar-szymon/Amiga_WarpHub
 BRANCH main
-VERSION 0.22
+VERSION 0.23
 FLAT
-ZIP WarpHub-0.22.zip 110572
-SIZE 138728
+ZIP WarpHub-0.23.zip 115322
+SIZE 147520
 IMAGE 2485 e4c6fcc78037abd22d90858afbae99e98f8ac59fe96be8cd324f5c6d7de4cf86 images/warphub.png
 NOTES en WarpHub/doc/WarpHub_release_en.txt
 NOTES pl WarpHub/doc/WarpHub_release.txt
 NOTES de WarpHub/doc/WarpHub_release_de.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 X WarpHub.info
-FILE 135408 5b5122523ca3395b61d8fbfc0a7d93f9312f3f7642e94b2f91790d4bb7defbc7 N WarpHub/WarpHub
+FILE 144200 8fae7541abcb6992eff959272e88acd91b8bb0ac46b7b80aa8f198a84b839bd0 N WarpHub/WarpHub
 FILE 3320 ec8027ba82761c6c5ee4058c742bea0f7b7a44f393d1a2beb5ca325df12211f8 K WarpHub/WarpHub.info
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b X WarpHub/doc.info
-FILE 4484 754632c3ac4260c1db63e94f817f975cbe44392c9dbfdf3a1d3625d66d8db47f X WarpHub/doc/WarpHub.txt
+FILE 4799 366b3c29b34126097c640d91641f8966e4730d2223f7081f3bc2ca75e291272d X WarpHub/doc/WarpHub.txt
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb X WarpHub/doc/WarpHub.txt.info
-FILE 4885 e9499b37f7f481fcbeb7ad1ae48aff7a57addc957f0cbe9156ac161ea69148ea X WarpHub/doc/WarpHub_de.txt
+FILE 5304 5b2d53e09d648d3c60de83a1515c27e80f066f2b6ca282e65fe4406f672b56b4 X WarpHub/doc/WarpHub_de.txt
 FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb X WarpHub/doc/WarpHub_de.txt.info
-FILE 4571 2feb03a2637975b546c76894cfe242ce0a8f7785949a121044ab2ac80c0f795b X WarpHub/doc/WarpHub_en.txt
+FILE 4965 b3d643955aec5fd41006808a882fb56a504140bca552f4dfe6fb7665bde5c123 X WarpHub/doc/WarpHub_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 X WarpHub/doc/WarpHub_en.txt.info
-FILE 8647 fd15caed4ed195ec3a39c613fca699246f00bd9b28d5b697ad0441bc73abd13d X WarpHub/doc/WarpHub_release.txt
+FILE 9045 daa7959018cb85ba947e6ec37e379b5cdc695fb69d925b6c1c67aa100a28d34e X WarpHub/doc/WarpHub_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e X WarpHub/doc/WarpHub_release.txt.info
-FILE 9337 7071ecf1153fb9238ff99f51d2fa54b4b8883c57b4cc8492b337ddb01377faed X WarpHub/doc/WarpHub_release_de.txt
+FILE 9782 e8f3c5fd1b7ec2210ce4c24a0f906644a0e2e56882e4f287236d206a1b189f65 X WarpHub/doc/WarpHub_release_de.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e X WarpHub/doc/WarpHub_release_de.txt.info
-FILE 9034 bcea4b81258c60f57f2f33a27f9b5f9b3024bb4d562ba1c31ad879f816760484 X WarpHub/doc/WarpHub_release_en.txt
+FILE 9452 fd1c06500a52dc800df2880b67cce7c7d55177255c5075d8aeb8af53de8ae05c X WarpHub/doc/WarpHub_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 X WarpHub/doc/WarpHub_release_en.txt.info
 END
 GAME warpnetmonitor
@@ -497,29 +497,29 @@ REQ de 32 MB Fast RAM
 REQ de AmigaOS 3.2, Picasso96, RTG 8-Bit
 REPO cizar-szymon/Amiga_Game_CommandConquer
 BRANCH main
-VERSION 0.4
-ZIP TiberianDawn-0.4.zip 804284
-SIZE 1938313
+VERSION 0.5
+ZIP TiberianDawn-0.5.zip 806957
+SIZE 1945854
 IMAGE 24768 a4bfc21ccf5aa9e0402f319ffa5c0de091f3b56b42c68177bf9cce881e43def6 images/tiberiandawn.png
 NOTES en TiberianDawn/doc/TiberianDawn_release_en.txt
 NOTES pl TiberianDawn/doc/TiberianDawn_release.txt
 README TiberianDawn/data/ReadMe.txt
 README TiberianDawn/user/ReadMe.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K TiberianDawn.info
-FILE 1862688 d827898028511abd682181906fc8bf06c92704a536f8bc16afd872cc39ad2b83 N TiberianDawn/TiberianDawn
-FILE 4451 6f346c9a8b6ae8820090289801cf58c1789b224968b949b73135be051aa0d7bb K TiberianDawn/TiberianDawn.info
+FILE 1867812 834be8496b97d04c1c7188acab25485e8b31823a82bd5b52b31ef057b91f16d7 N TiberianDawn/TiberianDawn
+FILE 4529 fe60f8b0bf17d170ec81bbc5af784f3c3ac07ee49ad2dc65c3bfb65347d88111 K TiberianDawn/TiberianDawn.info
 FILE 922 117e72ee6164b2de982ef09bc084bc0894bdeb2cb65e891dd2a975decbdfd13a N TiberianDawn/data/ReadMe.txt
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N TiberianDawn/doc.info
 FILE 37528 69162534e6d1bd22f953883d24d7763b73db81f726b03993b655db39ce28086c N TiberianDawn/doc/COPYING
-FILE 560 a68d7a561e714b78c78ffb0ba28f5235d84b6a4e7ab04c867933bed688ec6199 N TiberianDawn/doc/Install.txt
+FILE 560 5ea613d5ce4e352d36d8734442cbd0864039d7bbc18800ca3fc461421693eb0e N TiberianDawn/doc/Install.txt
 FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N TiberianDawn/doc/Install.txt.info
-FILE 3042 d24400d5c2fa520faee28046d01586c3287476030e26c823e1f0939deac622cd N TiberianDawn/doc/TiberianDawn.txt
+FILE 3623 c35ccd381c837c9cbc9e6487f21231241d3806292f55ef12a0bf235c432a0738 N TiberianDawn/doc/TiberianDawn.txt
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N TiberianDawn/doc/TiberianDawn.txt.info
-FILE 3276 861b3f6895516982e2a678dfb042bbba4631399a813ad00de0c826c45c79281d N TiberianDawn/doc/TiberianDawn_en.txt
+FILE 3910 a2811587dadda17651f51c283386326d3ec0cea7fd1ca170b2f66658a03bc787 N TiberianDawn/doc/TiberianDawn_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N TiberianDawn/doc/TiberianDawn_en.txt.info
-FILE 1497 2019fc026b16b9e79c8fd7eeeda96a0eb178407b8ee9cdf01ace2f602f6806a7 N TiberianDawn/doc/TiberianDawn_release.txt
+FILE 2031 ceabcb905bec871ac2d988d2217b4a8b132d31e00270b6098f7ea9e4d00873b7 N TiberianDawn/doc/TiberianDawn_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N TiberianDawn/doc/TiberianDawn_release.txt.info
-FILE 1590 f075236ad90d18e6feedaf8b6f8104f18cb47c1e5e3997a3f42992800128c2cf N TiberianDawn/doc/TiberianDawn_release_en.txt
+FILE 2180 13e32baaebd47d154d1a8baeb3ca68d7f390732762965be86c35e85010511c24 N TiberianDawn/doc/TiberianDawn_release_en.txt
 FILE 195 c72bef16f495a22bbcfca5d33d862c4defa663e988f0fa91dd697830d6f1df77 N TiberianDawn/user/ReadMe.txt
 END
 GAME redalert
@@ -542,29 +542,29 @@ REQ de 32 MB Fast RAM
 REQ de AmigaOS 3.2, Picasso96, RTG 8-Bit
 REPO cizar-szymon/Amiga_Game_CommandConquer
 BRANCH release-ra
-VERSION 0.4
-ZIP RedAlert-0.4.zip 1037548
-SIZE 2651315
+VERSION 0.5
+ZIP RedAlert-0.5.zip 1040766
+SIZE 2658936
 IMAGE 23627 a2a2a20fb8f49c6be35a54324c4705e9c253d89801806f5d2c05092d0bc836e5 images/redalert.png
 NOTES en RedAlert/doc/RedAlert_release_en.txt
 NOTES pl RedAlert/doc/RedAlert_release.txt
 README RedAlert/data/ReadMe.txt
 README RedAlert/user/ReadMe.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K RedAlert.info
-FILE 2570904 b6457ec0d5f1c91e346e7139a517bbb07fed95a64c4d7ad9174f8f85c1df500d N RedAlert/RedAlert
-FILE 6521 53297fadbbbb820286bf40b3e3b0e8755369002c85183f5e87622573c5fa327a K RedAlert/RedAlert.info
+FILE 2576116 2b263ff81a4110c92c4134acbe4c464164dc75a57f92059f3b719a1807b8e1f1 N RedAlert/RedAlert
+FILE 6599 4fde6de8fdc1664a5f949a668124714ac07999f402c80d7f255696230a770268 K RedAlert/RedAlert.info
 FILE 633 b275711c808aeb06d30552b6c503ca6e89c7f0329148abb6d7464b742e2285bd N RedAlert/data/ReadMe.txt
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N RedAlert/doc.info
 FILE 37528 69162534e6d1bd22f953883d24d7763b73db81f726b03993b655db39ce28086c N RedAlert/doc/COPYING
-FILE 532 a927ad038f95d7e3846172ed35afb7ee416b26a21da9df03dc526b2302a73e08 N RedAlert/doc/Install.txt
+FILE 532 33523a510463d1f1aa1e028f1494d9d19a1b9ebaf3b3f59339401053b769a225 N RedAlert/doc/Install.txt
 FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N RedAlert/doc/Install.txt.info
-FILE 2875 a4ecd44824864144464a4bc5f1bae08e08f6df91cd2af527635d053a20f206bf N RedAlert/doc/RedAlert.txt
+FILE 3452 34f1e7a99461c04a454c041bf759415ba813e5d86781e3064cb59d00c10f35cf N RedAlert/doc/RedAlert.txt
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N RedAlert/doc/RedAlert.txt.info
-FILE 3130 68755bc1b19f25779a9eb9f8ca91bb8202fac291eb45d4773bf99441fddab897 N RedAlert/doc/RedAlert_en.txt
+FILE 3760 3e5e398b9ea0c548b95aafb8418631059bb8a0c229a607c97053ccba062bccb8 N RedAlert/doc/RedAlert_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N RedAlert/doc/RedAlert_en.txt.info
-FILE 1495 0efdae84bc557293ab6a8f9fbca0988c168980049dc6808d21ec7005fd2e64c8 N RedAlert/doc/RedAlert_release.txt
+FILE 2029 2912d8dedda4086e6362eada4459f60a0a6deba62b46307b68d5920bba3e2d6e N RedAlert/doc/RedAlert_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N RedAlert/doc/RedAlert_release.txt.info
-FILE 1584 621d95660384ccb40ff280a79c1c5819ba05cb981f370086352367a9e5cdd5eb N RedAlert/doc/RedAlert_release_en.txt
+FILE 2174 f6ef302c69af2ed9d2f457e2a20a4d4c18f50e3e2295ddc0497a5409343ffeb0 N RedAlert/doc/RedAlert_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N RedAlert/doc/RedAlert_release_en.txt.info
 FILE 195 c72bef16f495a22bbcfca5d33d862c4defa663e988f0fa91dd697830d6f1df77 N RedAlert/user/ReadMe.txt
 END
@@ -594,15 +594,16 @@ REQ de AmigaOS 3.1+, Picasso96, RTG 8-Bit
 REQ de Spieldaten von der eigenen Warcraft-II-CD (DOS)
 REPO cizar-szymon/Amiga_Game_AmiWargus
 BRANCH main
-VERSION 0.71
-ZIP AmiWargus-0.71.zip 2762061
-SIZE 7972391
+VERSION 0.73
+ZIP AmiWargus-0.73.zip 2766774
+SIZE 7980828
 IMAGE 25894 61d0e16978eaf10706c4ffb0eea56f5958a45e871e6c3b4829238b618ed4ad11 images/amiwargus.png
 NOTES en AmiWargus/doc/AmiWargus_release_en.txt
 NOTES pl AmiWargus/doc/AmiWargus_release.txt
+NOTES de AmiWargus/doc/AmiWargus_release_de.txt
 README AmiWargus/data/ReadMe.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K AmiWargus.info
-FILE 5848156 94b778f29ee1604edc9778b27886242a2479cda9466fd184baa6a20d20382a75 N AmiWargus/AmiWargus
+FILE 5848988 e7bd18cda6389472eca3217027a055be70c7429b72698f8ebcf6416b54601826 N AmiWargus/AmiWargus
 FILE 5574 347df7a9c5c1cf9575c1b146d0c3688b910644200f8e33272d90bef694b823ee K AmiWargus/AmiWargus.info
 FILE 1506 7a89c60f502341e963cdc028b101bf7252fe697da60540d62d88ae1a24d2f34e N AmiWargus/data/ReadMe.txt
 FILE 26699 907ce11ebb9a6c749c655328bba20e43d3f101af91288fb4486e57c5973d4ba9 N AmiWargus/data/scripts/ai.lua
@@ -690,7 +691,7 @@ FILE 2679 f9ec595c1208605fc32570c236b8d89b2cc8e432ba2045d7639c5925c6922234 N Ami
 FILE 6449 19a12a6ee92d86a1ade73ffa75afbfb6bc37abfdc5860c5f5127d83008223cbd N AmiWargus/data/scripts/singleplayer.lua
 FILE 39666 3f5b2d7890067292fc25201c03dc701a3b29c09f816f58003df5bc0bf2eae475 N AmiWargus/data/scripts/sound.lua
 FILE 22328 61b2a201d3f9add315e179395febd8c8ef69609d577a8e23f80abdfc85fe054b N AmiWargus/data/scripts/spells.lua
-FILE 21234 c7c4a80e61968565842b8b0cfc34da2e9b418f367fbe604923a31b0567224bc8 N AmiWargus/data/scripts/stratagus.lua
+FILE 22576 355b80529f6ccaed5b62c7449ac8189cf7e208aca7c4f2407225fc5d3fe29585 N AmiWargus/data/scripts/stratagus.lua
 FILE 1490 b0db197568301f358cf14c02906150fbab3942c32354011820dacf238aecdc17 N AmiWargus/data/scripts/tilesets/summer.lua
 FILE 1489 8f6158b4dbe94ec77e7290b69f940d2a47c0f6e4bdc426aba0b26c82151b515d N AmiWargus/data/scripts/tilesets/swamp.lua
 FILE 3336 825f8911fb04336c6bb764bfab70e70a37ffa95de2b48df71c2b8dd158dfafa8 N AmiWargus/data/scripts/tilesets/tilesetsList.lua
@@ -724,14 +725,16 @@ FILE 2209 f87479282ed4c2eaad1fca1658ed413a21797a8c91d4e3fbd240e422db17e16f N Ami
 FILE 11648 5ea1c6e83d5f7c61158a7395bd08bd2860f596d403662508a71518c74228962d N AmiWargus/data/scripts/wc2-config.lua
 FILE 16094 492dd151fc341683909871b07bd6f251059048a5636f0dc2c1711083dd555e96 N AmiWargus/data/scripts/wc2.lua
 FILE 5055 b88bc817585edc1f7852760a8064466821b050aac0c9d3707f57c4607d313dc1 N AmiWargus/data/scripts/widgets.lua
-FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N AmiWargus/doc.info
+FILE 2514 d7b18aa998ab4e9fc405d38800b8bd3aa1c77dd912e01c847192ce160a87ba98 N AmiWargus/doc.info
 FILE 2909 8b4f796f374c716cba8f0c31751fb0b719b00270fe21e907164cf53a135e5e77 N AmiWargus/doc/AmiWargus.txt
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N AmiWargus/doc/AmiWargus.txt.info
 FILE 3053 4dd970f4dd6f0e67ff3d7967f3c7f18a49f31c1f5bea6c37723383713269e8b9 N AmiWargus/doc/AmiWargus_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N AmiWargus/doc/AmiWargus_en.txt.info
-FILE 1151 2fffa278dedffa6ab057993201e462f6db4d1c8eaa5cd67462f51195bda2c6f1 N AmiWargus/doc/AmiWargus_release.txt
+FILE 1631 87334ab28e059ce9d823791a130a9f1191ee8a979cb6ee59d11465954edaeb0f N AmiWargus/doc/AmiWargus_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N AmiWargus/doc/AmiWargus_release.txt.info
-FILE 1227 4bebb76316153d4ab9bb42f6397ff44d244a1793e0806349e92d1d3d92f8be91 N AmiWargus/doc/AmiWargus_release_en.txt
+FILE 1905 f17f9ac5b314385165e1adb45019a3bd4eb3abef463078d40f9f35ce8d6b8ba1 N AmiWargus/doc/AmiWargus_release_de.txt
+FILE 3354 0e7ab36ff2dbffab18c051e3e930fe0b08229936a2e4aa4104ef6da028992ae9 N AmiWargus/doc/AmiWargus_release_de.txt.info
+FILE 1751 c0794846664eb4854616a797bdfbec7e24c93a007ae0d2b5db08f18b350227bf N AmiWargus/doc/AmiWargus_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N AmiWargus/doc/AmiWargus_release_en.txt.info
 FILE 18046 db296f2f7f35bca3a174efb0eb392b3b17bd94b341851429a3dff411b1c2fc73 N AmiWargus/doc/COPYING
 FILE 871 0468b59e7c478811773f0219a59426ccce966dd6076e967cdb81f14c620e4536 N AmiWargus/doc/Install.txt
