@@ -1323,3 +1323,19 @@ Test, Amiga 1 (A1200 + Warp 1260 Extreme), `RAM:WarpHub-test` with a copy of the
 (old `warpnetmonitor.png`, 13073 B), public catalog, start from the Shell, 60 s:
 0.20 - the old picture stays, the new one in `.tmp` (bug reproduced); the fix - the new picture
 (12496 B, SHA-256 of the catalog) in place, the old one as `.old`.
+
+## 0.22: "WARP HUB is offline" (29.11.2026, user's report)
+
+The user had no WiFi: WARP HUB worked a long time (every connection waits up to 30 s,
+TIMEOUT_S in hub_https.c) and then showed the catalog of the cache as if it were current.
+The failure was only in the window title ("Catalog from the cache (no connection: ...)"),
+and the next status text replaced it.
+
+Now a Refresh without the catalog (not stopped by the user) sets `offline`: the window title
+says "WARP HUB 0.22 is offline - ..." (PL "jest offline", DE "ist offline") until a Refresh
+works, and a requester says it - the catalog of the last Refresh, no new games or versions
+(T_NET_OLD), or no catalog at all yet (T_NET_NONE). Also at the start of the program.
+
+Test, Amiga 1, `RAM:WarpHub-test` with a copy of the cache, `CATALOG https://offline.invalid/...`:
+title "WARP HUB 0.22 jest offline - Katalog z pamieci (brak polaczenia: Host offline.invalid
+not found.)", the requester in the middle of the window, the tiles of the cached catalog.

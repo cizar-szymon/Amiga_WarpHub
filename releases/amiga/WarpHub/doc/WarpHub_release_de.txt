@@ -1,11 +1,17 @@
 WARP HUB - Versionen
 ====================
 
-Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.21")
+Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.22")
 und in der Shell: Version SYS:WarpApps/WarpHub. Beschreibe, was
 passiert ist, mit der Versionsnummer:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.22 (29.11.2026, Beta)
+-----------------------
+- Ohne Netzverbindung sagt WARP HUB das in einem Fenster und im Fenstertitel
+  ("WARP HUB ist offline"): gezeigt wird dann der Katalog vom letzten
+  Aktualisieren, ohne neue Spiele und neue Versionen.
 
 0.21 (28.11.2026, Beta)
 -----------------------

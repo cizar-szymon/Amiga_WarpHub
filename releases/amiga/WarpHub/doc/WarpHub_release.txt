@@ -1,10 +1,16 @@
 WARP HUB - wydania
 ==================
 
-Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.21") i w
+Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.22") i w
 Shellu: Version SYS:WarpApps/WarpHub. Opisz, co sie stalo, i podaj
 numer wydania: https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.22 (29.11.2026, wydanie beta)
+-------------------------------
+- Bez polaczenia z siecia WARP HUB mowi to w okienku i w tytule okna
+  ("WARP HUB jest offline"): pokazany jest wtedy katalog z ostatniego
+  odswiezenia, bez nowych gier i nowych wersji.
 
 0.21 (28.11.2026, wydanie beta)
 -------------------------------

@@ -1,11 +1,17 @@
 WARP HUB - releases
 ===================
 
-Reporting bugs: the release number is in the screen title ("WARP HUB 0.21")
+Reporting bugs: the release number is in the screen title ("WARP HUB 0.22")
 and in the Shell: Version SYS:WarpApps/WarpHub. Describe what
 happened and give the release number:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.22 (29.11.2026, beta release)
+-------------------------------
+- Without a network connection WARP HUB says so in a requester and in the
+  window title ("WARP HUB is offline"): the catalog shown is then the one of
+  the last Refresh, without new games and new versions.
 
 0.21 (28.11.2026, beta release)
 -------------------------------

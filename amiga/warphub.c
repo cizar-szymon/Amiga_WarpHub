@@ -82,7 +82,7 @@
 
 extern struct WBStartup *_WBenchMsg;
 
-#define WARPHUB_VERSION "0.21"   /* tools/make_release.py reads it */
+#define WARPHUB_VERSION "0.22"   /* tools/make_release.py reads it */
 const char version_tag[] = "$VER: WarpHub " WARPHUB_VERSION " (19.11.2026)";
 
 unsigned long __stack = 65536;
@@ -130,7 +130,7 @@ enum {
   T_CLK_DST, T_CLK_GET, T_CLK_DONE, T_CLK_BATT, T_CLK_NOBATT, T_CLK_WEAK, T_CLK_BAD, T_CLK_ASK,
   T_CLK_HANDSRC, T_CLK_FAIL, T_CLK_ERR, T_CLK_HINT1, T_CLK_HINT2, T_CLK_SUMMER,
   T_CLK_SAVE, T_CLK_GOT, T_CLK_PRESS, T_CLK_LATER, T_NOT_IN_CODE, T_NOT_IN_CODE_CAT,
-  T_DATA_SHORT, T_DATA_HINT,
+  T_DATA_SHORT, T_DATA_HINT, T_NET_OLD, T_NET_NONE, T_OFFLINE,
   T_COUNT
 };
 
@@ -198,7 +198,13 @@ static const char *const texts[3][T_COUNT] = {
     "Your access code does not cover %s.\nThe catalog is refreshed now: the game then installs from GitHub "
     "(the public version), if there is one - or ask for a code that covers it.",
     "Private source: your code does not cover some files - only the games of the code are shown.",
-    "Data: press Update", "Full package: press Update to get the data of the game."
+    "Data: press Update", "Full package: press Update to get the data of the game.",
+    "WARP HUB is offline.\n\nNo connection to the network (or the server does not answer):\n%s\n\n"
+    "Shown is the catalog of the last Refresh: new games and new versions\n"
+    "of the games cannot be seen now. Check the network and press Refresh.",
+    "WARP HUB is offline.\n\nNo connection to the network (or the server does not answer):\n%s\n\n"
+    "There is no catalog of games yet. Check the network and press Refresh.",
+    " is offline"
   },
   { /* pl */
     "Odswiez", "Zainstaluj", "Aktualizuj", "Sprawdz pliki", "Przerwij", "Zainstalowana %s",
@@ -263,7 +269,13 @@ static const char *const texts[3][T_COUNT] = {
     "Twoj kod dostepu nie obejmuje gry %s.\nKatalog zostanie odswiezony: gra zainstaluje sie wtedy z GitHuba "
     "(wersja publiczna), jesli taka jest - albo popros o kod obejmujacy te gre.",
     "Prywatne zrodlo: twoj kod nie obejmuje czesci plikow - pokazane sa tylko gry z kodu.",
-    "Dane: Aktualizuj", "Pelna paczka: kliknij Aktualizuj, zeby pobrac dane gry."
+    "Dane: Aktualizuj", "Pelna paczka: kliknij Aktualizuj, zeby pobrac dane gry.",
+    "WARP HUB jest offline.\n\nBrak polaczenia z siecia (albo serwer nie odpowiada):\n%s\n\n"
+    "Pokazany jest katalog z ostatniego odswiezenia: nowych gier i nowych\n"
+    "wersji gier teraz nie widac. Sprawdz siec i nacisnij Odswiez.",
+    "WARP HUB jest offline.\n\nBrak polaczenia z siecia (albo serwer nie odpowiada):\n%s\n\n"
+    "Katalogu gier jeszcze nie ma. Sprawdz siec i nacisnij Odswiez.",
+    " jest offline"
   },
   { /* de */
     "Aktualisieren", "Installieren", "Update", "Dateien pr\xfc" "fen", "Abbrechen",
@@ -331,7 +343,13 @@ static const char *const texts[3][T_COUNT] = {
     "Dein Zugangscode umfasst %s nicht.\nDer Katalog wird jetzt aktualisiert: das Spiel wird dann von GitHub "
     "installiert (die \xf6" "ffentliche Version), falls es sie gibt - oder bitte um einen Code daf\xfc" "r.",
     "Private Quelle: dein Code umfasst einige Dateien nicht - nur die Spiele des Codes werden gezeigt.",
-    "Daten: Update", "Volles Paket: Update dr\xfc" "cken, um die Daten des Spiels zu laden."
+    "Daten: Update", "Volles Paket: Update dr\xfc" "cken, um die Daten des Spiels zu laden.",
+    "WARP HUB ist offline.\n\nKeine Verbindung zum Netz (oder der Server antwortet nicht):\n%s\n\n"
+    "Gezeigt wird der Katalog vom letzten Aktualisieren: neue Spiele und neue\n"
+    "Versionen sind jetzt nicht zu sehen. Pr\xfc" "fe das Netz und dr\xfc" "cke Aktualisieren.",
+    "WARP HUB ist offline.\n\nKeine Verbindung zum Netz (oder der Server antwortet nicht):\n%s\n\n"
+    "Es gibt noch keinen Katalog. Pr\xfc" "fe das Netz und dr\xfc" "cke Aktualisieren.",
+    " ist offline"
   }
 };
 
@@ -433,14 +451,18 @@ static HubInstalled *installed(HubGame *g)
  * its percentage, a missing connection, the result - is in the window title,
  * "WARP HUB" alone when there is nothing to say */
 static char title_text[340];
+/* the last Refresh had no network: the title says so until a Refresh works
+ * (the user's report 29.11.2026: the old catalog looked like the current one) */
+static int offline = 0;
 
 static void set_status(const char *text)
 {
+  const char *off = offline ? TX(T_OFFLINE) : "";
   strncpy(status_text, text, sizeof(status_text) - 1);
   status_text[sizeof(status_text) - 1] = 0;
   /* the version right after the name (bug reports), then what it does */
-  if (status_text[0]) snprintf(title_text, sizeof(title_text), "WARP HUB " WARPHUB_VERSION " - %s", status_text);
-  else strcpy(title_text, "WARP HUB " WARPHUB_VERSION);
+  if (status_text[0]) snprintf(title_text, sizeof(title_text), "WARP HUB " WARPHUB_VERSION "%s - %s", off, status_text);
+  else snprintf(title_text, sizeof(title_text), "WARP HUB " WARPHUB_VERSION "%s", off);
   if (win != NULL) SetWindowTitles(win, (UBYTE *)title_text, (UBYTE *)~0);
 }
 
@@ -2534,6 +2556,7 @@ static void worker_news(void)
       ULONG t0;
       times_log("refresh %lu ms: %s", (unsigned long)(hub_ms() - t_refresh), work.timing);
       t0 = hub_ms();
+      offline = 0;
       take_catalog(work.new_cat);
       work.new_cat = NULL;
       times_log("catalog taken (pictures): %lu ms", (unsigned long)(hub_ms() - t0));
@@ -2552,8 +2575,17 @@ static void worker_news(void)
       snprintf(a, sizeof(a), TX(T_CACHE_ONLY), work.msg);
       if (cat == NULL) snprintf(a, sizeof(a), TX(T_NO_NET), work.msg);
       if (by_user) rescan_games(0);          /* the drawers also without the network */
+      if (strncmp(work.msg, "Stopped", 7) != 0) offline = 1;
       set_status(a);
       set_progress(0, 0);
+      if (strncmp(work.msg, "Stopped", 7) != 0) {
+        /* not only on the status line (the user's report 29.11.2026: no WiFi, and the
+         * window showed the old catalog as if it were current) */
+        char r[700];
+        snprintf(r, sizeof(r), TX(cat != NULL ? T_NET_OLD : T_NET_NONE), work.msg);
+        refresh_all();
+        ask(r, TX(T_OK));
+      }
     }
     if (first_refresh) times_log("ready");
     first_refresh = 0;
