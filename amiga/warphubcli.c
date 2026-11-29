@@ -8,6 +8,8 @@
  *   WarpHubCLI INSTALL <game> TO=<drawer>     install or update
  *   WarpHubCLI UNINSTALL <game> TO=<drawer>   delete the files of the game (what the player made stays)
  *   WarpHubCLI TIME                           the clock and the SNTP time
+ *   WarpHubCLI REPORT "<text>" [EMAIL=<e-mail>] [SERVER=<host:port>]
+ *                                             a message to the author (the game server)
  *   WarpHubCLI SETCLOCK NET [TZ=+60] [DST=AUTO|OFF]   set the clock from the internet
  *   WarpHubCLI SETCLOCK "26.11.2026 14:05:00"         set the clock by hand
  *     (TZ: minutes or hours east of UTC; without it the zone of WarpHub.prefs, else UTC+1)
@@ -27,6 +29,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include "hub_report.h"
 
 #include "hub_mem.h"
 #include "hub_https.h"
@@ -330,8 +334,8 @@ static void print_kb(ULONG bytes)
 int main(void)
 {
   static const char tmpl[] =
-      "CMD/A,GAME,TO/K,LANG/K,CATALOG/K,CAFILE/K,NTP/K,USENTP/S,TZ/K,DST/K";
-  enum { A_CMD, A_GAME, A_TO, A_LANG, A_CATALOG, A_CAFILE, A_NTP, A_USENTP, A_TZ, A_DST, A_N };
+      "CMD/A,GAME,TO/K,LANG/K,CATALOG/K,CAFILE/K,NTP/K,USENTP/S,TZ/K,DST/K,EMAIL/K,SERVER/K";
+  enum { A_CMD, A_GAME, A_TO, A_LANG, A_CATALOG, A_CAFILE, A_NTP, A_USENTP, A_TZ, A_DST, A_EMAIL, A_SERVER, A_N };
   LONG args[A_N];
   struct RDArgs *rd;
   const char *cmd, *ntp, *catalog_src;
@@ -353,6 +357,22 @@ int main(void)
   lang = hub_lang((const char *)args[A_LANG]);
   printf("WARP HUB %s (Shell)\n", WARPHUB_VERSION);
 
+  if (stricmp(cmd, "REPORT") == 0) {
+    char result[120], ver[24];
+    snprintf(ver, sizeof(ver), "WarpHub-%s", WARPHUB_VERSION);
+    if (args[A_GAME] == NULL) {
+      printf("REPORT \"<text>\" [EMAIL=<e-mail>] [SERVER=<host:port>]\n");
+    } else if (hub_report_send(args[A_SERVER] ? (const char *)args[A_SERVER] : HUB_REPORT_SERVER, ver,
+                               args[A_EMAIL] ? (const char *)args[A_EMAIL] : "",
+                               (const char *)args[A_GAME], "WarpHubCLI", result, sizeof(result))) {
+      printf("Sent: report %s\n", result);
+      rc = RETURN_OK;
+    } else {
+      printf("Not sent: %s\n", result);
+    }
+    FreeArgs(rd);
+    return rc;
+  }
   if (stricmp(cmd, "SETCLOCK") == 0 && args[A_GAME] != NULL &&
       stricmp((const char *)args[A_GAME], "NET") != 0) {
     rc = set_clock_by_hand((const char *)args[A_GAME]);

@@ -40,6 +40,11 @@ DAS FENSTER
   EU-Sommerzeit kann automatisch gelten). Gestellt wird die Systemuhr und,
   wenn vorhanden, die Batterie-Uhr. Ohne Klick in diesem Fenster aendert
   WARP HUB die Uhr nie.
+- An den Autor schreiben: der Knopf mit dem Briefumschlag in der Titelleiste
+  (oder die Taste F10 oder Help) oeffnet ein Fenster fuer deine E-Mail und
+  eine Nachricht bis 1000 Zeichen (Fehler, Idee, Frage). Senden schickt sie
+  an den Spieleserver des Autors mit der Version von WARP HUB, dem
+  Prozessor, dem System und der Warp-Karte; Beenden schliesst das Fenster.
 - Die Galerie: Bild, Name und Zustand (installiert, neue Version, verfuegbar).
   Auswahl mit der Maus oder den Pfeiltasten.
 - Darunter: Beschreibung, Anforderungen und Versionsgeschichte.
@@ -67,7 +72,8 @@ DAS FENSTER
                          Symbol (mit seinen Tool Types)
   Sprache              - Deutsch, Englisch, Polnisch
 - Tasten: Pfeile - Auswahl und Blaettern, 1-8 - Gruppen, Return - Spiel
-  starten, Help - Startanleitung, Esc - Ende.
+  starten, F1 - geladene Dateien, F2 - Uhr, F10 / Help - an den Autor
+  schreiben, Esc - Ende.
 
 DEINE DATEIEN
 WARP HUB ueberschreibt nie die Dateien des Spielers: Spieldaten, Einstellungen

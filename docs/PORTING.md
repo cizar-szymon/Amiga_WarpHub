@@ -1339,3 +1339,39 @@ works, and a requester says it - the catalog of the last Refresh, no new games o
 Test, Amiga 1, `RAM:WarpHub-test` with a copy of the cache, `CATALOG https://offline.invalid/...`:
 title "WARP HUB 0.22 jest offline - Katalog z pamieci (brak polaczenia: Host offline.invalid
 not found.)", the requester in the middle of the window, the tiles of the cached catalog.
+
+## 0.23: long names, ZOD.info twice, restart after an update, a message to the author (29.11.2026)
+
+**Error 205 with long names (user's report: AmiWargus `Act_IV_-_Return_to_Azeroth.png`).** A file is
+downloaded to `<name>.upd` and renamed at the end. The FFS of `WorkSD:` on Amiga 1 cuts a new name to
+31 characters without an error, but a lookup with the long name does not find it: for every name of
+27+ characters the `.upd` came whole and could not be renamed ("Cannot put ... in place (error 205)").
+Shown on Amiga 1: `Echo >WorkSD:Act_IV_-_Return_to_Azeroth.png.upd` made
+`Act_IV_-_Return_to_Azeroth.png.` (31). Games with such names: AmiWargus (dozens), Diablo, Syndicate
+Wars, AmiXcom, the release texts and their icons of most games.
+Fix (`hub_install.c`, `upd_name`): when `<name>.upd` is over 30 characters the file comes to the first
+16 characters + `~` + 8 of its SHA-256 + `.upd` (29). Test, Amiga 1, WarpHubCLI, Syndicate Wars from
+GitHub into `WorkSD:WarpHub-test`: 0.22 install code - failed (rc 20); 0.23 - all 108 files, the long
+names in place (`004_Electric_Piano_1_Rhodes.pat`, 31), no `.upd` left.
+
+**Error 205 with `Zod.info` (user and a friend, from RP4).** The full ZIP of ZOD has `ZOD/` and
+`ZOD.info` at the top: `make_private.py` did not take `ZOD` as the root and added the drawer icon
+`Zod.info` again - two catalog entries of one file for AmigaDOS (case-blind). Fix: `.info` at the top
+is not a root; an extra file the same as a ZIP file up to case is left out. Private catalog: ZOD 189 ->
+188 files, one `ZOD.info` (K).
+
+**Restart after updating itself (user's request).** After its own update: "WARP HUB X is installed.
+Start the new version now?" - "Restart now | Later". Restart: prefs saved, the new program started as
+from its icon (`OpenWorkbenchObject` of PROGDIR:WarpHub), this one ends (`quit_now`). When the new one
+does not start this one stays and says so. Works from 0.23 on (the old program asks).
+
+**Write to the author (user's request).** An envelope button left of the clock in the title bar, F10
+and Help (Help showed the start instructions before; they stay on their button): a window with the
+e-mail (kept for the session), a message of up to 1000 letters (texteditor.gadget; a string gadget
+without it), Send / Exit. `hub_report.c` sends it to the game server as the games send bug reports
+(REPORT 1 WarpHub-<v> HUB, FIELD email / text / machine, DONE -> REPORTED <n>), with the processor,
+Kickstart, Warp card and screen size; no files, nothing of the prefs. Not sent: the window stays.
+The game server knows "WarpHub-" since 29.11.2026 (Amiga_GameSerwer, subpage /warphub).
+`WarpHubCLI REPORT "<text>" [EMAIL=] [SERVER=]` for tests. Test, Amiga 1: no answer / unknown host -
+the right message; to the game server - "Sent: report 29", shown on /warphub. The window itself
+(mouse) and the restart are checked by the user.

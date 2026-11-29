@@ -51,6 +51,28 @@ static int full_name(char *out, int outlen, const char *dest, const char *path,
   return 1;
 }
 
+/* The name a file is downloaded to before it is put in place: <file>.upd, but
+ * when that is longer than 30 characters (FFS) a short one: the first 16
+ * characters, "~", 8 of the SHA-256 and ".upd". FFS cuts a longer name to 30
+ * characters without an error, so the .upd of a name of 30 characters was the
+ * file itself: put in place deleted it as the old one and the rename failed
+ * (error 205, AmiWargus Act_IV_-_Return_to_Azeroth.png, 29.11.2026). */
+#define FFS_NAME 30
+static int upd_name(char *out, int outlen, const char *dest, const char *path,
+                    const HubFile *f)
+{
+  char rel[NAME_LEN];
+  const char *base = strrchr(path, '/');
+  int dirlen;
+  base = base != NULL ? base + 1 : path;
+  if ((int)strlen(base) + 4 <= FFS_NAME) return full_name(out, outlen, dest, path, ".upd");
+  dirlen = (int)(base - path);
+  if (dirlen + 16 + 1 + 8 + 4 >= (int)sizeof(rel)) return 0;
+  memcpy(rel, path, dirlen);
+  snprintf(rel + dirlen, sizeof(rel) - dirlen, "%.16s~%.8s", base, f->sha);
+  return full_name(out, outlen, dest, rel, ".upd");
+}
+
 const char *hub_local_path(const HubGame *g, const char *path)
 {
   const char *slash = strchr(path, '/');
@@ -326,7 +348,7 @@ static int fetch_one(HubConn *c, HubGame *g, const char *dest, HubFile *file,
   }
   hub_url_path(url, sizeof(url), raw);
   make_dirs(dest, hub_local_path(g, file->path));
-  if (!full_name(name, sizeof(name), dest, hub_local_path(g, file->path), ".upd")) {
+  if (!upd_name(name, sizeof(name), dest, hub_local_path(g, file->path), file)) {
     snprintf(err, errlen, "Path too long: %s", file->path);
     return 0;
   }
@@ -427,7 +449,7 @@ static int put_in_place(HubGame *g, const char *dest, const char *old_version,
     HubFile *f = &g->files[i];
     BPTR lock;
     if (!f->need) continue;
-    full_name(from, sizeof(from), dest, hub_local_path(g, f->path), ".upd");
+    upd_name(from, sizeof(from), dest, hub_local_path(g, f->path), f);
     full_name(to, sizeof(to), dest, hub_local_path(g, f->path), "");
     lock = Lock((CONST_STRPTR)to, ACCESS_READ);
     if (lock != 0) {
@@ -556,7 +578,7 @@ int hub_uninstall(HubGame *g, const char *dest, int *removed, int *left,
     {
       /* a stopped install left it (kept for the next try) */
       char upd[NAME_LEN];
-      if (full_name(upd, sizeof(upd), dest, p, ".upd")) DeleteFile((CONST_STRPTR)upd);
+      if (upd_name(upd, sizeof(upd), dest, p, &g->files[i])) DeleteFile((CONST_STRPTR)upd);
     }
     if (DeleteFile((CONST_STRPTR)name)) {
       (*removed)++;

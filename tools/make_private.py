@@ -94,8 +94,11 @@ def unpack(zip_path, dest, extra, log, progress=None):
             done += zi.file_size
             if progress is not None:
                 progress(done, total, rel)
+    taken = {r.lower() for r in out}
     for rel, data in extra.items():
-        if rel in out:
+        if rel.lower() in taken:
+            # AmigaDOS names are case-blind: Zod.info next to ZOD.info of the ZIP
+            # would be the same file, two catalog entries and a failed install
             continue
         target = os.path.join(dest, *rel.split('/'))
         sha = hashlib.sha256(data).hexdigest()
@@ -121,9 +124,11 @@ def build(game, projects, www, log):
     zip_name, root, version = found
     zip_path = os.path.join(local, 'private', zip_name)
     with zipfile.ZipFile(zip_path) as z:
+        # the drawer icon next to the drawer (ZOD: ZOD/ and ZOD.info) is not a second root
         tops = {n.split('/')[0] for n in z.namelist()}
-    if len(tops) == 1:
-        root = tops.pop()
+    drawers = {t for t in tops if not t.lower().endswith('.info')}
+    if len(drawers) == 1:
+        root = drawers.pop()
     extra = {}
     icon = os.path.join(local, 'releases', 'amiga', root + '.info')
     if not os.path.exists(icon):

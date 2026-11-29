@@ -51,6 +51,9 @@
 #include <proto/checkbox.h>
 #include <proto/label.h>
 #include <proto/requester.h>
+#include <proto/texteditor.h>
+#include <gadgets/texteditor.h>
+#include <exec/execbase.h>
 #include <classes/requester.h>
 #include <intuition/imageclass.h>
 #include <intuition/classes.h>
@@ -79,10 +82,11 @@
 #include "hub_card.h"
 #include "hub_clock.h"
 #include "hub_time.h"
+#include "hub_report.h"
 
 extern struct WBStartup *_WBenchMsg;
 
-#define WARPHUB_VERSION "0.22"   /* tools/make_release.py reads it */
+#define WARPHUB_VERSION "0.23"   /* tools/make_release.py reads it */
 const char version_tag[] = "$VER: WarpHub " WARPHUB_VERSION " (19.11.2026)";
 
 unsigned long __stack = 65536;
@@ -131,6 +135,8 @@ enum {
   T_CLK_HANDSRC, T_CLK_FAIL, T_CLK_ERR, T_CLK_HINT1, T_CLK_HINT2, T_CLK_SUMMER,
   T_CLK_SAVE, T_CLK_GOT, T_CLK_PRESS, T_CLK_LATER, T_NOT_IN_CODE, T_NOT_IN_CODE_CAT,
   T_DATA_SHORT, T_DATA_HINT, T_NET_OLD, T_NET_NONE, T_OFFLINE,
+  T_RESTART_ASK, T_RESTART_BTN, T_RESTART_FAIL, T_REP_WIN, T_REP_EMAIL, T_REP_TEXT,
+  T_REP_SEND, T_REP_EXIT, T_REP_EMPTY, T_REP_SENDING, T_REP_DONE, T_REP_FAIL, T_REP_HINT,
   T_COUNT
 };
 
@@ -204,7 +210,20 @@ static const char *const texts[3][T_COUNT] = {
     "of the games cannot be seen now. Check the network and press Refresh.",
     "WARP HUB is offline.\n\nNo connection to the network (or the server does not answer):\n%s\n\n"
     "There is no catalog of games yet. Check the network and press Refresh.",
-    " is offline"
+    " is offline",
+    "WARP HUB %s is installed.\n\nStart the new version now? WARP HUB closes and opens again.",
+    "Restart now|Later",
+    "The new WARP HUB could not be started.\nClose WARP HUB and start it again.",
+    "Write to the author",
+    "Your e-mail:",
+    "Message:",
+    "Send", "Exit",
+    "Write the message first.",
+    "Sending the message...",
+    "Thank you, the message is sent (number %s).",
+    "The message was not sent: %s",
+    "A bug, an idea, a question - up to 1000 letters. It goes to the game server of\n"
+    "the author with your e-mail, the version of WARP HUB, the processor and the system."
   },
   { /* pl */
     "Odswiez", "Zainstaluj", "Aktualizuj", "Sprawdz pliki", "Przerwij", "Zainstalowana %s",
@@ -275,7 +294,20 @@ static const char *const texts[3][T_COUNT] = {
     "wersji gier teraz nie widac. Sprawdz siec i nacisnij Odswiez.",
     "WARP HUB jest offline.\n\nBrak polaczenia z siecia (albo serwer nie odpowiada):\n%s\n\n"
     "Katalogu gier jeszcze nie ma. Sprawdz siec i nacisnij Odswiez.",
-    " jest offline"
+    " jest offline",
+    "WARP HUB %s jest zainstalowany.\n\nUruchomic teraz nowa wersje? WARP HUB zamknie sie i otworzy ponownie.",
+    "Uruchom ponownie|Pozniej",
+    "Nie udalo sie uruchomic nowego WARP HUB.\nZamknij WARP HUB i uruchom go ponownie.",
+    "Napisz do autora",
+    "Twoj e-mail:",
+    "Wiadomosc:",
+    "Wyslij", "Wyjdz",
+    "Najpierw wpisz wiadomosc.",
+    "Wysylanie wiadomosci...",
+    "Dziekujemy, wiadomosc wyslana (numer %s).",
+    "Wiadomosc nie zostala wyslana: %s",
+    "Blad, pomysl, pytanie - do 1000 znakow. Idzie na serwer gier autora razem\n"
+    "z Twoim e-mailem, wersja WARP HUB, procesorem i systemem."
   },
   { /* de */
     "Aktualisieren", "Installieren", "Update", "Dateien pr\xfc" "fen", "Abbrechen",
@@ -349,7 +381,20 @@ static const char *const texts[3][T_COUNT] = {
     "Versionen sind jetzt nicht zu sehen. Pr\xfc" "fe das Netz und dr\xfc" "cke Aktualisieren.",
     "WARP HUB ist offline.\n\nKeine Verbindung zum Netz (oder der Server antwortet nicht):\n%s\n\n"
     "Es gibt noch keinen Katalog. Pr\xfc" "fe das Netz und dr\xfc" "cke Aktualisieren.",
-    " ist offline"
+    " ist offline",
+    "WARP HUB %s ist installiert.\n\nDie neue Version jetzt starten? WARP HUB schlie\xdf" "t sich und \xf6" "ffnet sich neu.",
+    "Neu starten|Sp\xe4" "ter",
+    "Der neue WARP HUB lie\xdf" " sich nicht starten.\nWARP HUB schlie\xdf" "en und neu starten.",
+    "An den Autor schreiben",
+    "Deine E-Mail:",
+    "Nachricht:",
+    "Senden", "Beenden",
+    "Schreib zuerst die Nachricht.",
+    "Die Nachricht wird gesendet...",
+    "Danke, die Nachricht ist gesendet (Nummer %s).",
+    "Die Nachricht wurde nicht gesendet: %s",
+    "Ein Fehler, eine Idee, eine Frage - bis 1000 Zeichen. Sie geht an den Spieleserver\n"
+    "des Autors mit deiner E-Mail, der Version von WARP HUB, dem Prozessor und dem System."
   }
 };
 
@@ -380,7 +425,7 @@ static char test_key[32], test_dir[256], test_gamesdir[256], test_card[32];
 /* --- state --------------------------------------------------------------- */
 
 enum { GID_LANG = 1, GID_REFRESH, GID_GALLERY, GID_SCROLL, GID_PAGE, GID_INSTALL, GID_STOP,
-       GID_NOTES, GID_PROGRESS, GID_REQ, GID_GAMESDIR, GID_APPSDIR, GID_UPDATE, GID_GUIDE, GID_RUN, GID_LOCK, GID_FILES, GID_CLOCK, GID_FILTER };     /* GID_FILTER + 0..FILTERS-1 */
+       GID_NOTES, GID_PROGRESS, GID_REQ, GID_GAMESDIR, GID_APPSDIR, GID_UPDATE, GID_GUIDE, GID_RUN, GID_LOCK, GID_FILES, GID_CLOCK, GID_REPORT, GID_FILTER };     /* GID_FILTER + 0..FILTERS-1 */
 
 typedef struct Tile {
   Object *dt;                /* the picture (datatype), NULL = none */
@@ -2111,6 +2156,8 @@ static Class *lock_class;
 static Object *lock_img;
 static Object *files_img;              /* the button "Downloaded files" left of it */
 static Object *clock_img;              /* the button "Clock" left of that */
+static Object *report_img;             /* "Write to the author" left of the clock */
+static struct Gadget *report_gad;
 static struct Gadget *clock_gad;
 static struct Gadget *files_gad;
 static struct Gadget *lock_gad;
@@ -2140,6 +2187,22 @@ static ULONG lock_dispatch(Class *cl, Object *o, Msg msg)
     Move(rp, x + w - 1, y + 1);
     Draw(rp, x + w - 1, y + h - 1);
     Draw(rp, x + 1, y + h - 1);
+    if (o == report_img) {
+      /* an envelope: a frame and the flap down to the middle */
+      int ex = x + w / 5, ew = w * 3 / 5, ey = y + 3, eh = h - 6, i;
+      if (eh < 5) eh = 5;
+      SetAPen(rp, dp[TEXTPEN]);
+      RectFill(rp, ex, ey, ex + ew - 1, ey);
+      RectFill(rp, ex, ey + eh - 1, ex + ew - 1, ey + eh - 1);
+      RectFill(rp, ex, ey, ex, ey + eh - 1);
+      RectFill(rp, ex + ew - 1, ey, ex + ew - 1, ey + eh - 1);
+      for (i = 0; i < ew / 2; i++) {
+        int fy = ey + i * (eh - 1) / ew;
+        RectFill(rp, ex + i, fy, ex + i, fy);
+        RectFill(rp, ex + ew - 1 - i, fy, ex + ew - 1 - i, fy);
+      }
+      return 0;
+    }
     if (o == clock_img) {
       /* a clock face: a ring (rounded square) and two hands */
       int cx = x + w / 2, cy = y + h / 2, r = (h - 6) / 2;
@@ -2192,6 +2255,15 @@ static ULONG lock_dispatch(Class *cl, Object *o, Msg msg)
 
 static void lock_remove(void)
 {
+  if (report_gad != NULL) {
+    if (win != NULL) RemoveGList(win, report_gad, 1);
+    DisposeObject((Object *)report_gad);
+    report_gad = NULL;
+  }
+  if (report_img != NULL) {
+    DisposeObject(report_img);
+    report_img = NULL;
+  }
   if (clock_gad != NULL) {
     if (win != NULL) RemoveGList(win, clock_gad, 1);
     DisposeObject((Object *)clock_gad);
@@ -2283,6 +2355,18 @@ static void lock_add(void)
       RefreshGList(clock_gad, win, NULL, 1);
     }
   }
+  /* "Write to the author": left of the clock */
+  report_img = NewObject(lock_class, NULL, IA_Width, w, IA_Height, h, TAG_DONE);
+  if (report_img != NULL) {
+    report_gad = (struct Gadget *)NewObject(NULL, (ClassID)"buttongclass",
+        GA_ID, GID_REPORT, GA_RelVerify, TRUE, GA_TopBorder, TRUE,
+        GA_RelRight, left - 3 * w, GA_Top, 0, GA_Width, w, GA_Height, h,
+        GA_Image, (ULONG)report_img, TAG_DONE);
+    if (report_gad != NULL) {
+      AddGList(win, report_gad, 0, 1, NULL);
+      RefreshGList(report_gad, win, NULL, 1);
+    }
+  }
 }
 
 static void files_redraw(void)
@@ -2293,6 +2377,30 @@ static void files_redraw(void)
 static void lock_redraw(void)
 {
   if (win != NULL && lock_gad != NULL) RefreshGList(lock_gad, win, NULL, 1);
+}
+
+/* After WARP HUB updated itself: the new program started as from its icon
+ * (stack and Tool Types of WarpHub.info, OpenWorkbenchObject), then this one
+ * ends (quit_now). The running program is all in memory: its file is not
+ * held. When the new one does not start, this one stays and says so. */
+static int quit_now = 0;
+
+static void restart_self(void)
+{
+  char prog[300];
+  BPTR dir = GetProgramDir();
+  if (dir == 0 || !NameFromLock(dir, (STRPTR)prog, sizeof(prog)) ||
+      !AddPart((STRPTR)prog, (CONST_STRPTR)"WarpHub", sizeof(prog))) {
+    ask(TX(T_RESTART_FAIL), TX(T_OK));
+    return;
+  }
+  hub_prefs_save(&prefs, PREFS_FILE);
+  if (WorkbenchBase == NULL) WorkbenchBase = OpenLibrary((CONST_STRPTR)"workbench.library", 44);
+  if (WorkbenchBase == NULL || !OpenWorkbenchObjectA((STRPTR)prog, NULL)) {
+    ask(TX(T_RESTART_FAIL), TX(T_OK));
+    return;
+  }
+  quit_now = 1;
 }
 
 /* the login window: 1 log in, 2 log out, 0 cancel */
@@ -2631,9 +2739,9 @@ static void worker_news(void)
       set_progress(0, 0);
       if (strcmp(g->key, SELF_KEY) == 0 && work.plan.files > 0 && !test_dir[0]) {
         char r[300];
-        snprintf(r, sizeof(r), TX(T_RESTART), v);
+        snprintf(r, sizeof(r), TX(T_RESTART_ASK), v);
         refresh_all();
-        ask(r, TX(T_OK));
+        if (ask(r, TX(T_RESTART_BTN)) == 1) restart_self();
       } else if (g->readmes > 0 && work.plan.files > 0 && !test_dir[0]) {
         refresh_all();
         show_guide();           /* what to add and where */
@@ -3099,6 +3207,170 @@ static LONG clock_default_zone(void)
     }
   }
   return 60;
+}
+
+/* "Write to the author" (the envelope in the title bar, Help, F10): the e-mail
+ * of the player and a message of up to 1000 letters to the game server of the
+ * author, with the version of WARP HUB, the processor, the system and the card.
+ * The text in a texteditor.gadget (OS 3.2), a string gadget without it. */
+struct Library *TextFieldBase = NULL;
+static char report_email[96];
+
+static void report_machine(char *out, int len)
+{
+  struct ExecBase *eb = *(struct ExecBase **)4;
+  UWORD f = eb->AttnFlags;
+  const char *cpu = (f & 0x80) ? "68060" : (f & AFF_68040) ? "68040" : (f & AFF_68030) ? "68030" :
+                    (f & AFF_68020) ? "68020" : "68000";
+  snprintf(out, len, "%s%s, Kickstart %d.%d, %s%s, screen %dx%d", cpu,
+           (f & (AFF_FPU40 | AFF_68881)) ? " FPU" : "",
+           (int)eb->LibNode.lib_Version, (int)eb->SoftVer,
+           card.warp ? "Warp " : "no Warp card", card.warp ? card.name : "",
+           scr != NULL ? (int)scr->Width : 0, scr != NULL ? (int)scr->Height : 0);
+}
+
+/* the text of the message into msg (size > HUB_REPORT_TEXT) */
+static void report_text(Object *s_text, struct Window *w2, int editor, char *msg, int size)
+{
+  ULONG v = 0;
+  msg[0] = 0;
+  if (editor) {
+    STRPTR t = (STRPTR)DoGadgetMethod((struct Gadget *)s_text, w2, NULL,
+                                      GM_TEXTEDITOR_ExportText, NULL);
+    if (t != NULL) {
+      strncpy(msg, (char *)t, size - 1);
+      msg[size - 1] = 0;
+      FreeVec(t);
+    }
+  } else {
+    GetAttr(STRINGA_TextVal, s_text, &v);
+    strncpy(msg, v ? (char *)v : "", size - 1);
+    msg[size - 1] = 0;
+  }
+}
+
+/* 1 when sent (the window closes), 0 when not (it stays: the text is not lost) */
+static int report_send(Object *gw, struct Window *w2, Object *s_email, Object *s_text, int editor)
+{
+  char msg[HUB_REPORT_TEXT + 64], answer[120], machine[160], ver[24], body[300];
+  ULONG v = 0;
+  int n, ok;
+  GetAttr(STRINGA_TextVal, s_email, &v);
+  strncpy(report_email, v ? (char *)v : "", sizeof(report_email) - 1);
+  report_email[sizeof(report_email) - 1] = 0;
+  report_text(s_text, w2, editor, msg, sizeof(msg));
+  /* the end of the text without empty lines and spaces */
+  n = (int)strlen(msg);
+  while (n > 0 && (msg[n - 1] == '\n' || msg[n - 1] == ' ')) msg[--n] = 0;
+  if (n == 0) {
+    ask(TX(T_REP_EMPTY), TX(T_OK));
+    return 0;
+  }
+  if (n > HUB_REPORT_TEXT) msg[HUB_REPORT_TEXT] = 0;
+  report_machine(machine, sizeof(machine));
+  snprintf(ver, sizeof(ver), "WarpHub-%s", WARPHUB_VERSION);
+  set_status(TX(T_REP_SENDING));
+  SetAttrs(gw, WA_BusyPointer, TRUE, TAG_DONE);
+  ok = hub_report_send(HUB_REPORT_SERVER, ver, report_email, msg, machine, answer, sizeof(answer));
+  SetAttrs(gw, WA_BusyPointer, FALSE, TAG_DONE);
+  snprintf(body, sizeof(body), TX(ok ? T_REP_DONE : T_REP_FAIL), answer);
+  set_status(body);
+  ask(body, TX(T_OK));
+  return ok;
+}
+
+static void show_report(void)
+{
+  Object *gw, *lay, *s_email, *s_text = NULL;
+  struct Window *w2;
+  ULONG sig = 0, result;
+  UWORD code;
+  int done = -1, editor;
+  StringBase = OpenLibrary((CONST_STRPTR)"gadgets/string.gadget", 44);
+  LabelBase = OpenLibrary((CONST_STRPTR)"images/label.image", 44);
+  TextFieldBase = OpenLibrary((CONST_STRPTR)"gadgets/texteditor.gadget", 0);
+  editor = TextFieldBase != NULL;
+  if (StringBase == NULL || LabelBase == NULL || win == NULL) goto out;
+  if (editor) {
+    s_text = NewObject(TEXTEDITOR_GetClass(), NULL,
+        GA_ID, 2, GA_RelVerify, TRUE, GA_TabCycle, TRUE,
+        GA_TEXTEDITOR_Contents, (ULONG)"",
+        TAG_END);
+    if (s_text == NULL) editor = 0;
+  }
+  if (!editor) {
+    s_text = NewObject(STRING_GetClass(), NULL,
+        GA_ID, 2, GA_RelVerify, TRUE, GA_TabCycle, TRUE,
+        STRINGA_MaxChars, HUB_REPORT_TEXT, STRINGA_TextVal, (ULONG)"",
+        STRINGA_MinVisible, 50,
+        TAG_END);
+  }
+  gw = NewObject(WINDOW_GetClass(), NULL,
+      WA_Title, (ULONG)TX(T_REP_WIN),
+      WA_PubScreen, (ULONG)scr,
+      WA_DragBar, TRUE, WA_DepthGadget, TRUE, WA_CloseGadget, TRUE, WA_SizeGadget, TRUE,
+      WA_Activate, TRUE,
+      WA_IDCMP, IDCMP_RAWKEY,
+      WINDOW_RefWindow, (ULONG)win,
+      WINDOW_Position, WPOS_CENTERWINDOW,
+      WINDOW_Layout, (ULONG)(lay = NewObject(LAYOUT_GetClass(), NULL, LAYOUT_Orientation, LAYOUT_ORIENT_VERT,
+        LAYOUT_SpaceOuter, TRUE,
+        LAYOUT_AddImage, (ULONG)NewObject(LABEL_GetClass(), NULL, LABEL_Text, (ULONG)TX(T_REP_HINT), TAG_END),
+        CHILD_WeightedHeight, 0,
+        LAYOUT_AddChild, (ULONG)(s_email = NewObject(STRING_GetClass(), NULL,
+          GA_ID, 1, GA_RelVerify, TRUE, GA_TabCycle, TRUE,
+          STRINGA_MaxChars, sizeof(report_email) - 1, STRINGA_TextVal, (ULONG)report_email,
+          STRINGA_MinVisible, 30,
+        TAG_END)),
+        CHILD_Label, (ULONG)NewObject(LABEL_GetClass(), NULL, LABEL_Text, (ULONG)TX(T_REP_EMAIL), TAG_END),
+        CHILD_WeightedHeight, 0,
+        LAYOUT_AddChild, (ULONG)s_text,
+        CHILD_Label, (ULONG)NewObject(LABEL_GetClass(), NULL, LABEL_Text, (ULONG)TX(T_REP_TEXT), TAG_END),
+        CHILD_MinHeight, editor ? 100 : 0,
+        CHILD_WeightedHeight, editor ? 100 : 0,
+        LAYOUT_AddChild, (ULONG)(NewObject(LAYOUT_GetClass(), NULL,
+          LAYOUT_Orientation, LAYOUT_ORIENT_HORIZ, LAYOUT_EvenSize, TRUE,
+          LAYOUT_AddChild, (ULONG)NewObject(BUTTON_GetClass(), NULL,
+            GA_ID, 10, GA_RelVerify, TRUE, GA_Text, (ULONG)TX(T_REP_SEND), TAG_END),
+          LAYOUT_AddChild, (ULONG)NewObject(BUTTON_GetClass(), NULL,
+            GA_ID, 11, GA_RelVerify, TRUE, GA_Text, (ULONG)TX(T_REP_EXIT), TAG_END),
+        TAG_END)),
+        CHILD_WeightedHeight, 0,
+      TAG_END)),
+    TAG_END);
+  if (gw == NULL) goto out;
+  SetAttrs(win_obj, WA_BusyPointer, TRUE, TAG_DONE);
+  w2 = (struct Window *)RA_OpenWindow(gw);
+  if (w2 != NULL) {
+    GetAttr(WINDOW_SigMask, gw, &sig);
+    ActivateLayoutGadget((struct Gadget *)lay, w2, NULL, (ULONG)(report_email[0] ? s_text : s_email));
+  }
+  while (w2 != NULL && done < 0) {
+    ULONG s = Wait(sig | SIGBREAKF_CTRL_C);
+    if (s & SIGBREAKF_CTRL_C) {
+      SetSignal(SIGBREAKF_CTRL_C, SIGBREAKF_CTRL_C);
+      done = 0;
+    }
+    while ((result = RA_HandleInput(gw, &code)) != WMHI_LASTMSG) {
+      switch (result & WMHI_CLASSMASK) {
+        case WMHI_CLOSEWINDOW: done = 0; break;
+        case WMHI_RAWKEY: if (code == 0x45) done = 0; break;     /* Esc */
+        case WMHI_GADGETUP:
+          switch (result & WMHI_GADGETMASK) {
+            case 10: if (report_send(gw, w2, s_email, s_text, editor)) done = 1; break;
+            case 11: done = 0; break;
+          }
+          break;
+      }
+    }
+  }
+  DisposeObject(gw);       /* closes its window */
+  SetAttrs(win_obj, WA_BusyPointer, FALSE, TAG_DONE);
+out:
+  if (TextFieldBase != NULL) CloseLibrary(TextFieldBase);
+  if (LabelBase != NULL) CloseLibrary(LabelBase);
+  if (StringBase != NULL) CloseLibrary(StringBase);
+  TextFieldBase = StringBase = LabelBase = NULL;
 }
 
 static void show_clock(void)
@@ -3753,6 +4025,7 @@ int main(void)
     sigs = Wait(win_sig | work_mask | SIGBREAKF_CTRL_C);
     if (sigs & SIGBREAKF_CTRL_C) done = 1;
     if (sigs & work_mask) worker_news();
+    if (quit_now) done = 1;
     if (sigs & win_sig) {
       ULONG result;
       UWORD code;
@@ -3785,7 +4058,7 @@ int main(void)
             if (code == 0x7A || code == 0x4C) scroll_rows(-1);       /* wheel / up */
             else if (code == 0x7B || code == 0x4D) scroll_rows(1);   /* wheel / down */
             else if (code == 0x45) done = 1;                         /* Esc */
-            else if (code == 0x5F) show_guide();                     /* Help */
+            else if (code == 0x5F || code == 0x59) show_report();    /* Help, F10: to the author */
             else if (code == 0x50) show_files();                     /* F1: downloaded files */
             else if (code == 0x51) show_clock();                     /* F2: clock */
             else if (code == 0x46 && work.busy) hub_worker_break();  /* Del: Stop */
@@ -3819,6 +4092,7 @@ int main(void)
               case GID_LOCK: login(); break;
               case GID_FILES: show_files(); break;
               case GID_CLOCK: show_clock(); break;
+              case GID_REPORT: show_report(); break;
               case GID_APPSDIR: choose_games_dir(1); break;
               case GID_FILTER: case GID_FILTER + 1: case GID_FILTER + 2: case GID_FILTER + 3:
               case GID_FILTER + 4: case GID_FILTER + 5: case GID_FILTER + 6: case GID_FILTER + 7:

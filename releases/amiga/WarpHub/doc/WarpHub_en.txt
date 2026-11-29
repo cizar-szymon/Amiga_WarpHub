@@ -38,6 +38,11 @@ THE WINDOW
   automatically). The system clock is set, and the battery clock when the
   Amiga has one. Without a click in this window WARP HUB never changes the
   clock.
+- Write to the author: the button with an envelope in the title bar (or the
+  key F10 or Help) opens a window for your e-mail and a message of up to
+  1000 letters (a bug, an idea, a question). Send sends it to the game
+  server of the author with the version of WARP HUB, the processor, the
+  system and the Warp card; Exit closes the window.
 - The gallery: picture, name and state (installed, new version, available).
   Choose with the mouse or the arrow keys.
 - Below: the description of the game, its requirements and its history of
@@ -63,7 +68,8 @@ THE WINDOW
                       (with its Tool Types)
   language          - English, Polish, German
 - Keys: arrows - choose and scroll, 1-8 - groups, Return - run the game,
-  Help - how to start, Esc - quit.
+  F1 - downloaded files, F2 - clock, F10 / Help - write to the author,
+  Esc - quit.
 
 YOUR FILES
 WARP HUB never overwrites the player's files: game data, settings (*.ini,

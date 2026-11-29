@@ -38,6 +38,10 @@ OKNO
   moze byc wlaczany automatycznie). Ustawiany jest zegar systemu i zegar
   z bateria, jesli Amiga go ma. Bez klikniecia w tym oknie WARP HUB zegara
   nie zmienia.
+- Napisz do autora: przycisk z koperta na pasku tytulu (albo klawisz F10
+  lub Help) otwiera okno na e-mail i wiadomosc do 1000 znakow (blad, pomysl,
+  pytanie). Wyslij wysyla ja na serwer gier autora razem z wersja WARP HUB,
+  procesorem, systemem i karta Warp; Wyjdz zamyka okno.
 - Galeria gier: obrazek, nazwa i stan (zainstalowana, nowa wersja, do
   pobrania). Wybor myszka albo strzalkami.
 - Pod galeria: opis gry, wymagania i historia wydan.
@@ -63,7 +67,8 @@ OKNO
                             ikona (z jej Tool Types)
   jezyk                   - polski, angielski, niemiecki
 - Klawisze: strzalki - wybor gry i przewijanie, 1-8 - grupy, Return -
-  uruchom gre, Help - instrukcja uruchomienia, Esc - koniec.
+  uruchom gre, F1 - pobrane pliki, F2 - zegar, F10 / Help - napisz do
+  autora, Esc - koniec.
 
 TWOJE PLIKI
 WARP HUB nie nadpisuje plikow gracza: danych gry, ustawien (*.ini, *.prefs),
