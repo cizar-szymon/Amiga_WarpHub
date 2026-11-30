@@ -1,0 +1,19 @@
+# WARP HUB: Urban Strike (format: tools/game_files.py)
+NAME en Urban Strike
+DESC en The 1994 Electronic Arts helicopter game from the Mega Drive, never released on the Amiga: the original code runs natively on the 68060.
+DESC pl Gra Electronic Arts z 1994 roku z Mega Drive, nigdy niewydana na Amigę: śmigłowiec bojowy, oryginalny kod działa wprost na 68060.
+DESC de Das Hubschrauberspiel von Electronic Arts (1994) vom Mega Drive, nie für den Amiga erschienen: der Originalcode läuft direkt auf dem 68060.
+TAGS warp
+REQ en 68060, Fast RAM
+REQ en AmigaOS 3.2, RTG, mmu.library
+REQ en Data: your own ROM (Urban Strike, USA/Europe)
+REQ pl 68060, Fast RAM
+REQ pl AmigaOS 3.2, RTG, mmu.library
+REQ pl Dane: własny ROM (Urban Strike, USA/Europe)
+REQ de 68060, Fast RAM
+REQ de AmigaOS 3.2, RTG, mmu.library
+REQ de Daten: eigenes ROM (Urban Strike, USA/Europe)
+REPO cizar-szymon/Amiga_Game_UrbanStrike
+ORDER 75
+LOCAL UrbanStrike
+IMAGE-SOURCE UrbanStrike/private/Kafelek.jpg 3 0 1309 816
