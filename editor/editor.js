@@ -252,10 +252,8 @@ function drawList() {
     if (current && !current.isNew && current.key === e.key) li.className = 'sel';
     const n = document.createElement('span');
     n.textContent = e.game.name.pl || e.game.name.en;
-    const k = document.createElement('span');
-    k.className = 'k';
-    k.textContent = e.key;
-    li.append(n, k);
+    n.title = e.key;               // the key: in the form (and as a tooltip)
+    li.append(n);
     li.addEventListener('click', () => {
       current = { ...e, isNew: false };
       toForm(current);
