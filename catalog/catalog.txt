@@ -91,6 +91,45 @@ FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e X War
 FILE 977 f882fa099fd7a2966a4c4a9a8ee50f2fccfb3b46ea46e50fc0f6d526d5d5dcc3 X WarpNetMonitor/doc/WarpNetMonitor_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 X WarpNetMonitor/doc/WarpNetMonitor_release_en.txt.info
 END
+GAME imp3
+NAME en IMP3
+DESC en IMP3 by Juen (Paweł Nowak), "Do ANY stuff on Amiga!": over 200 000 songs from the internet (MOD, SID, AHX, XM…), a cloud disk with one-click start (WHDLoad, C64 and ZX emulators), chat, network games, a GPT bot and web / PDF. One program for any Amiga and any Kickstart; it updates itself. Distributed with the author's permission.
+DESC pl IMP3 autorstwa Juena (Paweł Nowak), „Do ANY stuff on Amiga!”: ponad 200 000 utworów z internetu (MOD, SID, AHX, XM…), dysk w chmurze z uruchamianiem jednym kliknięciem (WHDLoad, emulatory C64 i ZX), czat, gry sieciowe, bot GPT oraz WWW i PDF. Jeden program na każdą Amigę i każdy Kickstart; aktualizuje się sam. Rozprowadzany za zgodą autora.
+DESC de IMP3 von Juen (Paweł Nowak), „Do ANY stuff on Amiga!“: über 200 000 Musikstücke aus dem Internet (MOD, SID, AHX, XM…), eine Cloud-Platte mit Start per Klick (WHDLoad, C64- und ZX-Emulatoren), Chat, Netzwerkspiele, ein GPT-Bot sowie Web und PDF. Ein Programm für jeden Amiga und jeden Kickstart; es aktualisiert sich selbst. Mit Erlaubnis des Autors verteilt.
+TAGS apps,other
+REQ en Any Amiga, 68000 or newer (Kickstart 1.2+)
+REQ en TCP/IP stack with bsdsocket.library, or the impbox device
+REQ pl Każda Amiga, 68000 lub nowszy (Kickstart 1.2+)
+REQ pl Stos TCP/IP z bsdsocket.library albo urządzenie impbox
+REQ de Jeder Amiga, 68000 oder neuer (Kickstart 1.2+)
+REQ de TCP/IP-Stack mit bsdsocket.library oder das Gerät impbox
+REPO cizar-szymon/Amiga_IMP_Juen
+BRANCH main
+VERSION 3.461
+ZIP IMP3-3.461.zip 83537
+SIZE 103413
+IMAGE 9971 b1f346318e2f72c14f3e564f621974abd1a03e61eb6f58b856e80e7d2935920a images/imp3.png
+NOTES en IMP3/doc/IMP3_release_en.txt
+NOTES pl IMP3/doc/IMP3_release.txt
+NOTES de IMP3/doc/IMP3_release_de.txt
+FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K IMP3.info
+FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N IMP3/doc.info
+FILE 1436 49e4ca149c2218a554b76e3d04aeed23a03f19f4519dd4d6b577596fa9aa76e6 N IMP3/doc/IMP3.txt
+FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N IMP3/doc/IMP3.txt.info
+FILE 1453 92f6fbeeb3449f05aafa03cdc6176c317939c1e6722bb4d63d3c771ebbec6081 N IMP3/doc/IMP3_de.txt
+FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N IMP3/doc/IMP3_de.txt.info
+FILE 1397 6fe8b41947c883256c1d6259e82be7d92c1d3de789726bc5a4f5dc018aff00d8 N IMP3/doc/IMP3_en.txt
+FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N IMP3/doc/IMP3_en.txt.info
+FILE 492 d750641e672881a65b994537cf879ec62ce9e51076fcdbd018d943e16d86802f N IMP3/doc/IMP3_release.txt
+FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N IMP3/doc/IMP3_release.txt.info
+FILE 514 e20bd72fc24b3f0fb06c6a470eb3abdeab30e19207f34973b1bdee20484f9411 N IMP3/doc/IMP3_release_de.txt
+FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N IMP3/doc/IMP3_release_de.txt.info
+FILE 475 aa27eb503bfbc1bffd04eaf27343692b880dca868b9d49cf09256df764cc71f8 N IMP3/doc/IMP3_release_en.txt
+FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N IMP3/doc/IMP3_release_en.txt.info
+FILE 12300 4ed09ccfde292ddbf19f145380488bbc6a4d753927172a16a00a9bbdfb0501ab N IMP3/doc/imp3.readme
+FILE 54564 bd95dd7562a1295be5126d58f99b4a616ff41ebfd0a779a7b7dfbecf15c3a294 N IMP3/imp3
+FILE 1556 3b678dbbffe3db81cc52c900965f696bff2946968c33204c0bbfb63ea323d262 K IMP3/imp3.info
+END
 GAME settlers
 NAME en The Settlers
 NAME de Die Siedler
@@ -962,28 +1001,28 @@ REQ de AmigaOS 3.2, RTG, mmu.library
 REQ de Daten: eigenes ROM (Urban Strike, USA/Europe)
 REPO cizar-szymon/Amiga_Game_UrbanStrike
 BRANCH main
-VERSION 0.1
-ZIP UrbanStrike-0.1.zip 16356868
-SIZE 32009277
+VERSION 0.2
+ZIP UrbanStrike-0.2.zip 16358337
+SIZE 32012358
 IMAGE 26716 6e0ceaca86aa9b93c23d739efc70e7226c415abaa030c8dd7322be8aed652f5e images/urbanstrike.png
 NOTES en UrbanStrike/doc/UrbanStrike_release_en.txt
 NOTES pl UrbanStrike/doc/UrbanStrike_release.txt
 README UrbanStrike/rom/ReadMe.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K UrbanStrike.info
-FILE 32332 1f7eb6e7690880cd057a451e63c9656e6dc306e63165c419a7a6fa6684fe4115 N UrbanStrike/Urban Strike
+FILE 32332 43ef429021f73aa244e3ee78b688055afa01eb4d402c0c1a436ef4215720bf72 N UrbanStrike/Urban Strike
 FILE 6246 f85ac5a22054beefa687475af13055931dad6bd0bec5631babed46e7c8a9ab55 K UrbanStrike/Urban Strike.info
-FILE 131628 d8ac5dd09402f5c66f35315eb0a5bd37be916629c6b7bbd8fea750e28c876384 N UrbanStrike/UrbanStrikeNative
+FILE 133108 f3ea4786bf46870834b64d5270638aaa30ee55a3bd7d8c90c6992bd8497b0b60 N UrbanStrike/UrbanStrikeNative
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N UrbanStrike/doc.info
 FILE 18092 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643 N UrbanStrike/doc/COPYING
 FILE 1178 2fb40ffd899a4589f0a9676672c7aefa3b5b53bef816af5b45ae0d8ec94b1c1d N UrbanStrike/doc/Install.txt
 FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N UrbanStrike/doc/Install.txt.info
-FILE 3459 04d8f01452957c8228856463572d87a883e930479ba5ca405fa234f1cc863f97 N UrbanStrike/doc/UrbanStrike.txt
+FILE 3811 7e8059ec7b73e8965fba0083cbc9b7ef62a8b5ec0557f4d149fb2f316950bbac N UrbanStrike/doc/UrbanStrike.txt
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N UrbanStrike/doc/UrbanStrike.txt.info
-FILE 3636 4f1d61e9bcca6b50306c75dd22db02cef8c0c148ca9e51209ef417c9915ace8d N UrbanStrike/doc/UrbanStrike_en.txt
+FILE 4010 58579d693ea1d7a4347e530aa7cb9b19431a5ffb802d60338c91e39ccb1fa183 N UrbanStrike/doc/UrbanStrike_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N UrbanStrike/doc/UrbanStrike_en.txt.info
-FILE 883 6a066dd4ae6e73858f9ab46f81a4a15b11d7ff4af647b8acaf0e31f06cb8c0fb N UrbanStrike/doc/UrbanStrike_release.txt
+FILE 1286 9996806a5d586b5dfb25d6129484e0b7d66fcbd5dd7b74a5f3c1ee6cb691dcc6 N UrbanStrike/doc/UrbanStrike_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N UrbanStrike/doc/UrbanStrike_release.txt.info
-FILE 928 2514f081598d23006c26bc53935786ced89e71579ce56413c4371af8ce100ad8 N UrbanStrike/doc/UrbanStrike_release_en.txt
+FILE 1400 9c45d73a26d6bae1e75885190255f4a20b87b2686dd8dd31127a1af00ad57b79 N UrbanStrike/doc/UrbanStrike_release_en.txt
 FILE 378 ef8a16ee03a00efb7c653d39dbe2f7f2b4efb8ad6a4d23cd1232ec5cc299d9de N UrbanStrike/rom/ReadMe.txt
 FILE 88140 d324c63ded9c41ebebc3608ef4fa5581fcdd1aaffcee52fc7bb2418895840a1e N UrbanStrike/sounds/10_01.snd
 FILE 88140 28a5709335261cc80574c160d78a6199982f6209d925bd7588bd3f22eb9ec905 N UrbanStrike/sounds/10_02.snd
