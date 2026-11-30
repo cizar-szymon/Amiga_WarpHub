@@ -1,0 +1,14 @@
+# WARP HUB: IMP3 by Juen (format: tools/game_files.py)
+NAME en IMP3
+DESC en IMP3 by Juen (Paweł Nowak), "Do ANY stuff on Amiga!": over 200 000 songs from the internet (MOD, SID, AHX, XM…), a cloud disk with one-click start (WHDLoad, C64 and ZX emulators), chat, network games, a GPT bot and web / PDF. One program for any Amiga and any Kickstart; it updates itself. Distributed with the author's permission.
+DESC pl IMP3 autorstwa Juena (Paweł Nowak), „Do ANY stuff on Amiga!”: ponad 200 000 utworów z internetu (MOD, SID, AHX, XM…), dysk w chmurze z uruchamianiem jednym kliknięciem (WHDLoad, emulatory C64 i ZX), czat, gry sieciowe, bot GPT oraz WWW i PDF. Jeden program na każdą Amigę i każdy Kickstart; aktualizuje się sam. Rozprowadzany za zgodą autora.
+DESC de IMP3 von Juen (Paweł Nowak), „Do ANY stuff on Amiga!“: über 200 000 Musikstücke aus dem Internet (MOD, SID, AHX, XM…), eine Cloud-Platte mit Start per Klick (WHDLoad, C64- und ZX-Emulatoren), Chat, Netzwerkspiele, ein GPT-Bot sowie Web und PDF. Ein Programm für jeden Amiga und jeden Kickstart; es aktualisiert sich selbst. Mit Erlaubnis des Autors verteilt.
+TAGS apps,other
+REQ en Any Amiga, 68000 or newer (Kickstart 1.2+)
+REQ en TCP/IP stack with bsdsocket.library, or the impbox device
+REQ pl Każda Amiga, 68000 lub nowszy (Kickstart 1.2+)
+REQ pl Stos TCP/IP z bsdsocket.library albo urządzenie impbox
+REQ de Jeder Amiga, 68000 oder neuer (Kickstart 1.2+)
+REQ de TCP/IP-Stack mit bsdsocket.library oder das Gerät impbox
+REPO cizar-szymon/Amiga_IMP_Juen
+ORDER 3
