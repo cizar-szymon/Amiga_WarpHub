@@ -1001,17 +1001,17 @@ REQ de AmigaOS 3.2, RTG, mmu.library
 REQ de Daten: eigenes ROM (Urban Strike, USA/Europe)
 REPO cizar-szymon/Amiga_Game_UrbanStrike
 BRANCH main
-VERSION 0.2
-ZIP UrbanStrike-0.2.zip 16358337
-SIZE 32012358
+VERSION 0.3
+ZIP UrbanStrike-0.3.zip 16358640
+SIZE 32012924
 IMAGE 26716 6e0ceaca86aa9b93c23d739efc70e7226c415abaa030c8dd7322be8aed652f5e images/urbanstrike.png
 NOTES en UrbanStrike/doc/UrbanStrike_release_en.txt
 NOTES pl UrbanStrike/doc/UrbanStrike_release.txt
 README UrbanStrike/rom/ReadMe.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K UrbanStrike.info
-FILE 32332 43ef429021f73aa244e3ee78b688055afa01eb4d402c0c1a436ef4215720bf72 N UrbanStrike/Urban Strike
+FILE 32332 5f675d2b72af10fa457012728ffe4c068833e86f39a3abf6a5a54adb9307c2ca N UrbanStrike/Urban Strike
 FILE 6246 f85ac5a22054beefa687475af13055931dad6bd0bec5631babed46e7c8a9ab55 K UrbanStrike/Urban Strike.info
-FILE 133108 f3ea4786bf46870834b64d5270638aaa30ee55a3bd7d8c90c6992bd8497b0b60 N UrbanStrike/UrbanStrikeNative
+FILE 133396 f1211ad6e190f07d4b883e37512aff54c59e122c3e7ac601ff7be31ad8d919ba N UrbanStrike/UrbanStrikeNative
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N UrbanStrike/doc.info
 FILE 18092 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643 N UrbanStrike/doc/COPYING
 FILE 1178 2fb40ffd899a4589f0a9676672c7aefa3b5b53bef816af5b45ae0d8ec94b1c1d N UrbanStrike/doc/Install.txt
@@ -1020,9 +1020,9 @@ FILE 3811 7e8059ec7b73e8965fba0083cbc9b7ef62a8b5ec0557f4d149fb2f316950bbac N Urb
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N UrbanStrike/doc/UrbanStrike.txt.info
 FILE 4010 58579d693ea1d7a4347e530aa7cb9b19431a5ffb802d60338c91e39ccb1fa183 N UrbanStrike/doc/UrbanStrike_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N UrbanStrike/doc/UrbanStrike_en.txt.info
-FILE 1286 9996806a5d586b5dfb25d6129484e0b7d66fcbd5dd7b74a5f3c1ee6cb691dcc6 N UrbanStrike/doc/UrbanStrike_release.txt
+FILE 1426 47aa1dacefbcd68250450878888fe39cab8f4c746a6b37a4713e20f58280dcfe N UrbanStrike/doc/UrbanStrike_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N UrbanStrike/doc/UrbanStrike_release.txt.info
-FILE 1400 9c45d73a26d6bae1e75885190255f4a20b87b2686dd8dd31127a1af00ad57b79 N UrbanStrike/doc/UrbanStrike_release_en.txt
+FILE 1538 ccca18b9448d7880d4dc2dbd35c9caee46a26e7f4ed97f398db31006c93c376d N UrbanStrike/doc/UrbanStrike_release_en.txt
 FILE 378 ef8a16ee03a00efb7c653d39dbe2f7f2b4efb8ad6a4d23cd1232ec5cc299d9de N UrbanStrike/rom/ReadMe.txt
 FILE 88140 d324c63ded9c41ebebc3608ef4fa5581fcdd1aaffcee52fc7bb2418895840a1e N UrbanStrike/sounds/10_01.snd
 FILE 88140 28a5709335261cc80574c160d78a6199982f6209d925bd7588bd3f22eb9ec905 N UrbanStrike/sounds/10_02.snd
@@ -1208,6 +1208,47 @@ FILE 17644 e0b895438d389ca5470e11bbed1b38ba44fea7f15f475e7b52412019f1ae550a N Ur
 FILE 17644 fff6856ef111e0f4a7c0be905c49e8abddeb20f896c01f55c813902c69e0d611 N UrbanStrike/sounds/9_7E.snd
 FILE 17644 5821e22f637cc0515e28831de5c33adcb52bfc3907fc18be026562d8d80d848a N UrbanStrike/sounds/9_7F.snd
 FILE 4667 37695fa7cf439741008c113888b6fc40bc2f56029f39f9f70ac1b62cd91d8e08 N UrbanStrike/sounds/index.txt
+END
+GAME robocopvsterminator
+NAME en RoboCop vs Terminator
+DESC en The 1993 Virgin Games action game from the Mega Drive: the original code runs natively on the 68060. Needs the Mega Drive ROM (Europe, not included). Beta.
+DESC pl Gra akcji Virgin Games z 1993 roku z Mega Drive: oryginalny kod działa wprost na 68060. Potrzebny ROM Mega Drive (wersja europejska, nie dołączony). Wersja testowa.
+DESC de Das Actionspiel von Virgin Games (1993) vom Mega Drive: der Originalcode läuft direkt auf dem 68060. Benötigt das Mega-Drive-ROM (Europa, nicht enthalten). Beta.
+TAGS warp,warp1260,warp1240,warp1260x,warp7060
+REQ en 68060, Fast RAM
+REQ en AmigaOS 3.2, RTG, mmu.library
+REQ pl 68060, Fast RAM
+REQ pl AmigaOS 3.2, RTG, mmu.library
+REQ de 68060, Fast RAM
+REQ de AmigaOS 3.2, RTG, mmu.library
+REPO cizar-szymon/Amiga_Game_RobocopVsTerminator
+BRANCH main
+VERSION 0.02
+ZIP RoboCopVsTerminator-0.02.zip 134883
+SIZE 232545
+IMAGE 21102 498a6bdc8499e15a47021bb30d345c162849e65fa57a82efecfa59ac4a7f5117 images/robocopvsterminator.png
+README RoboCopVsTerminator/rom/ReadMe.txt
+README RoboCopVsTerminator/sounds/ReadMe.txt
+FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K RoboCopVsTerminator.info
+FILE 31876 e7faaab9d4755b2c82f6a2f958194e96ca42048d461a93b3d6a92a917ef2d6f0 N RoboCopVsTerminator/RoboCop
+FILE 5048 90daff15d02420dd3d7bd37b6f4cefc7d62fff359844a495c0fd4ec4b772c448 K RoboCopVsTerminator/RoboCop.info
+FILE 138520 43099ec76812cb0c3388a908238db8f3de55e7e5d6c8c9b75a6fe542174803ea N RoboCopVsTerminator/RoboCopNative
+FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N RoboCopVsTerminator/doc.info
+FILE 18092 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643 N RoboCopVsTerminator/doc/COPYING
+FILE 1071 908e7f901cd36bae522713d2c9628f4a11fb21a486366451cfb0142627c9ad51 N RoboCopVsTerminator/doc/Install.txt
+FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N RoboCopVsTerminator/doc/Install.txt.info
+FILE 3005 688db3bd4967c34f295f8760bdf67b154dad5c3e86585b018488d8146f8dd4e0 N RoboCopVsTerminator/doc/RoboCop.txt
+FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N RoboCopVsTerminator/doc/RoboCop.txt.info
+FILE 3058 017dbdcd59135204e02e0aec6fd6bec267aec8a45ff6846cfd9247ef7084db14 N RoboCopVsTerminator/doc/RoboCop_en.txt
+FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N RoboCopVsTerminator/doc/RoboCop_en.txt.info
+FILE 721 c126e39430be9fdb51585178d270e69d215209c5cbd1fc898ffab798dd8761a5 N RoboCopVsTerminator/doc/RoboCop_release.txt
+FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N RoboCopVsTerminator/doc/RoboCop_release.txt.info
+FILE 785 adf6e7a425979eeb697f24d9032a0156c2bc5f93b6cc3f192b48096258557242 N RoboCopVsTerminator/doc/RoboCop_release_de.txt
+FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N RoboCopVsTerminator/doc/RoboCop_release_de.txt.info
+FILE 736 2c5f64705fd3234ac3ee98d875c5e9a2360fb00a62ba39dde54f024f10708c61 N RoboCopVsTerminator/doc/RoboCop_release_en.txt
+FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N RoboCopVsTerminator/doc/RoboCop_release_en.txt.info
+FILE 293 1d4667e79f187216c21e3f38924d241881777d286446539e7830c23d744f1be2 N RoboCopVsTerminator/rom/ReadMe.txt
+FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N RoboCopVsTerminator/sounds/ReadMe.txt
 END
 GAME zod
 NAME en Zod Engine (Z)
