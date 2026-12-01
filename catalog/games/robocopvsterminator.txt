@@ -1,0 +1,15 @@
+# WARP HUB: RoboCop vs Terminator (format: tools/game_files.py)
+NAME en RoboCop vs Terminator
+DESC en The 1993 Virgin Games action game from the Mega Drive: the original code runs natively on the 68060. Needs the Mega Drive ROM (Europe, not included). Beta.
+DESC pl Gra akcji Virgin Games z 1993 roku z Mega Drive: oryginalny kod działa wprost na 68060. Potrzebny ROM Mega Drive (wersja europejska, nie dołączony). Wersja testowa.
+DESC de Das Actionspiel von Virgin Games (1993) vom Mega Drive: der Originalcode läuft direkt auf dem 68060. Benötigt das Mega-Drive-ROM (Europa, nicht enthalten). Beta.
+TAGS warp
+REQ en 68060, Fast RAM
+REQ en AmigaOS 3.2, RTG, mmu.library
+REQ pl 68060, Fast RAM
+REQ pl AmigaOS 3.2, RTG, mmu.library
+REQ de 68060, Fast RAM
+REQ de AmigaOS 3.2, RTG, mmu.library
+REPO cizar-szymon/Amiga_Game_RobocopVsTerminator
+ORDER 76
+LOCAL RoboCop-VS-Terminator
