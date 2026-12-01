@@ -1,11 +1,18 @@
 WARP HUB - Versionen
 ====================
 
-Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.23")
+Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.24")
 und in der Shell: Version SYS:WarpApps/WarpHub. Beschreibe, was
 passiert ist, mit der Versionsnummer:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.24 (01.12.2026, Beta)
+-----------------------
+- Die Fenster Uhr, Anmelden mit Code und An den Autor schreiben oeffnen
+  sich auch mit aelteren ReAction-Klassen (string.gadget ab Version 40).
+  Fehlt ein Teil des Systems, sagt WARP HUB, welcher.
+- WarpHubCLI hat dieselbe Versionsnummer wie WARP HUB.
 
 0.23 (29.11.2026, Beta)
 -----------------------

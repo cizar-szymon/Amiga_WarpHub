@@ -86,7 +86,7 @@
 
 extern struct WBStartup *_WBenchMsg;
 
-#define WARPHUB_VERSION "0.23"   /* tools/make_release.py reads it */
+#define WARPHUB_VERSION "0.24"   /* tools/make_release.py reads it */
 const char version_tag[] = "$VER: WarpHub " WARPHUB_VERSION " (19.11.2026)";
 
 unsigned long __stack = 65536;
@@ -137,6 +137,7 @@ enum {
   T_DATA_SHORT, T_DATA_HINT, T_NET_OLD, T_NET_NONE, T_OFFLINE,
   T_RESTART_ASK, T_RESTART_BTN, T_RESTART_FAIL, T_REP_WIN, T_REP_EMAIL, T_REP_TEXT,
   T_REP_SEND, T_REP_EXIT, T_REP_EMPTY, T_REP_SENDING, T_REP_DONE, T_REP_FAIL, T_REP_HINT,
+  T_NO_CLASS,
   T_COUNT
 };
 
@@ -223,7 +224,8 @@ static const char *const texts[3][T_COUNT] = {
     "Thank you, the message is sent (number %s).",
     "The message was not sent: %s",
     "A bug, an idea, a question - up to 1000 letters. It goes to the game server of\n"
-    "the author with your e-mail, the version of WARP HUB, the processor and the system."
+    "the author with your e-mail, the version of WARP HUB, the processor and the system.",
+    "This window needs a part of the system that is missing:\n%s\n(ReAction of AmigaOS 3.2, SYS:Classes)."
   },
   { /* pl */
     "Odswiez", "Zainstaluj", "Aktualizuj", "Sprawdz pliki", "Przerwij", "Zainstalowana %s",
@@ -307,7 +309,8 @@ static const char *const texts[3][T_COUNT] = {
     "Dziekujemy, wiadomosc wyslana (numer %s).",
     "Wiadomosc nie zostala wyslana: %s",
     "Blad, pomysl, pytanie - do 1000 znakow. Idzie na serwer gier autora razem\n"
-    "z Twoim e-mailem, wersja WARP HUB, procesorem i systemem."
+    "z Twoim e-mailem, wersja WARP HUB, procesorem i systemem.",
+    "To okno potrzebuje czesci systemu, ktorej brakuje:\n%s\n(ReAction z AmigaOS 3.2, SYS:Classes)."
   },
   { /* de */
     "Aktualisieren", "Installieren", "Update", "Dateien pr\xfc" "fen", "Abbrechen",
@@ -394,7 +397,8 @@ static const char *const texts[3][T_COUNT] = {
     "Danke, die Nachricht ist gesendet (Nummer %s).",
     "Die Nachricht wurde nicht gesendet: %s",
     "Ein Fehler, eine Idee, eine Frage - bis 1000 Zeichen. Sie geht an den Spieleserver\n"
-    "des Autors mit deiner E-Mail, der Version von WARP HUB, dem Prozessor und dem System."
+    "des Autors mit deiner E-Mail, der Version von WARP HUB, dem Prozessor und dem System.",
+    "Diesem Fenster fehlt ein Teil des Systems:\n%s\n(ReAction von AmigaOS 3.2, SYS:Classes)."
   }
 };
 
@@ -1388,6 +1392,23 @@ static int ask(const char *body, const char *buttons)
   es.es_TextFormat = (UBYTE *)"%s";
   es.es_GadgetFormat = (UBYTE *)buttons;
   return EasyRequest(win, &es, NULL, (ULONG)body);
+}
+
+/* string.gadget, checkbox.gadget, label.image of the small windows: the API
+ * they use is there from version 40 (WinUAE OS 3.2 has string.gadget 41.16;
+ * with 44 the window never opened, without a word) */
+#define SMALL_CLASS_VER 40
+
+/* the classes of a small window that did not open, in a requester */
+static void no_class(int checkbox)
+{
+  char names[120], msg[300];
+  names[0] = 0;
+  if (StringBase == NULL) strcat(names, "gadgets/string.gadget ");
+  if (checkbox && CheckBoxBase == NULL) strcat(names, "gadgets/checkbox.gadget ");
+  if (LabelBase == NULL) strcat(names, "images/label.image");
+  snprintf(msg, sizeof(msg), TX(T_NO_CLASS), names);
+  ask(msg, TX(T_OK));
 }
 
 static int ask_drawer(const char *title, const char *start, char *out, int outlen)
@@ -2411,10 +2432,13 @@ static int login_window(char *server, int slen, char *pass, int plen, int *remem
   ULONG sig = 0, result, v;
   UWORD code;
   int done = -1;
-  StringBase = OpenLibrary((CONST_STRPTR)"gadgets/string.gadget", 44);
-  CheckBoxBase = OpenLibrary((CONST_STRPTR)"gadgets/checkbox.gadget", 44);
-  LabelBase = OpenLibrary((CONST_STRPTR)"images/label.image", 44);
-  if (StringBase == NULL || CheckBoxBase == NULL || LabelBase == NULL) goto out;
+  StringBase = OpenLibrary((CONST_STRPTR)"gadgets/string.gadget", SMALL_CLASS_VER);
+  CheckBoxBase = OpenLibrary((CONST_STRPTR)"gadgets/checkbox.gadget", SMALL_CLASS_VER);
+  LabelBase = OpenLibrary((CONST_STRPTR)"images/label.image", SMALL_CLASS_VER);
+  if (StringBase == NULL || CheckBoxBase == NULL || LabelBase == NULL) {
+    no_class(1);
+    goto out;
+  }
   gw = NewObject(WINDOW_GetClass(), NULL,
       WA_Title, (ULONG)TX(T_PRIV_TITLE),
       WA_PubScreen, (ULONG)scr,
@@ -3286,11 +3310,14 @@ static void show_report(void)
   ULONG sig = 0, result;
   UWORD code;
   int done = -1, editor;
-  StringBase = OpenLibrary((CONST_STRPTR)"gadgets/string.gadget", 44);
-  LabelBase = OpenLibrary((CONST_STRPTR)"images/label.image", 44);
+  StringBase = OpenLibrary((CONST_STRPTR)"gadgets/string.gadget", SMALL_CLASS_VER);
+  LabelBase = OpenLibrary((CONST_STRPTR)"images/label.image", SMALL_CLASS_VER);
   TextFieldBase = OpenLibrary((CONST_STRPTR)"gadgets/texteditor.gadget", 0);
   editor = TextFieldBase != NULL;
-  if (StringBase == NULL || LabelBase == NULL || win == NULL) goto out;
+  if (StringBase == NULL || LabelBase == NULL || win == NULL) {
+    if (win != NULL) no_class(0);
+    goto out;
+  }
   if (editor) {
     s_text = NewObject(TEXTEDITOR_GetClass(), NULL,
         GA_ID, 2, GA_RelVerify, TRUE, GA_TabCycle, TRUE,
@@ -3382,10 +3409,13 @@ static void show_clock(void)
   int done = 0, i, tpending = 0, zone_idx;
   Object *lay;
   if (win == NULL || clk_obj != NULL) return;
-  StringBase = OpenLibrary((CONST_STRPTR)"gadgets/string.gadget", 44);
-  CheckBoxBase = OpenLibrary((CONST_STRPTR)"gadgets/checkbox.gadget", 44);
-  LabelBase = OpenLibrary((CONST_STRPTR)"images/label.image", 44);
-  if (StringBase == NULL || CheckBoxBase == NULL || LabelBase == NULL) goto out;
+  StringBase = OpenLibrary((CONST_STRPTR)"gadgets/string.gadget", SMALL_CLASS_VER);
+  CheckBoxBase = OpenLibrary((CONST_STRPTR)"gadgets/checkbox.gadget", SMALL_CLASS_VER);
+  LabelBase = OpenLibrary((CONST_STRPTR)"images/label.image", SMALL_CLASS_VER);
+  if (StringBase == NULL || CheckBoxBase == NULL || LabelBase == NULL) {
+    no_class(1);
+    goto out;
+  }
   NewList(&zone_list);
   for (i = 0; i < 27; i++) {
     struct Node *n;

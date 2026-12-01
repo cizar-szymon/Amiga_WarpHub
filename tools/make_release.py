@@ -43,7 +43,12 @@ EXECUTABLES = {'WarpHub'}
 
 def version():
     src = open(os.path.join(HERE, 'amiga', 'warphub.c'), encoding='utf-8').read()
-    return re.search(r'#define WARPHUB_VERSION "([0-9.]+)"', src).group(1)
+    v = re.search(r'#define WARPHUB_VERSION "([0-9.]+)"', src).group(1)
+    cli = open(os.path.join(HERE, 'amiga', 'warphubcli.c'), encoding='latin-1').read()
+    c = re.search(r'#define WARPHUB_VERSION "([0-9.]+)"', cli).group(1)
+    if c != v:
+        sys.exit('amiga/warphubcli.c has WARPHUB_VERSION %s, warphub.c %s - make them the same' % (c, v))
+    return v
 
 
 def put(z, path, arcname):

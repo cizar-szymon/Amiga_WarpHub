@@ -1375,3 +1375,18 @@ The game server knows "WarpHub-" since 29.11.2026 (Amiga_GameSerwer, subpage /wa
 `WarpHubCLI REPORT "<text>" [EMAIL=] [SERVER=]` for tests. Test, Amiga 1: no answer / unknown host -
 the right message; to the game server - "Sent: report 29", shown on /warphub. The window itself
 (mouse) and the restart are checked by the user.
+
+## 0.24: the small windows with older ReAction classes, WarpHubCLI number (1.12.2026)
+
+- Found with WarpReport (the common bug report program of the Mega Drive ports, made from the
+  "Write to the author" window): WinUAE with OS 3.2 has `string.gadget` 41.16, the windows opened
+  it with version 44 and did not open at all - without a word. The same in WARP HUB: the windows
+  Clock, login and Write to the author. Now `string.gadget`, `checkbox.gadget` and `label.image`
+  from version 40 (`SMALL_CLASS_VER`; the API used is older), and a missing class is said in a
+  requester (`T_NO_CLASS`, PL/EN/DE). The main window classes stay at 44.
+- `WarpHubCLI` had its own number 0.1, so `REPORT` went to the server as "WarpHub-0.1". Now the same
+  number as WARP HUB; `tools/make_release.py` refuses when the two differ.
+- Test, Amiga 2 (string.gadget 47.25), `RAM:WarpHub-test`: F10 opens "Write to the author",
+  Ctrl-C closes it and the program; `WarpHubCLI REPORT` -> report 38 on /warphub; `Avail FLUSH`
+  before / after the same (Chip to the byte). The old classes themselves only in WinUAE through
+  WarpReport (same code path).

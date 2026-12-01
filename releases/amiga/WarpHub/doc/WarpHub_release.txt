@@ -1,10 +1,17 @@
 WARP HUB - wydania
 ==================
 
-Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.23") i w
+Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.24") i w
 Shellu: Version SYS:WarpApps/WarpHub. Opisz, co sie stalo, i podaj
 numer wydania: https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.24 (01.12.2026, wydanie beta)
+-------------------------------
+- Okna Zegar, logowanie kodem i Napisz do autora otwieraja sie takze ze
+  starszymi klasami ReAction (string.gadget od wersji 40). Gdy brakuje
+  czesci systemu, WARP HUB mowi, ktorej.
+- WarpHubCLI ma ten sam numer wersji co WARP HUB.
 
 0.23 (29.11.2026, wydanie beta)
 -------------------------------

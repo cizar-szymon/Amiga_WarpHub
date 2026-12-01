@@ -1,11 +1,18 @@
 WARP HUB - releases
 ===================
 
-Reporting bugs: the release number is in the screen title ("WARP HUB 0.23")
+Reporting bugs: the release number is in the screen title ("WARP HUB 0.24")
 and in the Shell: Version SYS:WarpApps/WarpHub. Describe what
 happened and give the release number:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.24 (01.12.2026, beta release)
+-------------------------------
+- The windows Clock, logging in with a code and Write to the author open
+  also with older ReAction classes (string.gadget from version 40). When a
+  part of the system is missing, WARP HUB says which one.
+- WarpHubCLI has the same version number as WARP HUB.
 
 0.23 (29.11.2026, beta release)
 -------------------------------
