@@ -1341,6 +1341,51 @@ FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N Ran
 FILE 245 16e1af4987cda592769f5bc6e6f5df7df4b5c7273c75908f842c5337f7b5bcd7 N RangerX/rom/ReadMe.txt
 FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N RangerX/sounds/ReadMe.txt
 END
+GAME streetsofrage2
+NAME en Streets of Rage 2
+DESC en The 1992 Sega / Ancient fighting game from the Mega Drive: the original code runs natively on the 68060, 60 frames per second. Two players at once: two joysticks, or joystick and keyboard; CD32 pad. Settings window for both players. Needs the Mega Drive ROM (USA, not included); without the recordings of the game sounds it runs without sound. Beta.
+DESC pl Bijatyka Sega / Ancient z 1992 roku z Mega Drive: oryginalny kod działa wprost na 68060, 60 klatek na sekundę. Dwóch graczy naraz: dwa joysticki albo joystick i klawiatura; pad CD32. Okno ustawień dla obu graczy. Potrzebny ROM Mega Drive (wersja USA, nie dołączony); bez nagrań dźwięków gry działa bez dźwięku. Wersja testowa.
+DESC de Das Prügelspiel von Sega / Ancient (1992) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, 60 Bilder pro Sekunde. Zwei Spieler gleichzeitig: zwei Joysticks oder Joystick und Tastatur; CD32-Pad. Einstellungsfenster für beide Spieler. Benötigt das Mega-Drive-ROM (USA, nicht enthalten); ohne die Aufnahmen der Spielsounds läuft es ohne Ton. Beta.
+TAGS warp,warp1260,warp1240,warp1260x,warp7060
+REQ en 68060, Fast RAM
+REQ en AmigaOS 3.2, RTG, mmu.library
+REQ pl 68060, Fast RAM
+REQ pl AmigaOS 3.2, RTG, mmu.library
+REQ de 68060, Fast RAM
+REQ de AmigaOS 3.2, RTG, mmu.library
+REPO cizar-szymon/Amiga_Game_StreetsOfRage2
+BRANCH main
+VERSION 0.01
+ZIP SoR2-0.01.zip 177405
+SIZE 308770
+IMAGE 26321 c4349bb69f5fd5db701ea6cb2af27af39ef28155da512636c04a1a76b2c26859 images/streetsofrage2.png
+NOTES en SoR2/doc/SoR2_release_en.txt
+NOTES pl SoR2/doc/SoR2_release.txt
+NOTES de SoR2/doc/SoR2_release_de.txt
+README SoR2/rom/ReadMe.txt
+README SoR2/sounds/ReadMe.txt
+FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K SoR2.info
+FILE 32664 46b3c968749c1f5b351e77484b7948b575b89dc3e5854dca30d4d89574b5d798 N SoR2/SoR2
+FILE 4954 e751099ce98cb9199002a8c9b5f819ac918456089696ae968b37439399e3cd74 K SoR2/SoR2.info
+FILE 187192 3c5e9be17cce5c57dbf9c5a1cc012ea4c9d036589a855d81dd0e3d7cd9bc6f17 N SoR2/SoR2Native
+FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N SoR2/WarpReport
+FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N SoR2/doc.info
+FILE 18092 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643 N SoR2/doc/COPYING
+FILE 991 b8c8e3257aee339767b9d80378291df3a1be64b0d273ccd1c4b918a1ad695745 N SoR2/doc/Install.txt
+FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N SoR2/doc/Install.txt.info
+FILE 4041 407dacbb31fe07b87ad49574692a918bdabd5a4a79e029a6ea10786f5d58dbf1 N SoR2/doc/SoR2.txt
+FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N SoR2/doc/SoR2.txt.info
+FILE 4147 9ca8e18e02bbfbfa118e4ec144a8b112e6cb4a82adf8fb60be15af12ebe6569e N SoR2/doc/SoR2_en.txt
+FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N SoR2/doc/SoR2_en.txt.info
+FILE 1014 e240d2e259317992e9bfb6428ea652f975e55d378b625a21389b3c14ba7ed019 N SoR2/doc/SoR2_release.txt
+FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N SoR2/doc/SoR2_release.txt.info
+FILE 1109 7a35ca7ea58b8bc358df67a1c75cefb5071bd190c089c2e99ff10028969a5366 N SoR2/doc/SoR2_release_de.txt
+FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N SoR2/doc/SoR2_release_de.txt.info
+FILE 1073 f3bc18c7b8345f8a69212637e320c4688c406e5b7563d6123dac45eaa42edc60 N SoR2/doc/SoR2_release_en.txt
+FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N SoR2/doc/SoR2_release_en.txt.info
+FILE 257 37b9304754515a8dff5a22101e0d7e7dcbe0ef6ba4b369d3b0c7cabb7ef198a0 N SoR2/rom/ReadMe.txt
+FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N SoR2/sounds/ReadMe.txt
+END
 GAME zod
 NAME en Zod Engine (Z)
 DESC en Z, the real-time strategy of the Bitmap Brothers, on the Zod Engine: robots, forts and territories.
