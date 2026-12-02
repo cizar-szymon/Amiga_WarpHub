@@ -1254,6 +1254,51 @@ FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N Rob
 FILE 293 1d4667e79f187216c21e3f38924d241881777d286446539e7830c23d744f1be2 N RoboCopVsTerminator/rom/ReadMe.txt
 FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N RoboCopVsTerminator/sounds/ReadMe.txt
 END
+GAME rangerx
+NAME en Ranger X
+DESC en The 1993 Sega / Gau Entertainment robot action game from the Mega Drive: the original code runs natively on the 68060, 60 frames per second. Settings window with keyboard, joystick and CD32 pad. Needs the Mega Drive ROM (USA, not included). Beta.
+DESC pl Gra akcji Sega / Gau Entertainment z 1993 roku z Mega Drive, w której sterujesz robotem: oryginalny kod działa wprost na 68060, 60 klatek na sekundę. Okno ustawień: klawiatura, joystick, pad CD32. Potrzebny ROM Mega Drive (wersja USA, nie dołączony). Wersja testowa.
+DESC de Das Roboter-Actionspiel von Sega / Gau Entertainment (1993) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, 60 Bilder pro Sekunde. Einstellungsfenster für Tastatur, Joystick und CD32-Pad. Benötigt das Mega-Drive-ROM (USA, nicht enthalten). Beta.
+TAGS warp,warp1260,warp1240,warp1260x,warp7060
+REQ en 68060, Fast RAM
+REQ en AmigaOS 3.2, RTG, mmu.library
+REQ pl 68060, Fast RAM
+REQ pl AmigaOS 3.2, RTG, mmu.library
+REQ de 68060, Fast RAM
+REQ de AmigaOS 3.2, RTG, mmu.library
+REPO cizar-szymon/Amiga_Game_RangerX
+BRANCH main
+VERSION 0.02
+ZIP RangerX-0.02.zip 172831
+SIZE 299882
+IMAGE 23345 2fc81db79061a1042eabe0f93f02b0003f86bc7c95a54a1faecb072fa3aaf9ec images/rangerx.png
+NOTES en RangerX/doc/RangerX_release_en.txt
+NOTES pl RangerX/doc/RangerX_release.txt
+NOTES de RangerX/doc/RangerX_release_de.txt
+README RangerX/rom/ReadMe.txt
+README RangerX/sounds/ReadMe.txt
+FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K RangerX.info
+FILE 32228 f110656c3d8d32408e700c36f91d4c4a37cede85f66fae18c5b93609abc0ed37 N RangerX/RangerX
+FILE 3744 16f37edf089053e0fb8273bb03184f5a0df6594703632e18c3356e21fff73689 K RangerX/RangerX.info
+FILE 180276 48aafe04d1bfb6f677055d1a2dcaa5d0fe0e55773be14fe1e57a6a3251a2b95b N RangerX/RangerXNative
+FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N RangerX/WarpReport
+FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N RangerX/doc.info
+FILE 18092 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643 N RangerX/doc/COPYING
+FILE 973 1762e0b032de30e4d51c3237cdce74f020cf5a0cce3e1de706fb2eb25768b2ec N RangerX/doc/Install.txt
+FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N RangerX/doc/Install.txt.info
+FILE 3623 8fab81cce1d92a6b0590441e772954d07423d2f48b4ec2235182e82cbb855f3b N RangerX/doc/RangerX.txt
+FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N RangerX/doc/RangerX.txt.info
+FILE 3737 b9f50d776aad70e29d7dc01d58bb17acb67ca5d9026b3b01079c36c8754dce00 N RangerX/doc/RangerX_en.txt
+FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N RangerX/doc/RangerX_en.txt.info
+FILE 1202 5918be96c3bfe09f7582dc4e13fde2d52013418866eaa0415bb0a8ace74e801d N RangerX/doc/RangerX_release.txt
+FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N RangerX/doc/RangerX_release.txt.info
+FILE 1284 bb16e8b7df0bfb189a0491ed7618b266d097132f341d000f23e95eab53eb1d13 N RangerX/doc/RangerX_release_de.txt
+FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N RangerX/doc/RangerX_release_de.txt.info
+FILE 1242 484d65f74cb7ef3e3036759f251d1fd01ec8312254ca4f6dae40d7564b18fcd9 N RangerX/doc/RangerX_release_en.txt
+FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N RangerX/doc/RangerX_release_en.txt.info
+FILE 245 16e1af4987cda592769f5bc6e6f5df7df4b5c7273c75908f842c5337f7b5bcd7 N RangerX/rom/ReadMe.txt
+FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N RangerX/sounds/ReadMe.txt
+END
 GAME zod
 NAME en Zod Engine (Z)
 DESC en Z, the real-time strategy of the Bitmap Brothers, on the Zod Engine: robots, forts and territories.
