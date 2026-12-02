@@ -1,0 +1,15 @@
+# WARP HUB: Ranger X (format: tools/game_files.py)
+NAME en Ranger X
+DESC en The 1993 Sega / Gau Entertainment robot action game from the Mega Drive: the original code runs natively on the 68060, 60 frames per second. Settings window with keyboard, joystick and CD32 pad. Needs the Mega Drive ROM (USA, not included). Beta.
+DESC pl Gra akcji Sega / Gau Entertainment z 1993 roku z Mega Drive, w której sterujesz robotem: oryginalny kod działa wprost na 68060, 60 klatek na sekundę. Okno ustawień: klawiatura, joystick, pad CD32. Potrzebny ROM Mega Drive (wersja USA, nie dołączony). Wersja testowa.
+DESC de Das Roboter-Actionspiel von Sega / Gau Entertainment (1993) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, 60 Bilder pro Sekunde. Einstellungsfenster für Tastatur, Joystick und CD32-Pad. Benötigt das Mega-Drive-ROM (USA, nicht enthalten). Beta.
+TAGS warp
+REQ en 68060, Fast RAM
+REQ en AmigaOS 3.2, RTG, mmu.library
+REQ pl 68060, Fast RAM
+REQ pl AmigaOS 3.2, RTG, mmu.library
+REQ de 68060, Fast RAM
+REQ de AmigaOS 3.2, RTG, mmu.library
+REPO cizar-szymon/Amiga_Game_RangerX
+ORDER 78
+LOCAL RangerX
