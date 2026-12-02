@@ -86,7 +86,7 @@
 
 extern struct WBStartup *_WBenchMsg;
 
-#define WARPHUB_VERSION "0.24"   /* tools/make_release.py reads it */
+#define WARPHUB_VERSION "0.25"   /* tools/make_release.py reads it */
 const char version_tag[] = "$VER: WarpHub " WARPHUB_VERSION " (19.11.2026)";
 
 unsigned long __stack = 65536;
@@ -138,6 +138,10 @@ enum {
   T_RESTART_ASK, T_RESTART_BTN, T_RESTART_FAIL, T_REP_WIN, T_REP_EMAIL, T_REP_TEXT,
   T_REP_SEND, T_REP_EXIT, T_REP_EMPTY, T_REP_SENDING, T_REP_DONE, T_REP_FAIL, T_REP_HINT,
   T_NO_CLASS,
+  T_BUSY_TITLE, T_BUSY_STOP, T_RES_TITLE, T_RES_OK, T_RES_NEW,
+  T_BS_DISK, T_BS_NET, T_BS_PUB, T_BS_PRIV, T_BS_PICS, T_BS_WIN,
+  T_R_OK, T_R_SAME, T_R_NEW, T_R_FAIL, T_R_STOPPED, T_R_PROG, T_R_GAMES, T_R_MISSING, T_R_INST,
+  T_RES_FAIL,
   T_COUNT
 };
 
@@ -225,7 +229,28 @@ static const char *const texts[3][T_COUNT] = {
     "The message was not sent: %s",
     "A bug, an idea, a question - up to 1000 letters. It goes to the game server of\n"
     "the author with your e-mail, the version of WARP HUB, the processor and the system.",
-    "This window needs a part of the system that is missing:\n%s\n(ReAction of AmigaOS 3.2, SYS:Classes)."
+    "This window needs a part of the system that is missing:\n%s\n(ReAction of AmigaOS 3.2, SYS:Classes).",
+    "Checking for updates",
+    "To stop: the %s button or the Del key.",
+    "Check finished",
+    "Everything is up to date.",
+    "A newer version for %d: %s",
+    "Games on the disk",
+    "Connection to the internet",
+    "Catalog of games (GitHub)",
+    "Private source",
+    "Pictures and texts",
+    "Into the window",
+    "OK",
+    "no change",
+    "new",
+    "error",
+    "stopped",
+    "%d of %d",
+    "%d games",
+    "%d missing",
+    "%d installed",
+    "Not finished: %s"
   },
   { /* pl */
     "Odswiez", "Zainstaluj", "Aktualizuj", "Sprawdz pliki", "Przerwij", "Zainstalowana %s",
@@ -310,7 +335,28 @@ static const char *const texts[3][T_COUNT] = {
     "Wiadomosc nie zostala wyslana: %s",
     "Blad, pomysl, pytanie - do 1000 znakow. Idzie na serwer gier autora razem\n"
     "z Twoim e-mailem, wersja WARP HUB, procesorem i systemem.",
-    "To okno potrzebuje czesci systemu, ktorej brakuje:\n%s\n(ReAction z AmigaOS 3.2, SYS:Classes)."
+    "To okno potrzebuje czesci systemu, ktorej brakuje:\n%s\n(ReAction z AmigaOS 3.2, SYS:Classes).",
+    "Sprawdzam aktualizacje",
+    "Aby przerwac: przycisk %s albo klawisz Del.",
+    "Sprawdzanie zakonczone",
+    "Wszystko aktualne.",
+    "Nowsza wersja dla %d: %s",
+    "Gry na dysku",
+    "Polaczenie z internetem",
+    "Katalog gier (GitHub)",
+    "Zrodlo prywatne",
+    "Obrazki i opisy",
+    "Wstawianie do okna",
+    "OK",
+    "bez zmian",
+    "nowy",
+    "blad",
+    "przerwano",
+    "%d z %d",
+    "%d gier",
+    "brakuje %d",
+    "zainstalowanych: %d",
+    "Nie skonczone: %s"
   },
   { /* de */
     "Aktualisieren", "Installieren", "Update", "Dateien pr\xfc" "fen", "Abbrechen",
@@ -398,7 +444,28 @@ static const char *const texts[3][T_COUNT] = {
     "Die Nachricht wurde nicht gesendet: %s",
     "Ein Fehler, eine Idee, eine Frage - bis 1000 Zeichen. Sie geht an den Spieleserver\n"
     "des Autors mit deiner E-Mail, der Version von WARP HUB, dem Prozessor und dem System.",
-    "Diesem Fenster fehlt ein Teil des Systems:\n%s\n(ReAction von AmigaOS 3.2, SYS:Classes)."
+    "Diesem Fenster fehlt ein Teil des Systems:\n%s\n(ReAction von AmigaOS 3.2, SYS:Classes).",
+    "Suche nach Aktualisierungen",
+    "Zum Abbrechen: Knopf %s oder Taste Del.",
+    "Pr\xfc" "fung beendet",
+    "Alles ist aktuell.",
+    "Neuere Version f\xfc" "r %d: %s",
+    "Spiele auf der Festplatte",
+    "Verbindung zum Internet",
+    "Katalog der Spiele (GitHub)",
+    "Private Quelle",
+    "Bilder und Texte",
+    "Ins Fenster",
+    "OK",
+    "unver\xe4" "ndert",
+    "neu",
+    "Fehler",
+    "abgebrochen",
+    "%d von %d",
+    "%d Spiele",
+    "%d fehlen",
+    "%d installiert",
+    "Nicht fertig: %s"
   }
 };
 
@@ -835,6 +902,186 @@ static void draw_gallery(struct RastPort *rp, struct IBox *box)
   }
 }
 
+/* --- the refresh in the middle of the gallery ------------------------------
+ * The user 2.12.2026: the refresh at the start and after Refresh was only in the
+ * window title - the window looked hung. Now ONE frame over the gallery for the
+ * whole refresh: the steps one under the other, each with its result, the
+ * running one marked and its bar; at the end the summary, 1 s, and it goes. */
+#define BUSY_LINES 6
+static ULONG gallery_draws, frame_draws;   /* TIMES: whole gallery / frame only (flicker check) */
+enum { BS_WAIT, BS_RUN, BS_DONE, BS_FAIL };
+static int busy_box;              /* 0 none, 1 refresh running, 2 the result */
+static int busy_n;                /* steps in the frame */
+static int busy_what[BUSY_LINES]; /* T_BS_... */
+static int busy_state[BUSY_LINES];
+static char busy_res[BUSY_LINES][48];
+static char busy_title[120], busy_foot[200];
+static long busy_pct = -1;        /* the bar of the running step, -1 none */
+static int busy_foot_pen;
+static struct IBox busy_at;       /* where the frame was drawn (moved: the whole gallery) */
+/* the font of the gallery (its hook RastPort: the screen font, 11 on Amiga 2;
+ * win->RPort has 8): the frame drawn between the redraws of the gallery uses the
+ * same one - else it is another size and the frame "moves" (2.12.2026: the
+ * tiles were drawn again at every step, they flickered) */
+static struct TextFont *busy_font;
+
+static int busy_add(int what)
+{
+  if (busy_n >= BUSY_LINES) return -1;
+  busy_what[busy_n] = what;
+  busy_state[busy_n] = BS_WAIT;
+  busy_res[busy_n][0] = 0;
+  return busy_n++;
+}
+
+static int busy_find(int what)
+{
+  int i;
+  for (i = 0; i < busy_n; i++) {
+    if (busy_what[i] == what) return i;
+  }
+  return -1;
+}
+
+/* a step: its state and its result text ("" keeps the text) */
+static void busy_set(int what, int state, const char *res)
+{
+  int i = busy_find(what);
+  if (i < 0) return;
+  busy_state[i] = state;
+  if (res != NULL) {
+    strncpy(busy_res[i], res, sizeof(busy_res[i]) - 1);
+    busy_res[i][sizeof(busy_res[i]) - 1] = 0;
+  }
+}
+
+static void busy_frame(struct IBox *box, int line, int *x, int *y, int *w, int *h)
+{
+  *w = box->Width - 4 * GAP;
+  if (*w > 460) *w = 460;
+  *h = (BUSY_LINES + 3) * (line + 3) + 30;       /* always the same (bar or not) */
+  *x = box->Left + (box->Width - *w) / 2;
+  *y = box->Top + (box->Height - *h) / 2;
+  if (*y < box->Top + 4) *y = box->Top + 4;
+}
+
+/* the frame drawn off the screen and put on it in one blit (the user 2.12.2026:
+ * cleared and drawn again on the window, it blinked at every step) */
+static struct BitMap *busy_bm;
+static int busy_bm_w, busy_bm_h;
+
+static void draw_busy_at(struct RastPort *rp, int x, int y, int w, int h, int line);
+
+static void draw_busy_box(struct RastPort *rp, struct IBox *box)
+{
+  int line = rp->TxHeight, w, h, x, y;
+  if (rp != win->RPort) busy_font = rp->Font;
+  if (!busy_box) {
+    busy_at.Width = 0;               /* the gallery drawn without the frame */
+    return;
+  }
+  busy_frame(box, line, &x, &y, &w, &h);
+  if (w < 160) return;
+  busy_at.Left = x;
+  busy_at.Top = y;
+  busy_at.Width = w;
+  busy_at.Height = h;
+  if (busy_bm == NULL || busy_bm_w != w + 6 || busy_bm_h != h + 6) {
+    if (busy_bm != NULL) {
+      WaitBlit();
+      FreeBitMap(busy_bm);
+    }
+    busy_bm = AllocBitMap(w + 6, h + 6, GetBitMapAttr(rp->BitMap, BMA_DEPTH), BMF_MINPLANES, rp->BitMap);
+    busy_bm_w = w + 6;
+    busy_bm_h = h + 6;
+  }
+  if (busy_bm != NULL) {
+    struct RastPort trp;
+    InitRastPort(&trp);
+    trp.BitMap = busy_bm;
+    SetFont(&trp, rp->Font);
+    draw_busy_at(&trp, 3, 3, w, h, line);
+    BltBitMapRastPort(busy_bm, 0, 0, rp, x - 3, y - 3, w + 6, h + 6, 0xC0);
+  } else {
+    draw_busy_at(rp, x, y, w, h, line);
+  }
+}
+
+static void draw_busy_at(struct RastPort *rp, int x, int y, int w, int h, int line)
+{
+  int i, ly;
+  ULONG mode;
+  SetAPen(rp, pens[busy_box == 2 ? P_GREEN : P_SEL]);
+  RectFill(rp, x - 3, y - 3, x + w + 2, y + h + 2);
+  SetAPen(rp, pens[P_TILE]);
+  RectFill(rp, x, y, x + w - 1, y + h - 1);
+  mode = GetDrMd(rp);
+  SetDrMd(rp, JAM1);              /* the text on the frame, without its own background */
+  SetSoftStyle(rp, FSF_BOLD, AskSoftStyle(rp));
+  text_at(rp, x + 10, y + 8, w - 20, busy_title, pens[P_TEXT]);
+  SetSoftStyle(rp, 0, AskSoftStyle(rp));
+  ly = y + 8 + line + 8;
+  for (i = 0; i < busy_n; i++) {
+    const char *r = busy_res[i];
+    int st = busy_state[i], rw = 0, n = (int)strlen(r);
+    int pen = st == BS_WAIT ? pens[P_DIM] : pens[P_TEXT];
+    if (n > 0) rw = TextLength(rp, (STRPTR)r, n);
+    text_at(rp, x + 10, ly, 12, st == BS_RUN ? ">" : "", pens[P_ACCENT]);
+    if (st == BS_RUN) SetSoftStyle(rp, FSF_BOLD, AskSoftStyle(rp));
+    text_at(rp, x + 24, ly, w - 44 - rw, TX(busy_what[i]), pen);
+    SetSoftStyle(rp, 0, AskSoftStyle(rp));
+    if (n > 0) {
+      text_at(rp, x + w - 10 - rw, ly, rw + 1, r,
+              pens[st == BS_DONE ? P_GREEN : st == BS_FAIL ? P_ACCENT : P_TEXT]);
+    }
+    ly += line + 3;
+  }
+  /* the bar of the running step, in its place under the steps */
+  ly = y + 8 + line + 8 + BUSY_LINES * (line + 3) + 4;
+  if (busy_box == 1 && busy_pct >= 0) {
+    int bw = w - 20, fill;
+    long pct = busy_pct > 100 ? 100 : busy_pct;
+    SetAPen(rp, pens[P_DIM]);
+    RectFill(rp, x + 10, ly, x + 10 + bw - 1, ly + 7);
+    SetAPen(rp, pens[P_BG]);
+    RectFill(rp, x + 11, ly + 1, x + 10 + bw - 2, ly + 6);
+    fill = (int)((bw - 2) * pct / 100);
+    if (fill > 0) {
+      SetAPen(rp, pens[P_ACCENT]);
+      RectFill(rp, x + 11, ly + 1, x + 10 + fill, ly + 6);
+    }
+  }
+  text_at(rp, x + 10, y + h - 8 - line, w - 20, busy_foot, busy_foot_pen);
+  SetDrMd(rp, mode);
+}
+
+/* the frame again, at once; when the gallery moved (scroller), the whole gallery */
+static void busy_redraw(void)
+{
+  struct IBox *box = NULL;
+  struct TextFont *old;
+  int x, y, w, h;
+  if (win == NULL || !busy_box) return;
+  GetAttr(SPACE_AreaBox, g_gallery, (ULONG *)&box);
+  if (box == NULL || box->Width <= 0 || box->Height <= 0) return;
+  if (busy_font == NULL) {
+    redraw(g_gallery);                 /* not drawn by the gallery yet */
+    return;
+  }
+  old = win->RPort->Font;
+  SetFont(win->RPort, busy_font);
+  busy_frame(box, win->RPort->TxHeight, &x, &y, &w, &h);
+  if (busy_at.Width > 0 &&
+      (x != busy_at.Left || y != busy_at.Top || w != busy_at.Width || h != busy_at.Height)) {
+    SetFont(win->RPort, old);
+    redraw(g_gallery);
+    return;
+  }
+  draw_busy_box(win->RPort, box);
+  frame_draws++;
+  SetFont(win->RPort, old);
+}
+
 /* lines of text wrapped to width: calls out(line, len) for each */
 static void wrap(struct RastPort *rp, const char *s, int width,
                  void (*out)(void *u, const char *line, int len), void *u)
@@ -967,7 +1214,11 @@ static ULONG render_hook(struct Hook *h, Object *o, struct gpRender *msg)
   (void)h;
   GetAttr(SPACE_AreaBox, o, (ULONG *)&box);
   if (box == NULL || msg->gpr_RPort == NULL) return 0;
-  if (o == g_gallery) draw_gallery(msg->gpr_RPort, box);
+  if (o == g_gallery) {
+    gallery_draws++;
+    draw_gallery(msg->gpr_RPort, box);
+    draw_busy_box(msg->gpr_RPort, box);
+  }
   else if (o == g_req) draw_req(msg->gpr_RPort, box);
   else draw_page(msg->gpr_RPort, box);
   return 0;
@@ -1343,6 +1594,16 @@ static void private_to_work(int probe)
   strcpy(work.priv_pass, sess_pass);
 }
 
+/* the games and programs installed (WARP HUB itself not counted) */
+static int installed_count(void)
+{
+  int k, n = 0;
+  for (k = 0; k < prefs.ninst; k++) {
+    if (strcmp(prefs.inst[k].key, SELF_KEY) != 0) n++;
+  }
+  return n;
+}
+
 static void start_refresh(void)
 {
   if (work.busy) return;
@@ -1352,6 +1613,31 @@ static void start_refresh(void)
   work.job = HUB_JOB_REFRESH;
   t_refresh = hub_ms();
   set_status(TX(T_LOADING));
+  {
+    /* the frame: at the start the drawers were already looked at (first line) */
+    static int at_start = 1;
+    char a[48];
+    busy_n = 0;
+    busy_pct = -1;
+    if (at_start) {
+      busy_add(T_BS_DISK);
+      snprintf(a, sizeof(a), TX(T_R_INST), installed_count());
+      busy_set(T_BS_DISK, BS_DONE, a);
+    }
+    busy_add(T_BS_NET);
+    busy_add(T_BS_PUB);
+    if (work.priv_host[0] && strlen(work.priv_pin) == 64) busy_add(T_BS_PRIV);
+    busy_add(T_BS_PICS);
+    busy_add(T_BS_WIN);
+    if (!at_start) busy_add(T_BS_DISK);
+    at_start = 0;
+    busy_set(T_BS_NET, BS_RUN, NULL);
+    strncpy(busy_title, TX(T_BUSY_TITLE), sizeof(busy_title) - 1);
+    snprintf(busy_foot, sizeof(busy_foot), TX(T_BUSY_STOP), TX(T_STOP));
+    busy_foot_pen = pens[P_DIM];
+    busy_box = 1;
+    busy_redraw();
+  }
   hub_worker_go(&work);
   update_buttons();
 }
@@ -2647,6 +2933,105 @@ static void probe_result(void)
 
 static void clock_net_done(void);
 
+/* the result closes itself after 1 s (timer.device, opened in main) */
+static struct MsgPort *bt_port;
+static struct timerequest *bt_req;
+static int bt_pending;
+
+static void busy_timer(int secs)
+{
+  if (bt_req == NULL) return;
+  if (bt_pending) {
+    AbortIO((struct IORequest *)bt_req);
+    WaitIO((struct IORequest *)bt_req);
+  }
+  bt_req->tr_node.io_Command = TR_ADDREQUEST;
+  bt_req->tr_time.tv_secs = secs;
+  bt_req->tr_time.tv_micro = 0;
+  SendIO((struct IORequest *)bt_req);
+  bt_pending = 1;
+}
+
+/* the result of a refresh in the box: up to date, or the installed games with a
+ * newer version; 1 s, then the box goes (a click closes it at once) */
+/* the steps of the network process: done ones with their result */
+static void busy_steps(void)
+{
+  int st = work.stage;
+  if (busy_box != 1) return;
+  if (st >= 1) busy_set(T_BS_NET, BS_DONE, TX(T_R_OK));
+  if (st == 1) busy_set(T_BS_PUB, BS_RUN, NULL);
+  if (st >= 2) busy_set(T_BS_PUB, BS_DONE, TX(work.pub_same ? T_R_SAME : T_R_NEW));
+  if (st == 2) busy_set(T_BS_PRIV, BS_RUN, NULL);
+  if (st >= 3) {
+    if (work.priv_status == HUB_PRIV_OK) busy_set(T_BS_PRIV, BS_DONE, TX(work.priv_same ? T_R_SAME : T_R_NEW));
+    else busy_set(T_BS_PRIV, BS_FAIL, TX(T_R_FAIL));
+  }
+  if (st == 3 && busy_find(T_BS_PICS) >= 0 && busy_state[busy_find(T_BS_PICS)] == BS_WAIT) {
+    busy_set(T_BS_PICS, BS_RUN, NULL);
+  }
+}
+
+/* the refresh did not finish: the running step "error" / "stopped", the reason
+ * at the bottom; 1 s more than a good result */
+static void busy_failed(int stopped)
+{
+  int i;
+  char a[200];
+  if (busy_box != 1) return;
+  busy_steps();
+  for (i = 0; i < busy_n; i++) {
+    if (busy_state[i] == BS_RUN || (busy_state[i] == BS_WAIT && i == 0)) {
+      busy_state[i] = BS_FAIL;
+      strncpy(busy_res[i], TX(stopped ? T_R_STOPPED : T_R_FAIL), sizeof(busy_res[i]) - 1);
+      break;
+    }
+  }
+  latin(work.msg, a, sizeof(a));
+  snprintf(busy_foot, sizeof(busy_foot), TX(T_RES_FAIL), a);
+  busy_foot_pen = pens[P_ACCENT];
+  strncpy(busy_title, TX(T_RES_TITLE), sizeof(busy_title) - 1);
+  busy_pct = -1;
+  busy_box = 2;
+  redraw(g_gallery);
+  busy_timer(2);
+}
+
+static void busy_result(void)
+{
+  int i, n = 0, len = 0;
+  char names[160];
+  names[0] = 0;
+  if (busy_box != 1) return;
+  busy_box = 0;
+  if (cat == NULL) return;
+  for (i = 0; i < cat->ngames; i++) {
+    HubGame *g = &cat->games[i];
+    HubInstalled *in = installed(g);
+    if (in != NULL && version_cmp(in->version, g->version) < 0) {
+      char name[96];
+      latin(hub_text(g->name, lang), name, sizeof(name));
+      if (len < (int)sizeof(names) - 4) {
+        len += snprintf(names + len, sizeof(names) - len, "%s%s", n ? ", " : "", name);
+        if (len >= (int)sizeof(names)) len = (int)sizeof(names) - 1;
+      }
+      n++;
+    }
+  }
+  strncpy(busy_title, TX(T_RES_TITLE), sizeof(busy_title) - 1);
+  if (n == 0) {
+    strncpy(busy_foot, TX(T_RES_OK), sizeof(busy_foot) - 1);
+    busy_foot_pen = pens[P_GREEN];
+  } else {
+    snprintf(busy_foot, sizeof(busy_foot), TX(T_RES_NEW), n, names);
+    busy_foot_pen = pens[P_ACCENT];
+  }
+  busy_pct = -1;
+  busy_box = 2;
+  busy_redraw();
+  busy_timer(1);                    /* the user 2.12.2026: 1 s, no click */
+}
+
 static int refresh_after_not_in_code;   /* an install met a 403 "code": refresh after it */
 
 static void worker_news(void)
@@ -2659,6 +3044,14 @@ static void worker_news(void)
       strncpy(status_text, a, sizeof(status_text) - 1);
       status_text[sizeof(status_text) - 1] = 0;
       set_progress((ULONG)work.chk_index, (ULONG)work.chk_count);
+      if (busy_box == 1) {
+        char r[48];
+        busy_steps();
+        busy_pct = (long)work.chk_index * 100L / (long)work.chk_count;
+        snprintf(r, sizeof(r), TX(T_R_PROG), (int)work.chk_index, (int)work.chk_count);
+        busy_set(T_BS_PICS, BS_RUN, r);
+        busy_redraw();
+      }
       return;
     }
     if (work.checking) {
@@ -2675,6 +3068,11 @@ static void worker_news(void)
       snprintf(a, sizeof(a), TX(T_DOWNLOADING), work.file, pct);
       strncpy(status_text, a, sizeof(status_text) - 1);
       set_progress(work.done, work.total);
+      if (busy_box == 1 && work.job == HUB_JOB_REFRESH) busy_pct = pct;
+    }
+    if (busy_box == 1 && work.job == HUB_JOB_REFRESH) {
+      busy_steps();
+      busy_redraw();
     }
     return;
   }
@@ -2689,6 +3087,21 @@ static void worker_news(void)
       times_log("refresh %lu ms: %s", (unsigned long)(hub_ms() - t_refresh), work.timing);
       t0 = hub_ms();
       offline = 0;
+      if (busy_box == 1) {
+        char r[48];
+        busy_steps();
+        busy_pct = -1;
+        if (work.missing > 0) {
+          snprintf(r, sizeof(r), TX(T_R_MISSING), work.missing);
+          busy_set(T_BS_PICS, BS_FAIL, r);
+        } else {
+          snprintf(r, sizeof(r), TX(T_R_GAMES), work.new_cat->ngames);
+          busy_set(T_BS_PICS, BS_DONE, r);
+        }
+        busy_set(T_BS_WIN, BS_RUN, "");
+        busy_redraw();
+      }
+      SetAttrs(win_obj, WA_BusyPointer, TRUE, TAG_DONE);
       take_catalog(work.new_cat);
       work.new_cat = NULL;
       times_log("catalog taken (pictures): %lu ms", (unsigned long)(hub_ms() - t0));
@@ -2700,7 +3113,15 @@ static void worker_news(void)
       } else {
         times_log("drawers not looked at again: the same catalog");
       }
+      SetAttrs(win_obj, WA_BusyPointer, FALSE, TAG_DONE);
       ready_status(work.msg[0] ? work.msg : NULL);
+      busy_set(T_BS_WIN, BS_DONE, TX(T_R_OK));
+      if (busy_find(T_BS_DISK) >= 0 && busy_state[busy_find(T_BS_DISK)] != BS_DONE) {
+        char r[48];
+        snprintf(r, sizeof(r), TX(T_R_INST), installed_count());
+        busy_set(T_BS_DISK, BS_DONE, r);
+      }
+      busy_result();
       private_result();
     } else {
       times_log("refresh %lu ms: failed (%s)", (unsigned long)(hub_ms() - t_refresh), work.msg);
@@ -2708,6 +3129,7 @@ static void worker_news(void)
       if (cat == NULL) snprintf(a, sizeof(a), TX(T_NO_NET), work.msg);
       if (by_user) rescan_games(0);          /* the drawers also without the network */
       if (strncmp(work.msg, "Stopped", 7) != 0) offline = 1;
+      busy_failed(strncmp(work.msg, "Stopped", 7) == 0);
       set_status(a);
       set_progress(0, 0);
       if (strncmp(work.msg, "Stopped", 7) != 0) {
@@ -2719,6 +3141,8 @@ static void worker_news(void)
         ask(r, TX(T_OK));
       }
     }
+    times_log("gallery drawn %lu times so far, the frame alone %lu times", (unsigned long)gallery_draws,
+              (unsigned long)frame_draws);
     if (first_refresh) times_log("ready");
     first_refresh = 0;
     refresh_all();
@@ -4048,12 +4472,27 @@ int main(void)
   refresh_all();
 
   work_mask = 1UL << work_signal;
+  bt_port = CreateMsgPort();
+  if (bt_port != NULL) bt_req = (struct timerequest *)CreateIORequest(bt_port, sizeof(*bt_req));
+  if (bt_req != NULL && OpenDevice((CONST_STRPTR)TIMERNAME, UNIT_VBLANK, (struct IORequest *)bt_req, 0) != 0) {
+    DeleteIORequest((struct IORequest *)bt_req);
+    bt_req = NULL;
+  }
   if (hub_worker_start(&work, work_signal)) start_refresh();
 
   while (!done) {
+    ULONG bt_mask = bt_port != NULL ? 1UL << bt_port->mp_SigBit : 0;
     GetAttr(WINDOW_SigMask, win_obj, &win_sig);
-    sigs = Wait(win_sig | work_mask | SIGBREAKF_CTRL_C);
+    sigs = Wait(win_sig | work_mask | bt_mask | SIGBREAKF_CTRL_C);
     if (sigs & SIGBREAKF_CTRL_C) done = 1;
+    if ((sigs & bt_mask) && bt_pending && CheckIO((struct IORequest *)bt_req)) {
+      WaitIO((struct IORequest *)bt_req);
+      bt_pending = 0;
+      if (busy_box == 2) {
+        busy_box = 0;
+        redraw(g_gallery);
+      }
+    }
     if (sigs & work_mask) worker_news();
     if (quit_now) done = 1;
     if (sigs & win_sig) {
@@ -4081,6 +4520,10 @@ int main(void)
             refresh_all();
             break;
           case WMHI_MOUSEBUTTONS:
+            if (busy_box == 2 && (code == SELECTDOWN || code == MENUDOWN)) {
+              busy_box = 0;
+              redraw(g_gallery);
+            }
             if (code == SELECTDOWN && win != NULL) click(win->MouseX, win->MouseY);
             else if (code == MENUDOWN && win != NULL) toggle_favorite(tile_at(win->MouseX, win->MouseY));
             break;
@@ -4108,6 +4551,10 @@ int main(void)
             }
             break;
           case WMHI_GADGETUP:
+            if (busy_box == 2) {
+              busy_box = 0;
+              redraw(g_gallery);
+            }
             switch (result & WMHI_GADGETMASK) {
               case GID_REFRESH:
                 if (!work.busy) {
@@ -4170,6 +4617,19 @@ out:
     hub_prefs_save(&prefs, PREFS_FILE);
   }
   hub_worker_quit(&work);
+  if (bt_req != NULL) {
+    if (bt_pending) {
+      AbortIO((struct IORequest *)bt_req);
+      WaitIO((struct IORequest *)bt_req);
+    }
+    CloseDevice((struct IORequest *)bt_req);
+    DeleteIORequest((struct IORequest *)bt_req);
+  }
+  if (bt_port != NULL) DeleteMsgPort(bt_port);
+  if (busy_bm != NULL) {
+    WaitBlit();
+    FreeBitMap(busy_bm);
+  }
   memset(sess_pass, 0, sizeof(sess_pass));
   lock_remove();
   if (lock_class != NULL) FreeClass(lock_class);

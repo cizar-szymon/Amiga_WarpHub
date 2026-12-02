@@ -56,6 +56,10 @@ typedef struct HubWork {
   ULONG time_ms;             /* time: hub_ms() when it came (for the delay) */
   char time_how[80];         /* time: where it came from */
   int full_check;            /* install: read every file (FULLCHECK), not the manifest */
+  /* refresh: the step for the frame of the window - 0 the network starts, 1 the
+   * public catalog, 2 the private one, 3 the pictures and texts - and results */
+  volatile int stage;
+  int pub_same, priv_same, missing;
 } HubWork;
 
 /* Starts the process; signal: the bit the window waits on. 0 on failure. */

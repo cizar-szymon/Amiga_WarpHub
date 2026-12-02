@@ -1,11 +1,21 @@
 WARP HUB - releases
 ===================
 
-Reporting bugs: the release number is in the screen title ("WARP HUB 0.24")
+Reporting bugs: the release number is in the screen title ("WARP HUB 0.25")
 and in the Shell: Version SYS:WarpApps/WarpHub. Describe what
 happened and give the release number:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.25 (02.12.2026, beta release)
+-------------------------------
+- At the start and after "Refresh" a frame in the middle of the window
+  shows the steps of the check: games on the disk, connection to the
+  internet, catalog of games, private source, pictures and texts, into the
+  window. Every step has its result (OK, no change, new, error), the running
+  one is marked, the pictures show a count and a bar. At the end the
+  summary: "Everything is up to date" or the games with a newer version;
+  the frame goes by itself after a second.
 
 0.24 (01.12.2026, beta release)
 -------------------------------

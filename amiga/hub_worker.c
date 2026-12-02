@@ -377,6 +377,8 @@ static void job_refresh(HubWork *w)
     sums_loaded = 1;
   }
   etags_load(w);
+  w->stage = 1;                      /* the network is there: the public catalog */
+  tell_window();
   snprintf(name, sizeof(name), "%s/catalog.txt", w->cache);
   snprintf(pname, sizeof(pname), "%s/private.txt", w->cache);
   if (strncmp(w->catalog_src, "https://", 8) == 0) {
@@ -407,6 +409,9 @@ static void job_refresh(HubWork *w)
     snprintf(pub_how, sizeof(pub_how), "%lu B", (unsigned long)len);
   }
   t1 = hub_ms();
+  w->pub_same = same;
+  w->stage = 2;
+  tell_window();
   if (w->priv_host[0] && strlen(w->priv_pin) == 64) {
     snprintf(pkey, sizeof(pkey), "private %s:%d", w->priv_host, w->priv_port);
     pc = priv_conn(w, 1);
@@ -433,6 +438,9 @@ static void job_refresh(HubWork *w)
     }
   }
   t2 = hub_ms();
+  w->priv_same = psame;
+  w->stage = 3;
+  tell_window();
   /* the public catalog, then the private one: its games take the place of
    * the same public ones (hub_catalog_parse) */
   copy = (char *)hub_malloc(len + plen + 2);
@@ -542,6 +550,7 @@ static void job_refresh(HubWork *w)
            "catalog %lu ms (%s), private %lu ms (%s), pictures and texts %lu ms (%d games)",
            (unsigned long)(t1 - t0), pub_how, (unsigned long)(t2 - t1), priv_how,
            (unsigned long)(hub_ms() - t2), cat->ngames);
+  w->missing = missing;
   w->new_cat = cat;
   w->ok = 1;
   if (missing) {
@@ -703,6 +712,8 @@ static void net_main(void)
     w->done = w->total = 0;
     w->priv_status = HUB_PRIV_NONE;
     w->priv_msg[0] = 0;
+    w->stage = 0;
+    w->missing = 0;
     hub_install_private(w->priv_host, w->priv_port, w->priv_pin, w->priv_pass);
     if (w->job == HUB_JOB_TIME) {
       job_time(w);                       /* also without AmiSSL: only the network */

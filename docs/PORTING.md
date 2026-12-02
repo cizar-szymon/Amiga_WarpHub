@@ -1390,3 +1390,30 @@ the right message; to the game server - "Sent: report 29", shown on /warphub. Th
   Ctrl-C closes it and the program; `WarpHubCLI REPORT` -> report 38 on /warphub; `Avail FLUSH`
   before / after the same (Chip to the byte). The old classes themselves only in WinUAE through
   WarpReport (same code path).
+
+## 0.25: the check in one frame in the middle of the window (2.12.2026)
+
+- The user: at the start WARP HUB "stands" and someone may think it hung - the refresh was only in
+  the window title. Now one frame over the gallery for the whole refresh (at the start and after
+  Refresh): the steps one under the other - games on the disk (first at the start, last after
+  Refresh), connection to the internet, catalog of games (GitHub), private source (only when
+  logged in), pictures and texts, into the window - each with its result (OK / no change / new /
+  error / stopped), the running one marked `>` and bold, a count and a bar for the pictures, how to
+  stop at the bottom. At the end the summary (up to date / the installed games with a newer
+  version) and the frame goes after 1 s (`timer.device` in the main loop; a click closes it at
+  once). A refresh that did not finish: the step "error"/"stopped", the reason at the bottom, 2 s.
+- The network process says its step (`HubWork.stage` 0-3: network, public catalog, private,
+  pictures) and the results (`pub_same`, `priv_same`, `missing`).
+- Busy pointer while the window takes the new catalog (`take_catalog`, ~0.6 s, the window does not
+  answer then).
+- Flicker, found by the user and fixed in two steps: (1) the frame was drawn with the font of the
+  gallery hook (11) and of `win->RPort` (8) - another height, so it "moved" and the whole gallery
+  was drawn again at every step (tiles flickered); now `win->RPort` gets the font of the gallery for
+  the frame. TIMES logs `gallery drawn N times, the frame alone M times`: a whole start 2 / 48.
+  (2) the frame itself blinked (RectFill then text on the window): now drawn in a bitmap (friend of
+  the window, `AllocBitMap`) and put on the window with one `BltBitMapRastPort`.
+- Times on Amiga 2 (TIMES, catalog 304): the window ready after 4.9-5.6 s, as 0.24.
+- Tested on Amiga 2, `RAM:WarpHub-test`: start (screenshots of the frame running and finished,
+  colours right on 16 bit), Refresh by the user (no flicker). Not tested: `Avail FLUSH` before /
+  after (the PC was switched to the home network before it), the failed refresh (no network)
+  with the frame, Amiga 1, WinUAE.
