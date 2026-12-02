@@ -1,0 +1,15 @@
+# WARP HUB: Contra Hard Corps (format: tools/game_files.py)
+NAME en Contra Hard Corps
+DESC en The 1994 Konami run-and-gun from the Mega Drive: the original code runs natively on the 68060, with the line effects of the original, 60 frames per second in step with the screen. Settings window with keyboard, joystick and CD32 pad. Needs the Mega Drive ROM (USA, not included); without the recordings of the game sounds it runs without sound. Beta, tested on an A4000 with a Warp 7060.
+DESC pl Strzelanka Konami z 1994 roku z Mega Drive: oryginalny kod działa wprost na 68060, z efektami linii z oryginału, 60 klatek na sekundę w rytmie ekranu. Okno ustawień: klawiatura, joystick, pad CD32. Potrzebny ROM Mega Drive (wersja USA, nie dołączony); bez nagrań dźwięków gry działa bez dźwięku. Wersja testowa, sprawdzona na A4000 z Warp 7060.
+DESC de Das Run-and-Gun-Spiel von Konami (1994) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, mit den Zeileneffekten des Originals, 60 Bilder pro Sekunde im Takt des Bildschirms. Einstellungsfenster für Tastatur, Joystick und CD32-Pad. Benötigt das Mega-Drive-ROM (USA, nicht enthalten); ohne die Aufnahmen der Spielsounds läuft es ohne Ton. Beta, getestet auf einem A4000 mit Warp 7060.
+TAGS warp
+REQ en 68060, Fast RAM (about 20 MB free)
+REQ en AmigaOS 3.2, RTG (60 Hz screen recommended), mmu.library
+REQ pl 68060, Fast RAM (ok. 20 MB wolnej)
+REQ pl AmigaOS 3.2, RTG (zalecany ekran 60 Hz), mmu.library
+REQ de 68060, Fast RAM (etwa 20 MB frei)
+REQ de AmigaOS 3.2, RTG (60-Hz-Bildschirm empfohlen), mmu.library
+REPO cizar-szymon/Amiga_Game_ContraHardCorps
+ORDER 77
+LOCAL Contra
