@@ -1254,6 +1254,48 @@ FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N Rob
 FILE 293 1d4667e79f187216c21e3f38924d241881777d286446539e7830c23d744f1be2 N RoboCopVsTerminator/rom/ReadMe.txt
 FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N RoboCopVsTerminator/sounds/ReadMe.txt
 END
+GAME contrahardcorps
+NAME en Contra Hard Corps
+DESC en The 1994 Konami run-and-gun from the Mega Drive: the original code runs natively on the 68060, with the line effects of the original, 60 frames per second in step with the screen. Settings window with keyboard, joystick and CD32 pad. Needs the Mega Drive ROM (USA, not included); without the recordings of the game sounds it runs without sound. Beta, tested on an A4000 with a Warp 7060.
+DESC pl Strzelanka Konami z 1994 roku z Mega Drive: oryginalny kod działa wprost na 68060, z efektami linii z oryginału, 60 klatek na sekundę w rytmie ekranu. Okno ustawień: klawiatura, joystick, pad CD32. Potrzebny ROM Mega Drive (wersja USA, nie dołączony); bez nagrań dźwięków gry działa bez dźwięku. Wersja testowa, sprawdzona na A4000 z Warp 7060.
+DESC de Das Run-and-Gun-Spiel von Konami (1994) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, mit den Zeileneffekten des Originals, 60 Bilder pro Sekunde im Takt des Bildschirms. Einstellungsfenster für Tastatur, Joystick und CD32-Pad. Benötigt das Mega-Drive-ROM (USA, nicht enthalten); ohne die Aufnahmen der Spielsounds läuft es ohne Ton. Beta, getestet auf einem A4000 mit Warp 7060.
+TAGS warp,warp1260,warp1240,warp1260x,warp7060
+REQ en 68060, Fast RAM (about 20 MB free)
+REQ en AmigaOS 3.2, RTG (60 Hz screen recommended), mmu.library
+REQ pl 68060, Fast RAM (ok. 20 MB wolnej)
+REQ pl AmigaOS 3.2, RTG (zalecany ekran 60 Hz), mmu.library
+REQ de 68060, Fast RAM (etwa 20 MB frei)
+REQ de AmigaOS 3.2, RTG (60-Hz-Bildschirm empfohlen), mmu.library
+REPO cizar-szymon/Amiga_Game_ContraHardCorps
+BRANCH main
+VERSION 0.04
+ZIP ContraHardCorps-0.04.zip 176206
+SIZE 303418
+IMAGE 26288 4f0fc429dcf44ff725568523ab8587136a59ca0aaff5d25ecd24c74d6916efad images/contrahardcorps.png
+README ContraHardCorps/rom/ReadMe.txt
+README ContraHardCorps/sounds/ReadMe.txt
+FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K ContraHardCorps.info
+FILE 31968 5b640e278155dc664d98d0201c163070a57f690582e9e4259dce6a423a6c5993 N ContraHardCorps/Contra
+FILE 5244 0eec498f0cae68514468c914f69d0a7e3a10554cb7b0f1de55e08301c31a8f75 K ContraHardCorps/Contra.info
+FILE 181460 d7d5fea1c35622b33646f5ebd3cf7e58828c1c400f20218d68960c8b48280eb7 N ContraHardCorps/ContraNative
+FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N ContraHardCorps/WarpReport
+FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N ContraHardCorps/doc.info
+FILE 18092 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643 N ContraHardCorps/doc/COPYING
+FILE 3433 357786a2c319379dd3ed31e11432441c272e1b773d28636246dfb317e293fedc N ContraHardCorps/doc/Contra.txt
+FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N ContraHardCorps/doc/Contra.txt.info
+FILE 3546 06726b5f41f992a94c7605030c7e9bc0d1a9d55ed2b58a2c377efe1d0c234507 N ContraHardCorps/doc/Contra_en.txt
+FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N ContraHardCorps/doc/Contra_en.txt.info
+FILE 1681 423644076b532797c926ef6d163db64118cd8b3167b61ac0f128465954d02a6f N ContraHardCorps/doc/Contra_release.txt
+FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N ContraHardCorps/doc/Contra_release.txt.info
+FILE 1785 7e5d8f04f17b44c3745586d0f36340689485170584cfd19ec6440557bc504ffe N ContraHardCorps/doc/Contra_release_de.txt
+FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N ContraHardCorps/doc/Contra_release_de.txt.info
+FILE 1683 f78ee19eb8d45e9aab4ce1653b7c7d4d12be943e6b9162d65d8696984f1214b0 N ContraHardCorps/doc/Contra_release_en.txt
+FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N ContraHardCorps/doc/Contra_release_en.txt.info
+FILE 1025 f6e569156b62fa20654a0f83bd3299aa97e8612b4b11cf78ec4917112bcb981d N ContraHardCorps/doc/Install.txt
+FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N ContraHardCorps/doc/Install.txt.info
+FILE 265 967e25322f1d81961590f907248537d2bd37d7be0717855348fdc3f51b174a64 N ContraHardCorps/rom/ReadMe.txt
+FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N ContraHardCorps/sounds/ReadMe.txt
+END
 GAME rangerx
 NAME en Ranger X
 DESC en The 1993 Sega / Gau Entertainment robot action game from the Mega Drive: the original code runs natively on the 68060, 60 frames per second. Settings window with keyboard, joystick and CD32 pad. Needs the Mega Drive ROM (USA, not included). Beta.
