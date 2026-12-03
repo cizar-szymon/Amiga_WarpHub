@@ -1001,18 +1001,18 @@ REQ de AmigaOS 3.2, RTG, mmu.library
 REQ de Daten: eigenes ROM (Urban Strike, USA/Europe)
 REPO cizar-szymon/Amiga_Game_UrbanStrike
 BRANCH main
-VERSION 0.6
-ZIP UrbanStrike-0.6.zip 16371102
-SIZE 32034672
+VERSION 0.7
+ZIP UrbanStrike-0.7.zip 16371925
+SIZE 32036167
 IMAGE 26716 6e0ceaca86aa9b93c23d739efc70e7226c415abaa030c8dd7322be8aed652f5e images/urbanstrike.png
 NOTES en UrbanStrike/doc/UrbanStrike_release_en.txt
 NOTES pl UrbanStrike/doc/UrbanStrike_release.txt
 NOTES de UrbanStrike/doc/UrbanStrike_release_de.txt
 README UrbanStrike/rom/ReadMe.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K UrbanStrike.info
-FILE 32468 df705722536ff63466ec76cfca24af8611729a6c5f5019b948b88acec05e3431 N UrbanStrike/Urban Strike
+FILE 32468 6df49ff97b1654ab854ce14b98572994440e93555296863b62efcf0b8ba4573d N UrbanStrike/Urban Strike
 FILE 6246 f85ac5a22054beefa687475af13055931dad6bd0bec5631babed46e7c8a9ab55 K UrbanStrike/Urban Strike.info
-FILE 127228 5afdafab760519dc1bad0e085304dba58790c13429010ffe4b3606e2434af63a N UrbanStrike/UrbanStrikeNative
+FILE 127844 9575d3edf84466715b1f417bdede8075cc071e8926998cff5a284f8616b68a3b N UrbanStrike/UrbanStrikeNative
 FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N UrbanStrike/WarpReport
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N UrbanStrike/doc.info
 FILE 18092 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643 N UrbanStrike/doc/COPYING
@@ -1022,10 +1022,10 @@ FILE 3989 0e2d72ed07b6a58bd760899f865971bd4e07f0e01832b12125b7cc1afa35230f N Urb
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N UrbanStrike/doc/UrbanStrike.txt.info
 FILE 4216 6a10595e6ad765e870feb656518b93979ae13876692a83525770939a89ca197b N UrbanStrike/doc/UrbanStrike_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N UrbanStrike/doc/UrbanStrike_en.txt.info
-FILE 2020 342f0ea62e3d211f763fe5f081e2c7dfa0a1c72dd4b6cc9501e813f827798a37 N UrbanStrike/doc/UrbanStrike_release.txt
+FILE 2290 f62c4a3319b47c5b0e1fa51138da151b7c87ae719def68aaa0a8c619c8a3677a N UrbanStrike/doc/UrbanStrike_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N UrbanStrike/doc/UrbanStrike_release.txt.info
-FILE 2280 823ace06e19a624cb6dac5b08d55fd1dad1e3409a24c92ee27259f8dea9a50a2 N UrbanStrike/doc/UrbanStrike_release_de.txt
-FILE 2164 b9929268be6bbaa8330f557557614173ee31f88365b28d7e5019e3c76e9325e1 N UrbanStrike/doc/UrbanStrike_release_en.txt
+FILE 2600 b70f111b0ea63a18d303459d03fd89c282298ddf260c18bfd82db3d51689b497 N UrbanStrike/doc/UrbanStrike_release_de.txt
+FILE 2453 0e7cc33cb0c897aad67cbbbc500f7b528af83aafe63231ea0b4ff45a3c94c6ac N UrbanStrike/doc/UrbanStrike_release_en.txt
 FILE 378 ef8a16ee03a00efb7c653d39dbe2f7f2b4efb8ad6a4d23cd1232ec5cc299d9de N UrbanStrike/rom/ReadMe.txt
 FILE 88140 d324c63ded9c41ebebc3608ef4fa5581fcdd1aaffcee52fc7bb2418895840a1e N UrbanStrike/sounds/10_01.snd
 FILE 88140 28a5709335261cc80574c160d78a6199982f6209d925bd7588bd3f22eb9ec905 N UrbanStrike/sounds/10_02.snd
@@ -1226,16 +1226,16 @@ REQ de 68060, Fast RAM
 REQ de AmigaOS 3.2, RTG, mmu.library
 REPO cizar-szymon/Amiga_Game_RobocopVsTerminator
 BRANCH main
-VERSION 0.06
-ZIP RoboCopVsTerminator-0.06.zip 151494
-SIZE 262057
+VERSION 0.07
+ZIP RoboCopVsTerminator-0.07.zip 152263
+SIZE 263271
 IMAGE 21102 498a6bdc8499e15a47021bb30d345c162849e65fa57a82efecfa59ac4a7f5117 images/robocopvsterminator.png
 README RoboCopVsTerminator/rom/ReadMe.txt
 README RoboCopVsTerminator/sounds/ReadMe.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K RoboCopVsTerminator.info
-FILE 31536 901af77217fac519afd3e3db38dfd9c942b8dddf487b5d51dda814185638273b N RoboCopVsTerminator/RoboCop
+FILE 31536 d6f3a6fe9126bfa7bf7f1d4ae57d1415aa0a5ee5cbb6259bf691eefdd15b1e2d N RoboCopVsTerminator/RoboCop
 FILE 5048 90daff15d02420dd3d7bd37b6f4cefc7d62fff359844a495c0fd4ec4b772c448 K RoboCopVsTerminator/RoboCop.info
-FILE 140276 a34f2283ad9769cb9433220a12775673def64455579489ee653e15d855808115 N RoboCopVsTerminator/RoboCopNative
+FILE 140964 ca5100a1636726d71ff38183452c570d2a8b041cf2ea60fb3fa7703974a03a0f N RoboCopVsTerminator/RoboCopNative
 FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N RoboCopVsTerminator/WarpReport
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N RoboCopVsTerminator/doc.info
 FILE 18092 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643 N RoboCopVsTerminator/doc/COPYING
@@ -1245,11 +1245,11 @@ FILE 3440 1a93926b9cf5264edb506543b683e82a178ac34384f0806b35c8ac174a280599 N Rob
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N RoboCopVsTerminator/doc/RoboCop.txt.info
 FILE 3516 74e59665aa3aed633bba5df43270cf8bf98cef7abc3d41e05d6dd6350a116a7f N RoboCopVsTerminator/doc/RoboCop_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N RoboCopVsTerminator/doc/RoboCop_en.txt.info
-FILE 1754 b4f6da42ddc75316b9c619f860563caccaa930802a4bcf960bf82fc72d00ddbd N RoboCopVsTerminator/doc/RoboCop_release.txt
+FILE 1902 43fa904b8d743f8230e5781755573ef49f5693f6a43e31ea88476dd60f8f2529 N RoboCopVsTerminator/doc/RoboCop_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N RoboCopVsTerminator/doc/RoboCop_release.txt.info
-FILE 1989 82673c17774d465f69e68e107daa4f2e620dfcddf7adbb661b7e8f87e346839a N RoboCopVsTerminator/doc/RoboCop_release_de.txt
+FILE 2192 8c62e42ba1a6fb96d5d1648744899bbbbfb6603d80679d18622d3fa1b0f9a825 N RoboCopVsTerminator/doc/RoboCop_release_de.txt
 FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N RoboCopVsTerminator/doc/RoboCop_release_de.txt.info
-FILE 1806 7f0a39779d0b4f6e99d6b9a03d0eeb6b6b160ab95fbbc7e26d8193192e824779 N RoboCopVsTerminator/doc/RoboCop_release_en.txt
+FILE 1981 b7eea8dc8ebd6c508f7e83a78d9c71ec3e1313ba2d955950a820a2ed2878aed9 N RoboCopVsTerminator/doc/RoboCop_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N RoboCopVsTerminator/doc/RoboCop_release_en.txt.info
 FILE 293 1d4667e79f187216c21e3f38924d241881777d286446539e7830c23d744f1be2 N RoboCopVsTerminator/rom/ReadMe.txt
 FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N RoboCopVsTerminator/sounds/ReadMe.txt
@@ -1268,16 +1268,16 @@ REQ de 68060, Fast RAM (etwa 20 MB frei)
 REQ de AmigaOS 3.2, RTG (60-Hz-Bildschirm empfohlen), mmu.library
 REPO cizar-szymon/Amiga_Game_ContraHardCorps
 BRANCH main
-VERSION 0.05
-ZIP ContraHardCorps-0.05.zip 179122
-SIZE 308921
+VERSION 0.06
+ZIP ContraHardCorps-0.06.zip 179808
+SIZE 310299
 IMAGE 26288 4f0fc429dcf44ff725568523ab8587136a59ca0aaff5d25ecd24c74d6916efad images/contrahardcorps.png
 README ContraHardCorps/rom/ReadMe.txt
 README ContraHardCorps/sounds/ReadMe.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K ContraHardCorps.info
-FILE 31968 fb9b8a8242d557620a10ee5758db13b29f24ada52e2b369283ac3f115e768a1f N ContraHardCorps/Contra
+FILE 31968 1011c822eaa5a4c5688c4bd5ddc49d6f9d6f2b1175ddfd031e70d7862d9efba4 N ContraHardCorps/Contra
 FILE 5244 0eec498f0cae68514468c914f69d0a7e3a10554cb7b0f1de55e08301c31a8f75 K ContraHardCorps/Contra.info
-FILE 185940 910cf9bd294445b4f7966c741f2329224a45fb937dbae2dd111ef48c31beaadf N ContraHardCorps/ContraNative
+FILE 186548 b12e3b8a1e6071745f4535844501ab203329c97a17e17e90dfcaeef9393283d3 N ContraHardCorps/ContraNative
 FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N ContraHardCorps/WarpReport
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N ContraHardCorps/doc.info
 FILE 18092 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643 N ContraHardCorps/doc/COPYING
@@ -1285,11 +1285,11 @@ FILE 3433 357786a2c319379dd3ed31e11432441c272e1b773d28636246dfb317e293fedc N Con
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N ContraHardCorps/doc/Contra.txt.info
 FILE 3546 06726b5f41f992a94c7605030c7e9bc0d1a9d55ed2b58a2c377efe1d0c234507 N ContraHardCorps/doc/Contra_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N ContraHardCorps/doc/Contra_en.txt.info
-FILE 1995 8a9e6838950124337eb52bfe7c52ec20382e44f650a4f0f2a8c7164e9d44b86a N ContraHardCorps/doc/Contra_release.txt
+FILE 2228 9b35d9a7e521ecd928d5520738cfb4e50e58dea22f7ccabfdd2c3916e99de45d N ContraHardCorps/doc/Contra_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N ContraHardCorps/doc/Contra_release.txt.info
-FILE 2159 587e214dcf1f9875dc34ee3d5cf867067693e8810f792fbe3d3dc4ac493de416 N ContraHardCorps/doc/Contra_release_de.txt
+FILE 2447 519b750b4023299c66597cfaff12a8cdcf7518ab52c9f7b25e70e7b72c29664d N ContraHardCorps/doc/Contra_release_de.txt
 FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N ContraHardCorps/doc/Contra_release_de.txt.info
-FILE 2018 f442369a71c0fbf80d8782ff58a0d8d31a59d03b02ab4e7d61ee3fe52e5a3730 N ContraHardCorps/doc/Contra_release_en.txt
+FILE 2267 b3afdc43ef255b110c80a6235f419aa44e443735f3f5f306653a2f8aedfa8fb9 N ContraHardCorps/doc/Contra_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N ContraHardCorps/doc/Contra_release_en.txt.info
 FILE 1025 f6e569156b62fa20654a0f83bd3299aa97e8612b4b11cf78ec4917112bcb981d N ContraHardCorps/doc/Install.txt
 FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N ContraHardCorps/doc/Install.txt.info
@@ -1310,9 +1310,9 @@ REQ de 68060, Fast RAM
 REQ de AmigaOS 3.2, RTG, mmu.library
 REPO cizar-szymon/Amiga_Game_RangerX
 BRANCH main
-VERSION 0.04
-ZIP RangerX-0.04.zip 173870
-SIZE 302020
+VERSION 0.05
+ZIP RangerX-0.05.zip 174719
+SIZE 303596
 IMAGE 23345 2fc81db79061a1042eabe0f93f02b0003f86bc7c95a54a1faecb072fa3aaf9ec images/rangerx.png
 NOTES en RangerX/doc/RangerX_release_en.txt
 NOTES pl RangerX/doc/RangerX_release.txt
@@ -1320,9 +1320,9 @@ NOTES de RangerX/doc/RangerX_release_de.txt
 README RangerX/rom/ReadMe.txt
 README RangerX/sounds/ReadMe.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K RangerX.info
-FILE 32228 58baf96771fdc8bb9e709a5be96c3c385877f1cc13e4464843e20815e0df3f95 N RangerX/RangerX
+FILE 32228 103347ee4c0634a2338e3888e5ae78181770dfc7e23ce448ff75ee0fe6df1cda N RangerX/RangerX
 FILE 3744 16f37edf089053e0fb8273bb03184f5a0df6594703632e18c3356e21fff73689 K RangerX/RangerX.info
-FILE 181624 0f37d42ea5514b747b19ed7c25c6fd09054d5934814cd973fb2afac4b27bba9a N RangerX/RangerXNative
+FILE 182336 e467775456726ce4a91f5012f9335d89548efa5ca39683a1f4246d567096a424 N RangerX/RangerXNative
 FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N RangerX/WarpReport
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N RangerX/doc.info
 FILE 18092 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643 N RangerX/doc/COPYING
@@ -1332,14 +1332,59 @@ FILE 3623 8fab81cce1d92a6b0590441e772954d07423d2f48b4ec2235182e82cbb855f3b N Ran
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N RangerX/doc/RangerX.txt.info
 FILE 3737 b9f50d776aad70e29d7dc01d58bb17acb67ca5d9026b3b01079c36c8754dce00 N RangerX/doc/RangerX_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N RangerX/doc/RangerX_en.txt.info
-FILE 1452 5e363d4c7ccc871ac937ad20e0359be16ac3e5cc8c7513e4b4d188974c2b4e66 N RangerX/doc/RangerX_release.txt
+FILE 1731 1da0ed587eac95287178748970f1da13981bae9b295e50f4074bff4439d7d768 N RangerX/doc/RangerX_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N RangerX/doc/RangerX_release.txt.info
-FILE 1578 4c462355446455de81e2221d1f5685e3c2cad6ba7abc70defa1bf39e3e04994c N RangerX/doc/RangerX_release_de.txt
+FILE 1876 55c44632ea64ac4dd5a6b459b80826b7a3f4d7d77784eda85a1b204d9ef3ed87 N RangerX/doc/RangerX_release_de.txt
 FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N RangerX/doc/RangerX_release_de.txt.info
-FILE 1488 166d075ae27569d952a5d5a97f50340ef986f4c961cfc43d96fdc64298b87531 N RangerX/doc/RangerX_release_en.txt
+FILE 1775 6cf30e7c9f1442c26a1b53163e16090d11254fadad6e5d6ae0b8edb082c0c2fd N RangerX/doc/RangerX_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N RangerX/doc/RangerX_release_en.txt.info
 FILE 245 16e1af4987cda592769f5bc6e6f5df7df4b5c7273c75908f842c5337f7b5bcd7 N RangerX/rom/ReadMe.txt
 FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N RangerX/sounds/ReadMe.txt
+END
+GAME battletech
+NAME en BattleTech
+DESC en BattleTech: A Game of Armored Combat (Extreme Entertainment Group / FASA, 1994) from the Mega Drive: the original code runs natively on the 68060, 60 frames per second, with the console's real shadow and highlight. Two players at once (DUAL START): two joysticks, or joystick and keyboard; CD32 pad. Settings window for both players. Needs the Mega Drive ROM (USA, not included); without the recordings of the game sounds it runs without sound. Beta.
+DESC pl BattleTech: A Game of Armored Combat (Extreme Entertainment Group / FASA, 1994) z Mega Drive: oryginalny kod działa wprost na 68060, 60 klatek na sekundę, z prawdziwym cieniem i podświetleniem konsoli. Dwóch graczy naraz (DUAL START): dwa joysticki albo joystick i klawiatura; pad CD32. Okno ustawień dla obu graczy. Potrzebny ROM Mega Drive (wersja USA, nie dołączony); bez nagrań dźwięków gry działa bez dźwięku. Wersja testowa.
+DESC de BattleTech: A Game of Armored Combat (Extreme Entertainment Group / FASA, 1994) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, 60 Bilder pro Sekunde, mit echtem Schatten und Hervorhebung der Konsole. Zwei Spieler gleichzeitig (DUAL START): zwei Joysticks oder Joystick und Tastatur; CD32-Pad. Einstellungsfenster für beide Spieler. Benötigt das Mega-Drive-ROM (USA, nicht enthalten); ohne die Aufnahmen der Spielsounds läuft es ohne Ton. Beta.
+TAGS warp,warp1260,warp1240,warp1260x,warp7060
+REQ en 68060, Fast RAM
+REQ en AmigaOS 3.2, RTG, mmu.library
+REQ pl 68060, Fast RAM
+REQ pl AmigaOS 3.2, RTG, mmu.library
+REQ de 68060, Fast RAM
+REQ de AmigaOS 3.2, RTG, mmu.library
+REPO cizar-szymon/Amiga_Game_BattleTech
+BRANCH main
+VERSION 0.04
+ZIP BattleTech-0.04.zip 195902
+SIZE 338401
+IMAGE 25934 ead5461facb5f390e1291ef56cd39ff635fc04313d6a3cfc093f0acbd9183e0a images/battletech.png
+NOTES en BattleTech/doc/BattleTech_release_en.txt
+NOTES pl BattleTech/doc/BattleTech_release.txt
+NOTES de BattleTech/doc/BattleTech_release_de.txt
+README BattleTech/rom/ReadMe.txt
+README BattleTech/sounds/ReadMe.txt
+FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K BattleTech.info
+FILE 32652 03c35834f9f788b24638100dc86c9f028964bfe22e1828dab5bee3c5f00ae62a N BattleTech/BattleTech
+FILE 7538 04130425dc8a0f5026ee14a3de4ea3af6fb6c35aeb0fb79a95652f37ba03251e K BattleTech/BattleTech.info
+FILE 212720 27dc3c8cef82a59281c6b73291f163cd66e697364d45a092dee2bdc207cbe4b9 N BattleTech/BattleTechNative
+FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N BattleTech/WarpReport
+FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N BattleTech/doc.info
+FILE 4354 ec04393447130209755fd271e986722ca8b20a994e72f96cd4747c65ce03cba3 N BattleTech/doc/BattleTech.txt
+FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N BattleTech/doc/BattleTech.txt.info
+FILE 4514 8666eaf6a4945281f1b2c4697c5e5f09c3083a6644fe3b44069e3d499004006c N BattleTech/doc/BattleTech_en.txt
+FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N BattleTech/doc/BattleTech_en.txt.info
+FILE 1171 856839e3bceeaf05cd58bc6ae5cf80562c4cdf718b405d227ec650897a578440 N BattleTech/doc/BattleTech_release.txt
+FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N BattleTech/doc/BattleTech_release.txt.info
+FILE 1296 1cd4a3f0a5e3feca400ba14ca0e691f2e0df40b69ea36317b86ac5d1d1cd07cc N BattleTech/doc/BattleTech_release_de.txt
+FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N BattleTech/doc/BattleTech_release_de.txt.info
+FILE 1255 d175b2122c4b2b976a3b43b1afd394355bf86b1a4d3c48142562316b295c8a94 N BattleTech/doc/BattleTech_release_en.txt
+FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N BattleTech/doc/BattleTech_release_en.txt.info
+FILE 18431 189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b N BattleTech/doc/COPYING
+FILE 989 f8873c42f85c4ad00dbb655091cfd778a2a71ebc30b06488652e71bb8126dd17 N BattleTech/doc/Install.txt
+FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N BattleTech/doc/Install.txt.info
+FILE 245 ec3fef9e48db18b65b2f17820d1d80e12173f44512a2d9d14c3cf7ae69f5c71e N BattleTech/rom/ReadMe.txt
+FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N BattleTech/sounds/ReadMe.txt
 END
 GAME streetsofrage2
 NAME en Streets of Rage 2
@@ -1355,9 +1400,9 @@ REQ de 68060, Fast RAM
 REQ de AmigaOS 3.2, RTG, mmu.library
 REPO cizar-szymon/Amiga_Game_StreetsOfRage2
 BRANCH main
-VERSION 0.04
-ZIP SoR2-0.04.zip 182063
-SIZE 316530
+VERSION 0.05
+ZIP SoR2-0.05.zip 183090
+SIZE 318219
 IMAGE 26321 c4349bb69f5fd5db701ea6cb2af27af39ef28155da512636c04a1a76b2c26859 images/streetsofrage2.png
 NOTES en SoR2/doc/SoR2_release_en.txt
 NOTES pl SoR2/doc/SoR2_release.txt
@@ -1365,9 +1410,9 @@ NOTES de SoR2/doc/SoR2_release_de.txt
 README SoR2/rom/ReadMe.txt
 README SoR2/sounds/ReadMe.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K SoR2.info
-FILE 32664 58eb09bd6567f2942146c95e39173bb75c337e21d19f9d14691fdb526585f931 N SoR2/SoR2
+FILE 32664 ca3f25e8674b422107252b7e6bb02559969a08845bc79d55e4ef9a731919e5bf N SoR2/SoR2
 FILE 4954 e751099ce98cb9199002a8c9b5f819ac918456089696ae968b37439399e3cd74 K SoR2/SoR2.info
-FILE 192732 e308fec3e9aeea174c9075e2020e755fc658e8546c80a0faa64d922899c60b1c N SoR2/SoR2Native
+FILE 193836 d0ee68f18988ce022d30d9a3d299bb50739aeafb0278c214a813ed89ca77cc21 N SoR2/SoR2Native
 FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N SoR2/WarpReport
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N SoR2/doc.info
 FILE 18092 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643 N SoR2/doc/COPYING
@@ -1377,11 +1422,11 @@ FILE 4135 eed63d06ecb49b369f6c74c00a118f82670923feeaa065115640fec5097638cc N SoR
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N SoR2/doc/SoR2.txt.info
 FILE 4241 85a1e407b24a4bfd6a7bd19cf8bf6cc0c372abff67e41cbc3f6806add22e54f1 N SoR2/doc/SoR2_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N SoR2/doc/SoR2_en.txt.info
-FILE 1651 56c764c812f2ec4c0b5124d44151ce43172e5768b6dbef5bae47dfeec55e93bb N SoR2/doc/SoR2_release.txt
+FILE 1827 aef3992d49b0ce82ec522182fa8b4624ab84460ad59b99d5e1ffe26cf7379deb N SoR2/doc/SoR2_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N SoR2/doc/SoR2_release.txt.info
-FILE 1832 2a170848003ec2542c6015dc6a9bb39618630cec60d2a07a77326c9e294a18da N SoR2/doc/SoR2_release_de.txt
+FILE 2052 03731961f53b717d93bf8e637def1150b817bd0b63a3e7649436bb60349e3021 N SoR2/doc/SoR2_release_de.txt
 FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N SoR2/doc/SoR2_release_de.txt.info
-FILE 1745 3b2d191c0f79a31cc4ade4bf827aedddbc66010718c1501cb9a9084a93bb52d6 N SoR2/doc/SoR2_release_en.txt
+FILE 1934 b467ac5ff042c89124cfdf8fcc6b0171ee6dc026ec625a0f6380b42e1d35757a N SoR2/doc/SoR2_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N SoR2/doc/SoR2_release_en.txt.info
 FILE 257 37b9304754515a8dff5a22101e0d7e7dcbe0ef6ba4b369d3b0c7cabb7ef198a0 N SoR2/rom/ReadMe.txt
 FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N SoR2/sounds/ReadMe.txt
