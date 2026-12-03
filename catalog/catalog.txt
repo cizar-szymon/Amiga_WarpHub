@@ -1268,16 +1268,16 @@ REQ de 68060, Fast RAM (etwa 20 MB frei)
 REQ de AmigaOS 3.2, RTG (60-Hz-Bildschirm empfohlen), mmu.library
 REPO cizar-szymon/Amiga_Game_ContraHardCorps
 BRANCH main
-VERSION 0.04
-ZIP ContraHardCorps-0.04.zip 176206
-SIZE 303418
+VERSION 0.05
+ZIP ContraHardCorps-0.05.zip 179122
+SIZE 308921
 IMAGE 26288 4f0fc429dcf44ff725568523ab8587136a59ca0aaff5d25ecd24c74d6916efad images/contrahardcorps.png
 README ContraHardCorps/rom/ReadMe.txt
 README ContraHardCorps/sounds/ReadMe.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K ContraHardCorps.info
-FILE 31968 5b640e278155dc664d98d0201c163070a57f690582e9e4259dce6a423a6c5993 N ContraHardCorps/Contra
+FILE 31968 fb9b8a8242d557620a10ee5758db13b29f24ada52e2b369283ac3f115e768a1f N ContraHardCorps/Contra
 FILE 5244 0eec498f0cae68514468c914f69d0a7e3a10554cb7b0f1de55e08301c31a8f75 K ContraHardCorps/Contra.info
-FILE 181460 d7d5fea1c35622b33646f5ebd3cf7e58828c1c400f20218d68960c8b48280eb7 N ContraHardCorps/ContraNative
+FILE 185940 910cf9bd294445b4f7966c741f2329224a45fb937dbae2dd111ef48c31beaadf N ContraHardCorps/ContraNative
 FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N ContraHardCorps/WarpReport
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N ContraHardCorps/doc.info
 FILE 18092 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643 N ContraHardCorps/doc/COPYING
@@ -1285,11 +1285,11 @@ FILE 3433 357786a2c319379dd3ed31e11432441c272e1b773d28636246dfb317e293fedc N Con
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N ContraHardCorps/doc/Contra.txt.info
 FILE 3546 06726b5f41f992a94c7605030c7e9bc0d1a9d55ed2b58a2c377efe1d0c234507 N ContraHardCorps/doc/Contra_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N ContraHardCorps/doc/Contra_en.txt.info
-FILE 1681 423644076b532797c926ef6d163db64118cd8b3167b61ac0f128465954d02a6f N ContraHardCorps/doc/Contra_release.txt
+FILE 1995 8a9e6838950124337eb52bfe7c52ec20382e44f650a4f0f2a8c7164e9d44b86a N ContraHardCorps/doc/Contra_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N ContraHardCorps/doc/Contra_release.txt.info
-FILE 1785 7e5d8f04f17b44c3745586d0f36340689485170584cfd19ec6440557bc504ffe N ContraHardCorps/doc/Contra_release_de.txt
+FILE 2159 587e214dcf1f9875dc34ee3d5cf867067693e8810f792fbe3d3dc4ac493de416 N ContraHardCorps/doc/Contra_release_de.txt
 FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N ContraHardCorps/doc/Contra_release_de.txt.info
-FILE 1683 f78ee19eb8d45e9aab4ce1653b7c7d4d12be943e6b9162d65d8696984f1214b0 N ContraHardCorps/doc/Contra_release_en.txt
+FILE 2018 f442369a71c0fbf80d8782ff58a0d8d31a59d03b02ab4e7d61ee3fe52e5a3730 N ContraHardCorps/doc/Contra_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N ContraHardCorps/doc/Contra_release_en.txt.info
 FILE 1025 f6e569156b62fa20654a0f83bd3299aa97e8612b4b11cf78ec4917112bcb981d N ContraHardCorps/doc/Install.txt
 FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N ContraHardCorps/doc/Install.txt.info
@@ -1310,9 +1310,9 @@ REQ de 68060, Fast RAM
 REQ de AmigaOS 3.2, RTG, mmu.library
 REPO cizar-szymon/Amiga_Game_RangerX
 BRANCH main
-VERSION 0.03
-ZIP RangerX-0.03.zip 173110
-SIZE 300625
+VERSION 0.04
+ZIP RangerX-0.04.zip 173870
+SIZE 302020
 IMAGE 23345 2fc81db79061a1042eabe0f93f02b0003f86bc7c95a54a1faecb072fa3aaf9ec images/rangerx.png
 NOTES en RangerX/doc/RangerX_release_en.txt
 NOTES pl RangerX/doc/RangerX_release.txt
@@ -1320,9 +1320,9 @@ NOTES de RangerX/doc/RangerX_release_de.txt
 README RangerX/rom/ReadMe.txt
 README RangerX/sounds/ReadMe.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K RangerX.info
-FILE 32228 213a08fb53ce017f6e0b36027e59dc218f8227473fb8eb65aa8cb202386b9c8d N RangerX/RangerX
+FILE 32228 58baf96771fdc8bb9e709a5be96c3c385877f1cc13e4464843e20815e0df3f95 N RangerX/RangerX
 FILE 3744 16f37edf089053e0fb8273bb03184f5a0df6594703632e18c3356e21fff73689 K RangerX/RangerX.info
-FILE 180668 1476ae5dff5a5093b1b0198cc9f81cec00d00380f7c2aed51c3b598619423c47 N RangerX/RangerXNative
+FILE 181624 0f37d42ea5514b747b19ed7c25c6fd09054d5934814cd973fb2afac4b27bba9a N RangerX/RangerXNative
 FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N RangerX/WarpReport
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N RangerX/doc.info
 FILE 18092 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643 N RangerX/doc/COPYING
@@ -1332,11 +1332,11 @@ FILE 3623 8fab81cce1d92a6b0590441e772954d07423d2f48b4ec2235182e82cbb855f3b N Ran
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N RangerX/doc/RangerX.txt.info
 FILE 3737 b9f50d776aad70e29d7dc01d58bb17acb67ca5d9026b3b01079c36c8754dce00 N RangerX/doc/RangerX_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N RangerX/doc/RangerX_en.txt.info
-FILE 1310 5176049a40edd260fa5a85bca421a2d101f0440da3ca88e812d1fb945d06f607 N RangerX/doc/RangerX_release.txt
+FILE 1452 5e363d4c7ccc871ac937ad20e0359be16ac3e5cc8c7513e4b4d188974c2b4e66 N RangerX/doc/RangerX_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N RangerX/doc/RangerX_release.txt.info
-FILE 1416 112b064925bb19e5e4b81cfffcce9a446c1ff917e5579826f67fbd0e1c642c9b N RangerX/doc/RangerX_release_de.txt
+FILE 1578 4c462355446455de81e2221d1f5685e3c2cad6ba7abc70defa1bf39e3e04994c N RangerX/doc/RangerX_release_de.txt
 FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N RangerX/doc/RangerX_release_de.txt.info
-FILE 1353 ed4baf90d9c58a456f425aa1955bf0f539e2705eaffe0c856eda92c1816b50ac N RangerX/doc/RangerX_release_en.txt
+FILE 1488 166d075ae27569d952a5d5a97f50340ef986f4c961cfc43d96fdc64298b87531 N RangerX/doc/RangerX_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N RangerX/doc/RangerX_release_en.txt.info
 FILE 245 16e1af4987cda592769f5bc6e6f5df7df4b5c7273c75908f842c5337f7b5bcd7 N RangerX/rom/ReadMe.txt
 FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N RangerX/sounds/ReadMe.txt
@@ -1355,9 +1355,9 @@ REQ de 68060, Fast RAM
 REQ de AmigaOS 3.2, RTG, mmu.library
 REPO cizar-szymon/Amiga_Game_StreetsOfRage2
 BRANCH main
-VERSION 0.01
-ZIP SoR2-0.01.zip 177405
-SIZE 308770
+VERSION 0.04
+ZIP SoR2-0.04.zip 182063
+SIZE 316530
 IMAGE 26321 c4349bb69f5fd5db701ea6cb2af27af39ef28155da512636c04a1a76b2c26859 images/streetsofrage2.png
 NOTES en SoR2/doc/SoR2_release_en.txt
 NOTES pl SoR2/doc/SoR2_release.txt
@@ -1365,23 +1365,23 @@ NOTES de SoR2/doc/SoR2_release_de.txt
 README SoR2/rom/ReadMe.txt
 README SoR2/sounds/ReadMe.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K SoR2.info
-FILE 32664 46b3c968749c1f5b351e77484b7948b575b89dc3e5854dca30d4d89574b5d798 N SoR2/SoR2
+FILE 32664 58eb09bd6567f2942146c95e39173bb75c337e21d19f9d14691fdb526585f931 N SoR2/SoR2
 FILE 4954 e751099ce98cb9199002a8c9b5f819ac918456089696ae968b37439399e3cd74 K SoR2/SoR2.info
-FILE 187192 3c5e9be17cce5c57dbf9c5a1cc012ea4c9d036589a855d81dd0e3d7cd9bc6f17 N SoR2/SoR2Native
+FILE 192732 e308fec3e9aeea174c9075e2020e755fc658e8546c80a0faa64d922899c60b1c N SoR2/SoR2Native
 FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N SoR2/WarpReport
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N SoR2/doc.info
 FILE 18092 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643 N SoR2/doc/COPYING
 FILE 991 b8c8e3257aee339767b9d80378291df3a1be64b0d273ccd1c4b918a1ad695745 N SoR2/doc/Install.txt
 FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N SoR2/doc/Install.txt.info
-FILE 4041 407dacbb31fe07b87ad49574692a918bdabd5a4a79e029a6ea10786f5d58dbf1 N SoR2/doc/SoR2.txt
+FILE 4135 eed63d06ecb49b369f6c74c00a118f82670923feeaa065115640fec5097638cc N SoR2/doc/SoR2.txt
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N SoR2/doc/SoR2.txt.info
-FILE 4147 9ca8e18e02bbfbfa118e4ec144a8b112e6cb4a82adf8fb60be15af12ebe6569e N SoR2/doc/SoR2_en.txt
+FILE 4241 85a1e407b24a4bfd6a7bd19cf8bf6cc0c372abff67e41cbc3f6806add22e54f1 N SoR2/doc/SoR2_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N SoR2/doc/SoR2_en.txt.info
-FILE 1014 e240d2e259317992e9bfb6428ea652f975e55d378b625a21389b3c14ba7ed019 N SoR2/doc/SoR2_release.txt
+FILE 1651 56c764c812f2ec4c0b5124d44151ce43172e5768b6dbef5bae47dfeec55e93bb N SoR2/doc/SoR2_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N SoR2/doc/SoR2_release.txt.info
-FILE 1109 7a35ca7ea58b8bc358df67a1c75cefb5071bd190c089c2e99ff10028969a5366 N SoR2/doc/SoR2_release_de.txt
+FILE 1832 2a170848003ec2542c6015dc6a9bb39618630cec60d2a07a77326c9e294a18da N SoR2/doc/SoR2_release_de.txt
 FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N SoR2/doc/SoR2_release_de.txt.info
-FILE 1073 f3bc18c7b8345f8a69212637e320c4688c406e5b7563d6123dac45eaa42edc60 N SoR2/doc/SoR2_release_en.txt
+FILE 1745 3b2d191c0f79a31cc4ade4bf827aedddbc66010718c1501cb9a9084a93bb52d6 N SoR2/doc/SoR2_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N SoR2/doc/SoR2_release_en.txt.info
 FILE 257 37b9304754515a8dff5a22101e0d7e7dcbe0ef6ba4b369d3b0c7cabb7ef198a0 N SoR2/rom/ReadMe.txt
 FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N SoR2/sounds/ReadMe.txt
