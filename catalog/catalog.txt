@@ -20,29 +20,31 @@ REQ de AmiSSL 5 (WarpSSL)
 REQ de TCP/IP, Internet
 REPO cizar-szymon/Amiga_WarpHub
 BRANCH main
-VERSION 0.26
+VERSION 0.27
 FLAT
-ZIP WarpHub-0.26.zip 122866
-SIZE 158056
+ZIP WarpHub-0.27.zip 167878
+SIZE 208843
 IMAGE 2485 e4c6fcc78037abd22d90858afbae99e98f8ac59fe96be8cd324f5c6d7de4cf86 images/warphub.png
 NOTES en WarpHub/doc/WarpHub_release_en.txt
 NOTES pl WarpHub/doc/WarpHub_release.txt
 NOTES de WarpHub/doc/WarpHub_release_de.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 X WarpHub.info
-FILE 154736 6e540264629edde204931b7a92afdb1497c69b9c616500694c032b2f957e5717 N WarpHub/WarpHub
+FILE 167644 5dc2831700ebbac880f8c138d3a16aec335e1ad07ede62bfcacde622667b6bf0 N WarpHub/WarpHub
+FILE 19067 d0f4d488d1380c84c8a1acfe13c4cb90c4bd7db4a318100edce065e38649f97d N WarpHub/WarpHub-mygame.png
+FILE 18812 bc4fb7313fd8f1d641528a5d20cc35485cd57cddb0784f21a5ae2555acbd9630 N WarpHub/WarpHub-mysoft.png
 FILE 3320 ec8027ba82761c6c5ee4058c742bea0f7b7a44f393d1a2beb5ca325df12211f8 K WarpHub/WarpHub.info
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b X WarpHub/doc.info
-FILE 4829 4d7600aa24c185fb1a49018eb851d5e5e2d207c25ac52d591af49e881d1a0047 X WarpHub/doc/WarpHub.txt
+FILE 5359 dda71c537bbed9b4a89a215b5c31840c6b5c3f1ce71e9d4efd34804ac7f33d4e X WarpHub/doc/WarpHub.txt
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb X WarpHub/doc/WarpHub.txt.info
-FILE 5343 c919bdf486e3ceb607c53705057635d1acb195f2316743044e9905929159b1db X WarpHub/doc/WarpHub_de.txt
+FILE 5937 6bffc971deb9dba001ea5c11e2b561e08652b766acc89b485d50d290837fe09c X WarpHub/doc/WarpHub_de.txt
 FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb X WarpHub/doc/WarpHub_de.txt.info
-FILE 5000 b197009d1e9abb0ae3f0eedec729ffa70b3359754e1d565de9ffda3e1d93fecd X WarpHub/doc/WarpHub_en.txt
+FILE 5548 8f9cfe29aa0db5ac52a0f7a62d132f66c4baeca6c7e7bf887c046a5e01f7f1ba X WarpHub/doc/WarpHub_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 X WarpHub/doc/WarpHub_en.txt.info
-FILE 10479 66576fbe0886ddd33fabfb8191d04aa68e7beb944b26c1caf3518a25f276d932 X WarpHub/doc/WarpHub_release.txt
+FILE 10683 1a380f37f4da27aa50478262eb7de1930745cd9782f9adb819c5f25cec4d20d4 X WarpHub/doc/WarpHub_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e X WarpHub/doc/WarpHub_release.txt.info
-FILE 11389 4b3a7e863496e0b4526744de3c1d465802d84f70725d4645358d358b4d9c3700 X WarpHub/doc/WarpHub_release_de.txt
+FILE 11599 b109c920eb106da453ce5b84cf984ac3f90f5d8b2ec101767e43585ffc0915b5 X WarpHub/doc/WarpHub_release_de.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e X WarpHub/doc/WarpHub_release_de.txt.info
-FILE 11028 ccfab795f51a93b0c6f115b72a409ee6d3eccdc6ce3dc4823c3c09b5b9558f6c X WarpHub/doc/WarpHub_release_en.txt
+FILE 11238 7f85abc394857720fd8d3e60e9e42a9f7c6420fcb669d7e474348ecd1fc2c05c X WarpHub/doc/WarpHub_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 X WarpHub/doc/WarpHub_release_en.txt.info
 END
 GAME warpnetmonitor
