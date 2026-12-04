@@ -1,10 +1,22 @@
 WARP HUB - wydania
 ==================
 
-Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.25") i w
+Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.26") i w
 Shellu: Version SYS:WarpApps/WarpHub. Opisz, co sie stalo, i podaj
 numer wydania: https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.26 (04.12.2026, wydanie beta)
+-------------------------------
+- W systemie dziala jeden WARP HUB: ponowne uruchomienie (z ikony albo z
+  Shella) wysuwa na wierzch okno juz dzialajacego, takze z ikonki. Tool Type
+  MULTI pozwala uruchomic kilka naraz.
+- Po instalacji albo aktualizacji gry pokazuje sie okno ze starymi wersjami
+  i zgloszeniami bledow tej gry (gdy sa) - mozna je od razu usunac.
+- Okno "Instrukcja uruchomienia" pokazuje tekst w jezyku wybranym w
+  programie (plik gry Install_pl / _en / _de albo czesc PL / EN / DE pliku;
+  bez wersji niemieckiej - angielska).
+- Ramka z wynikiem sprawdzania znika po kliknieciu albo po sekundzie.
 
 0.25 (02.12.2026, wydanie beta)
 -------------------------------

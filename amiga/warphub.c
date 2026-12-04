@@ -86,8 +86,10 @@
 
 extern struct WBStartup *_WBenchMsg;
 
-#define WARPHUB_VERSION "0.25"   /* tools/make_release.py reads it */
+#define WARPHUB_VERSION "0.26"   /* tools/make_release.py reads it */
 const char version_tag[] = "$VER: WarpHub " WARPHUB_VERSION " (19.11.2026)";
+static int single_take(void);          /* one WARP HUB in the system (near main) */
+static void single_release(void);
 
 unsigned long __stack = 65536;
 extern void __stkinit(void);
@@ -2068,16 +2070,79 @@ static void guide_add(void *u, const char *line, int len)
   if (n != NULL) AddTail((struct List *)u, n);
 }
 
+/* The language of a marker line of a text in several languages: a line "PL",
+ * "EN" or "DE" (maybe with ':'), or "PL: text..." (*rest = the text after it).
+ * -1 = not a marker. */
+static int lang_marker(const char *s, const char *e, const char **rest)
+{
+  static const char *const names[] = {"EN", "PL", "DE"};
+  int l;
+  while (s < e && (*s == ' ')) s++;
+  while (e > s && (e[-1] == ' ')) e--;
+  for (l = 0; l < 3; l++) {
+    if (e - s < 2 || s[0] != names[l][0] || s[1] != names[l][1]) continue;
+    if (e - s == 2) { *rest = e; return l; }
+    if (s[2] == ':') {
+      const char *r = s + 3;
+      while (r < e && *r == ' ') r++;
+      *rest = r;
+      return l;
+    }
+  }
+  return -1;
+}
+
+/* Keeps the part of a text in lang: what stands before the first marker (the
+ * title) and the section of lang - English when there is none, else the first
+ * one. A text without markers stays whole. In place. */
+static void keep_language(char *text, int lang)
+{
+  char *s, *e, *d;
+  const char *rest;
+  int l, have[3] = {0, 0, 0}, any = 0, want, cur = -1;
+  for (s = text; *s; s = *e ? e + 1 : e) {
+    for (e = s; *e && *e != '\n'; e++) {
+    }
+    l = lang_marker(s, e, &rest);
+    if (l >= 0) { have[l] = 1; any = 1; }
+  }
+  if (!any) return;
+  want = have[lang] ? lang : have[0] ? 0 : -1;
+  if (want < 0) want = have[1] ? 1 : 2;
+  d = text;
+  for (s = text; ; s = e + 1) {
+    int last;
+    for (e = s; *e && *e != '\n'; e++) {
+    }
+    last = *e == 0;                 /* before d can write over it */
+    l = lang_marker(s, e, &rest);
+    if (l >= 0) cur = l;
+    if (cur < 0 || cur == want) {
+      if (l >= 0) s = (char *)rest;  /* the marker goes, the text after "PL:" stays */
+      if (l < 0 || s < e) {
+        if (d > text || e > s) {
+          memmove(d, s, e - s);
+          d += e - s;
+          *d++ = '\n';
+        }
+      }
+    }
+    if (last) break;
+  }
+  while (d > text && (d[-1] == '\n')) d--;    /* no empty lines at the end */
+  *d = 0;
+}
+
 static void guide_text(HubGame *g, int width)
 {
   HubFile *gf[HUB_MAX_README];
   char file[300], a[300];
-  int k, ng = hub_guide_files(g, gf, HUB_MAX_README);
+  int k, ng = hub_guide_files(g, lang, gf, HUB_MAX_README);
   if (ng == 0) wrap(&scr->RastPort, TX(T_GUIDE_NONE), width, guide_add, &guide_list);
   for (k = 0; k < ng; k++) {
     ULONG len = 0;
     char *text, *conv, *s, *d;
-    hub_cache_guide(&work, g->key, k, file, sizeof(file));
+    hub_cache_guide(&work, g->key, (int)(gf[k] - g->files), file, sizeof(file));
     text = hub_read_file(file, 256UL << 10, &len);
     if (text == NULL) {
       wrap(&scr->RastPort, TX(T_GUIDE_MISSING), width, guide_add, &guide_list);
@@ -2104,6 +2169,7 @@ static void guide_text(HubGame *g, int width)
         *d++ = *s == '\t' ? ' ' : *s;
       }
       *d = 0;
+      keep_language(conv, lang);   /* PL / EN / DE sections: only the chosen language */
       wrap(&scr->RastPort, conv, width, guide_add, &guide_list);
       hub_free(conv);
     }
@@ -2294,6 +2360,7 @@ static void start_uninstall(void)
 static HubCleanItem clean_items[400];
 static int clean_count;
 static int clean_after_refresh;
+static int cleanup_after_box;          /* the clean-up waits for the result box to go */
 
 static void clean_totals(int kind, int *items, int *files, ULONG *bytes)
 {
@@ -2453,6 +2520,18 @@ static void offer_cleanup(void)
   in = installed(g);
   if (in == NULL || g->local) return;
   show_cleanup(g, in->dir);
+}
+
+/* the result box goes (a click or its timer), then the clean-up it held back */
+static void busy_close(void)
+{
+  if (busy_box != 2) return;
+  busy_box = 0;
+  redraw(g_gallery);
+  if (cleanup_after_box) {
+    cleanup_after_box = 0;
+    offer_cleanup();
+  }
 }
 
 /* The padlock in the title bar: a gadget of our own next to the system
@@ -2703,7 +2782,9 @@ static void restart_self(void)
   }
   hub_prefs_save(&prefs, PREFS_FILE);
   if (WorkbenchBase == NULL) WorkbenchBase = OpenLibrary((CONST_STRPTR)"workbench.library", 44);
+  single_release();                    /* the new copy must not find this one and end at once */
   if (WorkbenchBase == NULL || !OpenWorkbenchObjectA((STRPTR)prog, NULL)) {
+    single_take();                     /* not restarted: the only WARP HUB again */
     ask(TX(T_RESTART_FAIL), TX(T_OK));
     return;
   }
@@ -3029,7 +3110,7 @@ static void busy_result(void)
   busy_pct = -1;
   busy_box = 2;
   busy_redraw();
-  busy_timer(1);                    /* the user 2.12.2026: 1 s, no click */
+  busy_timer(1);                    /* 1 s, or at once on a click / Esc (busy_close) */
 }
 
 static int refresh_after_not_in_code;   /* an install met a 403 "code": refresh after it */
@@ -3148,7 +3229,11 @@ static void worker_news(void)
     refresh_all();
     if (clean_after_refresh) {
       clean_after_refresh = 0;
-      offer_cleanup();
+      /* the result box first: the clean-up looks at the drawers and opens its window, and the
+       * window answered no click meanwhile - the box stood for seconds (the user 4.12.2026).
+       * Now the clean-up comes when the box goes (a click, or 1 s). */
+      if (busy_box == 2) cleanup_after_box = 1;
+      else offer_cleanup();
     }
     if (test_key[0] && cat != NULL && hub_catalog_find(cat, test_key) != NULL) {
       selected = (int)(hub_catalog_find(cat, test_key) - cat->games);
@@ -3193,6 +3278,12 @@ static void worker_news(void)
       } else if (g->readmes > 0 && work.plan.files > 0 && !test_dir[0]) {
         refresh_all();
         show_guide();           /* what to add and where */
+      }
+      /* after an install / update of a game: the old versions and the bug reports, as after Refresh
+       * (the user's decision 3.12.2026); the window only opens when there is something */
+      if (strcmp(g->key, SELF_KEY) != 0 && !g->local && !test_dir[0]) {
+        refresh_all();
+        show_cleanup(g, work.dir);
       }
       (void)i;
     } else {
@@ -4319,6 +4410,8 @@ static void close_classes(void)
 
 /* options: Shell arguments or Tool Types of the icon */
 
+static int multi_on;                   /* MULTI: no check for another WARP HUB (defined below) */
+
 static void read_options(void)
 {
   if (_WBenchMsg != NULL) {
@@ -4339,13 +4432,16 @@ static void read_options(void)
       if (FindToolType((CONST_STRPTR *)dobj->do_ToolTypes, (CONST_STRPTR)"FULLCHECK") != NULL) {
         work.full_check = 1;
       }
+      if (FindToolType((CONST_STRPTR *)dobj->do_ToolTypes, (CONST_STRPTR)"MULTI") != NULL) {
+        multi_on = 1;
+      }
       FreeDiskObject(dobj);
     }
     CurrentDir(old);
   } else {
-    LONG args[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+    LONG args[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
     struct RDArgs *rd = ReadArgs((CONST_STRPTR)"CATALOG/K,LANG/K,TESTINSTALL/K,TESTTO/K,"
-                                 "TESTGAMESDIR/K,TIMES/S,TESTCARD/K,FULLCHECK/S", args, NULL);
+                                 "TESTGAMESDIR/K,TIMES/S,TESTCARD/K,FULLCHECK/S,MULTI/S", args, NULL);
     if (rd != NULL) {
       if (args[0]) strncpy(prefs.catalog, (char *)args[0], sizeof(prefs.catalog) - 1);
       if (args[1]) strncpy(prefs.language, (char *)args[1], sizeof(prefs.language) - 1);
@@ -4355,6 +4451,7 @@ static void read_options(void)
       if (args[5]) times_on = 1;
       if (args[6]) strncpy(test_card, (char *)args[6], sizeof(test_card) - 1);
       if (args[7]) work.full_check = 1;
+      if (args[8]) multi_on = 1;
       FreeArgs(rd);
     }
   }
@@ -4373,6 +4470,50 @@ static int locale_lang(void)
     CloseLocale(loc);
   }
   return l;
+}
+
+/* --- one WARP HUB in the system (the user's decision 3.12.2026) -------------------------------------------------- *
+ * The first WARP HUB owns a public port; a second start finds it, signals it (the first one comes to the
+ * front, also out of the iconified state) and ends at once. Two copies would write the same WarpHub.prefs and
+ * install into the same drawers. Test starts (TESTINSTALL, TESTTO, TESTGAMESDIR, TESTCARD) and MULTI skip it. */
+#define SINGLE_PORT_NAME "WARP HUB single"
+static struct MsgPort *single_port;
+static int single_public;              /* single_port is in the system list */
+static int multi_on;
+
+/* 1 = this is the only WARP HUB (or the check is off), 0 = another one runs and was told to come forward */
+static int single_take(void)
+{
+  struct MsgPort *other;
+  if (multi_on || test_key[0] || test_dir[0] || test_gamesdir[0] || test_card[0]) return 1;
+  single_port = CreateMsgPort();
+  if (single_port == NULL) return 1;   /* no port: start anyway, as before */
+  single_port->mp_Node.ln_Name = (char *)SINGLE_PORT_NAME;
+  single_port->mp_Node.ln_Pri = 0;
+  Forbid();
+  other = FindPort((CONST_STRPTR)SINGLE_PORT_NAME);
+  if (other != NULL) {
+    if (other->mp_SigTask != NULL) Signal((struct Task *)other->mp_SigTask, 1UL << other->mp_SigBit);
+  } else {
+    AddPort(single_port);
+    single_public = 1;
+  }
+  Permit();
+  if (other != NULL) {
+    DeleteMsgPort(single_port);
+    single_port = NULL;
+    return 0;
+  }
+  return 1;
+}
+
+static void single_release(void)
+{
+  if (single_port == NULL) return;
+  if (single_public) RemPort(single_port);
+  single_public = 0;
+  DeleteMsgPort(single_port);
+  single_port = NULL;
 }
 
 int main(void)
@@ -4394,6 +4535,10 @@ int main(void)
       filter_known = 1;
     }
   }
+  if (!single_take()) {
+    say_error("WARP HUB is already running - its window comes to the front");
+    return RETURN_WARN;
+  }
   hub_card_read(&card);
   if (test_card[0]) {                 /* tests: another card, or none */
     memset(&card, 0, sizeof(card));
@@ -4408,6 +4553,7 @@ int main(void)
 
   if (!open_classes()) {
     close_classes();
+    single_release();
     return RETURN_FAIL;
   }
   scr = LockPubScreen(NULL);
@@ -4482,16 +4628,30 @@ int main(void)
 
   while (!done) {
     ULONG bt_mask = bt_port != NULL ? 1UL << bt_port->mp_SigBit : 0;
+    ULONG single_mask = single_port != NULL ? 1UL << single_port->mp_SigBit : 0;
     GetAttr(WINDOW_SigMask, win_obj, &win_sig);
-    sigs = Wait(win_sig | work_mask | bt_mask | SIGBREAKF_CTRL_C);
+    sigs = Wait(win_sig | work_mask | bt_mask | single_mask | SIGBREAKF_CTRL_C);
     if (sigs & SIGBREAKF_CTRL_C) done = 1;
+    if (sigs & single_mask) {
+      /* a second start of WARP HUB: this window to the front (opened again when iconified) */
+      if (win == NULL) {
+        win = (struct Window *)RA_OpenWindow(win_obj);
+        if (win == NULL) done = 1;
+        else {
+          lock_add();
+          refresh_all();
+        }
+      }
+      if (win != NULL) {
+        ScreenToFront(win->WScreen);
+        WindowToFront(win);
+        ActivateWindow(win);
+      }
+    }
     if ((sigs & bt_mask) && bt_pending && CheckIO((struct IORequest *)bt_req)) {
       WaitIO((struct IORequest *)bt_req);
       bt_pending = 0;
-      if (busy_box == 2) {
-        busy_box = 0;
-        redraw(g_gallery);
-      }
+      busy_close();
     }
     if (sigs & work_mask) worker_news();
     if (quit_now) done = 1;
@@ -4521,13 +4681,17 @@ int main(void)
             break;
           case WMHI_MOUSEBUTTONS:
             if (busy_box == 2 && (code == SELECTDOWN || code == MENUDOWN)) {
-              busy_box = 0;
-              redraw(g_gallery);
+              busy_close();             /* the click only closes the box */
+              break;
             }
             if (code == SELECTDOWN && win != NULL) click(win->MouseX, win->MouseY);
             else if (code == MENUDOWN && win != NULL) toggle_favorite(tile_at(win->MouseX, win->MouseY));
             break;
           case WMHI_RAWKEY:
+            if (busy_box == 2 && code == 0x45) {                     /* Esc: the box only, not WARP HUB */
+              busy_close();
+              break;
+            }
             if (code == 0x7A || code == 0x4C) scroll_rows(-1);       /* wheel / up */
             else if (code == 0x7B || code == 0x4D) scroll_rows(1);   /* wheel / down */
             else if (code == 0x45) done = 1;                         /* Esc */
@@ -4551,10 +4715,7 @@ int main(void)
             }
             break;
           case WMHI_GADGETUP:
-            if (busy_box == 2) {
-              busy_box = 0;
-              redraw(g_gallery);
-            }
+            busy_close();
             switch (result & WMHI_GADGETMASK) {
               case GID_REFRESH:
                 if (!work.busy) {
@@ -4649,6 +4810,7 @@ out:
     while ((n = RemHead(&lang_list)) != NULL) FreeChooserNode(n);
   }
   if (work_signal >= 0) FreeSignal(work_signal);
+  single_release();
   if (app_port != NULL) DeleteMsgPort(app_port);
   if (WorkbenchBase != NULL) CloseLibrary(WorkbenchBase);
   close_classes();

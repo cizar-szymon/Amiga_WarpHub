@@ -92,6 +92,6 @@ selbst: danach schliessen und neu starten. Die vorige Version bleibt als
 WarpHub.old daneben.
 
 EINSTELLUNGEN
-Die Datei WarpHub.prefs neben dem Programm (von WARP HUB geschrieben). Tool Types des Symbols: LANG=pl|en|de.
+Die Datei WarpHub.prefs neben dem Programm (von WARP HUB geschrieben). Tool Types des Symbols: LANG=pl|en|de, MULTI (mehrere WARP HUB gleichzeitig).
 
 Quellen und Beschreibung: https://github.com/cizar-szymon/Amiga_WarpHub

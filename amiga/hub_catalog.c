@@ -269,14 +269,22 @@ bad:
   return NULL;
 }
 
-int hub_guide_files(HubGame *g, HubFile **out, int max)
+int hub_guide_files(HubGame *g, int lang, HubFile **out, int max)
 {
-  int i, n = 0;
-  for (i = 0; i < g->nfiles && max > 0; i++) {
-    const char *s = strchr(g->files[i].path, '/');
-    if (s != NULL && strcmp(s, "/doc/Install.txt") == 0) {
-      out[0] = &g->files[i];
-      return 1;
+  static const char *const names[] = {"en", "pl", "de"};
+  char want[3][32];
+  int i, w, n = 0;
+  if (lang < 0 || lang > 2) lang = 0;
+  snprintf(want[0], sizeof(want[0]), "/doc/Install_%s.txt", names[lang]);
+  strcpy(want[1], "/doc/Install.txt");
+  strcpy(want[2], "/doc/Install_en.txt");
+  for (w = 0; w < 3 && max > 0; w++) {
+    for (i = 0; i < g->nfiles; i++) {
+      const char *s = strchr(g->files[i].path, '/');
+      if (s != NULL && strcmp(s, want[w]) == 0) {
+        out[0] = &g->files[i];
+        return 1;
+      }
     }
   }
   for (i = 0; i < g->readmes && n < max; i++) {

@@ -1,11 +1,25 @@
 WARP HUB - Versionen
 ====================
 
-Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.25")
+Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.26")
 und in der Shell: Version SYS:WarpApps/WarpHub. Beschreibe, was
 passiert ist, mit der Versionsnummer:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.26 (04.12.2026, Beta)
+-----------------------
+- Ein WARP HUB im System: ein weiterer Start (vom Symbol oder aus der
+  Shell) holt das Fenster des laufenden nach vorne, auch aus dem
+  ikonifizierten Zustand. Tool Type MULTI erlaubt mehrere gleichzeitig.
+- Nach der Installation oder Aktualisierung eines Spiels zeigt ein Fenster
+  die alten Versionen und Fehlerberichte dieses Spiels (falls vorhanden) -
+  sie lassen sich gleich loeschen.
+- Das Fenster "Startanleitung" zeigt den Text in der im Programm gewaehlten
+  Sprache (Datei Install_pl / _en / _de des Spiels oder der Teil PL / EN / DE
+  der Datei; ohne deutsche Fassung - die englische).
+- Der Rahmen mit dem Ergebnis der Pruefung verschwindet bei einem Klick oder
+  nach einer Sekunde.
 
 0.25 (02.12.2026, Beta)
 -----------------------

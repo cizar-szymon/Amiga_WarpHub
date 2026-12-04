@@ -1,11 +1,24 @@
 WARP HUB - releases
 ===================
 
-Reporting bugs: the release number is in the screen title ("WARP HUB 0.25")
+Reporting bugs: the release number is in the screen title ("WARP HUB 0.26")
 and in the Shell: Version SYS:WarpApps/WarpHub. Describe what
 happened and give the release number:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.26 (04.12.2026, beta release)
+-------------------------------
+- One WARP HUB in the system: starting it again (from the icon or the
+  Shell) brings the window of the running one to the front, also from its
+  iconified state. Tool Type MULTI lets several run at once.
+- After installing or updating a game a window shows the old versions and
+  the bug reports of that game (when there are any) - they can be deleted
+  at once.
+- The "How to start" window shows the text in the language chosen in the
+  program (the game's Install_pl / _en / _de file or the PL / EN / DE part
+  of the file; without a German one - the English one).
+- The frame with the result of the check goes on a click or after a second.
 
 0.25 (02.12.2026, beta release)
 -------------------------------

@@ -1417,3 +1417,57 @@ the right message; to the game server - "Sent: report 29", shown on /warphub. Th
   colours right on 16 bit), Refresh by the user (no flicker). Not tested: `Avail FLUSH` before /
   after (the PC was switched to the home network before it), the failed refresh (no network)
   with the frame, Amiga 1, WinUAE.
+
+## 0.26: the clean-up window also right after an install / update (3.12.2026, user's decision)
+
+- After a successful install or update of a game (not WARP HUB itself, not a local game, not in the test mode
+  `test_dir`), the same window as after "Refresh" (`show_cleanup()`): old versions (`<Game>/old/`, where an update
+  puts the replaced program) and bug reports (`user/bugNNN`), with "Delete old versions" / "Delete bug reports".
+  It opens after the "Install guide" window (when that one is shown) and only when there is something to show.
+- Built (`tools/build_amiga.sh`). Not tested yet on an Amiga (needs a mouse: the window and its buttons).
+
+## 0.26: one WARP HUB in the system (3.12.2026, user's decision)
+
+- The user had four WARP HUB windows open on Amiga 2 at once (all writing the same `WarpHub.prefs`).
+- `single_take()` (near `main` in `warphub.c`): under `Forbid` look for the public port `"WARP HUB single"`; none
+  → this copy adds it; found → `Signal` to its task and end at once (rc 5, from the Shell "WARP HUB is already running
+  - its window comes to the front"). The first copy waits on the port's signal: its window to the front
+  (`ScreenToFront`, `WindowToFront`, `ActivateWindow`), opened again when iconified. The port is removed at the end
+  (`single_release()`, also when the classes do not open) and before the restart after a self-update
+  (`restart_self`), taken again when that restart fails.
+- Off with the Tool Type / Shell switch `MULTI` and in the test starts (`TESTINSTALL`, `TESTTO`, `TESTGAMESDIR`,
+  `TESTCARD`), so a test copy can still run beside the user's.
+- Tested on Amiga 2 (A4000 + Warp 7060), `SYS:WarpApps/WarpHub` 0.26 (0.25 kept as `WarpHub-0.25`, SHA-256 of the
+  copy on the Amiga the same as the build): 1st start from the Shell → window; 2nd from the Shell → rc 5, message,
+  still one window; 2nd as from an icon (`WBStart`) → still one window; Ctrl-C → 0 windows, start again → window
+  (port released). Not tested: the window coming forward from the iconified state, the restart after a self-update.
+
+## 0.26: the "how to start" window only in the language of the program (3.12.2026, user's report)
+
+- The user: the window after an update shows the text in Polish and English at once, never in German. The texts are
+  the game's own (`doc/Install.txt`, `ReadMe.txt` of the empty data drawers), mostly both languages in one file.
+- `hub_guide_files(g, lang, ...)` (`hub_catalog.c`): `doc/Install_<pl|en|de>.txt` of the language first (AmiXcom
+  has them), then `doc/Install.txt`, then `doc/Install_en.txt`, then the `ReadMe.txt` files. The refresh caches the
+  files of all three languages, each file once (`guide_all` in `hub_worker.c`); the cache name is the index of the
+  file in the catalog (`guide/<key>_<n>.txt`, at most 28 characters), so a changed language needs no download.
+- `keep_language()` (`warphub.c`): a text with marker lines `PL` / `EN` / `DE` (alone on a line, or `PL: text`
+  as in Vastar) keeps the title before the first marker and the section of the language; no section in it →
+  English, else the first one. A text without markers stays whole.
+- Checked on the PC (the two functions compiled with gcc) on the real files: SoR2 `doc/Install.txt` PL → only the
+  Polish part, DE → the English part; Vastar `rom/ReadMe.txt` (`EN:` / `PL:`) PL → only Polish; AmiWargus EN.
+  Data-drawer ReadMe.txt files without markers (SoR2, Contra, Ranger X, RoboCop `rom/`, `sounds/` …) stay in two
+  languages – the games have to add the markers (and a DE part). `make_catalog.py guide_files` (simulated catalog)
+  follows the English choice. `tools/tests`: 40 OK; the Amiga build without new warnings.
+- Not tested on an Amiga yet (Amiga 1 did not answer, 3.12.2026 16:35).
+
+## 0.26: the result box after a refresh goes at once on a click (4.12.2026, user's report)
+
+- The user: after Refresh the result box stood for several seconds and a click did nothing. The
+  click was handled (`WMHI_MOUSEBUTTONS`, box gone), but right after the result the refresh started
+  the clean-up of the selected game (`offer_cleanup`: its drawers looked at, then its window) - the
+  main loop answered neither the click nor the 1 s timer until that ended.
+- Now the clean-up waits for the box (`cleanup_after_box`); `busy_close()` takes the box away (a
+  click, Esc, a gadget, or the 1 s timer) and then runs the held clean-up. A click on the box only
+  closes it (no tile selected under it); Esc closes the box, not WARP HUB. No hint text in the box
+  (the user: it is intuitive).
+- Built without new warnings. Not tested on an Amiga (needs a mouse click).

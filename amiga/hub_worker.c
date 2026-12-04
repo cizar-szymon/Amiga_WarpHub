@@ -64,6 +64,22 @@ void hub_cache_guide(const HubWork *w, const char *key, int n, char *out, int ou
   snprintf(out, outlen, "%s/guide/%s_%d.txt", w->cache, key, n);
 }
 
+/* the guide files of every language, each once (Install.txt is shared) */
+static int guide_all(HubGame *g, HubFile **out, int max)
+{
+  HubFile *gf[HUB_MAX_README];
+  int lang, k, j, ng, n = 0;
+  for (lang = 0; lang < HUB_LANGS; lang++) {
+    ng = hub_guide_files(g, lang, gf, HUB_MAX_README);
+    for (k = 0; k < ng; k++) {
+      for (j = 0; j < n && out[j] != gf[k]; j++) {
+      }
+      if (j == n && n < max) out[n++] = gf[k];
+    }
+  }
+  return n;
+}
+
 /* --- getting files ------------------------------------------------------- */
 
 typedef struct Mem {
@@ -501,10 +517,10 @@ static void job_refresh(HubWork *w)
         hub_cache_notes(w, g->key, lang, name, sizeof(name));
         if (!priv_to_cache(w, pc, src, name, f->size, f->sha)) missing++;
       }
-      ng = hub_guide_files(g, gf, HUB_MAX_README);
+      ng = guide_all(g, gf, HUB_MAX_README);
       for (k = 0; k < ng; k++) {
         snprintf(src, sizeof(src), "/files/%s/%s", g->key, gf[k]->path);
-        hub_cache_guide(w, g->key, k, name, sizeof(name));
+        hub_cache_guide(w, g->key, (int)(gf[k] - g->files), name, sizeof(name));
         if (!priv_to_cache(w, pc, src, name, gf[k]->size, gf[k]->sha)) missing++;
       }
       continue;
@@ -530,7 +546,10 @@ static void job_refresh(HubWork *w)
     }
     {
       HubFile *gf[HUB_MAX_README];
-      int k, ng = hub_guide_files(g, gf, HUB_MAX_README);
+      int k, ng;
+      /* test catalog: only the files of the English guide lie next to it */
+      if (g->local) ng = hub_guide_files(g, 0, gf, HUB_MAX_README);
+      else ng = guide_all(g, gf, HUB_MAX_README);
       for (k = 0; k < ng; k++) {
         if (g->local) {
           snprintf(src, sizeof(src), "%snotes/%s_guide%d.txt", base, g->key, k);
@@ -538,7 +557,7 @@ static void job_refresh(HubWork *w)
           snprintf(src, sizeof(src), "https://raw.githubusercontent.com/%s/%s/releases/amiga/%s",
                    g->repo, g->branch, gf[k]->path);
         }
-        hub_cache_guide(w, g->key, k, name, sizeof(name));
+        hub_cache_guide(w, g->key, (int)(gf[k] - g->files), name, sizeof(name));
         if (!to_cache(src, name, gf[k]->size, gf[k]->sha)) missing++;
       }
     }

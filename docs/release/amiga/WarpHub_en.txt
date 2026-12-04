@@ -90,6 +90,6 @@ WarpHub.old.
 
 SETTINGS
 The file WarpHub.prefs next to the program (written by WARP HUB).
-Tool Types of the icon: LANG=pl|en|de.
+Tool Types of the icon: LANG=pl|en|de, MULTI (several WARP HUBs at once).
 
 Sources and description: https://github.com/cizar-szymon/Amiga_WarpHub

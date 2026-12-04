@@ -323,10 +323,14 @@ def build_local(game, games_dir, log=print):
 
 
 def guide_files(root, files, readmes):
-    """The files of the guide window on the Amiga (as hub_guide_files):
-    <Game>/doc/Install.txt when there is one, else the data ReadMe.txt files."""
-    install = '%s/doc/Install.txt' % root
-    return [install] if install in files else list(readmes)
+    """The files of the guide window on the Amiga (as hub_guide_files in English,
+    the language of a simulated catalog): <Game>/doc/Install_en.txt, else
+    doc/Install.txt, else the data ReadMe.txt files."""
+    for name in ('Install_en.txt', 'Install.txt'):
+        install = '%s/doc/%s' % (root, name)
+        if install in files:
+            return [install]
+    return list(readmes)
 
 
 def game_entry(game, repo, branch, version, zip_info, root, files, log):

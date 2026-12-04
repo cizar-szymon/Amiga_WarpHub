@@ -88,6 +88,6 @@ jako WarpHub.old.
 
 USTAWIENIA
 Plik WarpHub.prefs obok programu (zapisywany przez WARP HUB).
-Tool Types ikony: LANG=pl|en|de.
+Tool Types ikony: LANG=pl|en|de, MULTI (kilka WARP HUB naraz).
 
 Zrodla i opis: https://github.com/cizar-szymon/Amiga_WarpHub
