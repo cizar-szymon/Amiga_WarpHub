@@ -7,6 +7,7 @@ update itself:
     releases/amiga/WarpHub-<v>.zip       the release
     releases/amiga/WarpHub/              the same unpacked:
         WarpHub, WarpHub.info            program and its icon
+        WarpHub-mygame.png, -mysoft.png  default tiles of the group My Games
         doc/, doc.info                   player texts PL/EN/DE, history of releases
 
     python tools/make_release.py          (after sh tools/build_amiga.sh)
@@ -83,6 +84,9 @@ def main():
     shutil.copyfile(prog, os.path.join(tree, 'WarpHub'))
     shutil.copyfile(os.path.join(HERE, 'amiga', 'icon', 'WarpHub.info'),
                     os.path.join(tree, 'WarpHub.info'))
+    # the default tiles of the group My Games (0.27), next to the program (PROGDIR:)
+    for tile in ('WarpHub-mygame.png', 'WarpHub-mysoft.png'):
+        shutil.copyfile(os.path.join(HERE, 'amiga', 'icon', tile), os.path.join(tree, tile))
     shutil.copyfile(os.path.join(ICONS, 'doc.info'), os.path.join(tree, 'doc.info'))
     for name, icon in TEXTS:
         # Amiga line ends (LF), whatever git on Windows checked out (CRLF)

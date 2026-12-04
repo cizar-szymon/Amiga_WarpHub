@@ -1471,3 +1471,28 @@ the right message; to the game server - "Sent: report 29", shown on /warphub. Th
   closes it (no tile selected under it); Esc closes the box, not WARP HUB. No hint text in the box
   (the user: it is intuitive).
 - Built without new warnings. Not tested on an Amiga (needs a mouse click).
+
+## 0.27: the group My Games - the player's own games and programs (4.12.2026, user's decision)
+
+- The eighth group button (empty and disabled until now) is **My Games** (PL `Wlasne`, DE `Eigene`, key 8,
+  `FILTER mine`). It shows only the player's own entries, and no other group shows them.
+- The list: `PROGDIR:WarpHub-mygames.txt` (a player's file, not in the catalog, so an update of WARP HUB
+  leaves it), lines `GAME <name>` / `KIND game|software` / `RUN <file>` / `TILE <picture>` (optional), in the
+  Amiga's own characters; module `amiga/hub_mygames.c` (load, save, remove), at most 64 entries.
+- The entries are appended to the shown catalog as `HubGame` with `mine = index + 1` (keys `~myN`,
+  `mine_attach()` in `take_catalog()`, `cat_base` = the catalog's own games), so the gallery, the selection,
+  the scroller and the keys work unchanged. Without any catalog (first start offline) an empty one carries them.
+  Not scanned as installed games, no star, no requirements, no history.
+- In the group the right column reads **Add** / **Edit** in place of Install / Update; Run starts the file
+  through `OpenWorkbenchObjectA` (Tool Types and stack of its icon; a chosen `.info` = its project, WHDLoad);
+  How to start is off. Add / Edit are off while the network process works (it may use the catalog array).
+- The window Add / Edit (ReAction, string + label + chooser): name, kind Game / Program, the file to start and
+  the tile, each with an ASL button; OK / Remove from the list (Yes/No; files stay) / Cancel. An empty name
+  takes the file name.
+- The tile: the chosen picture, else `WarpHub.png` in the drawer of the program, else the default tile of the
+  kind `PROGDIR:WarpHub-mygame.png` / `WarpHub-mysoft.png` (the user's AI pictures `private/Gra_kafelek.jpeg`, `Program_kafelek.jpeg`, fitted to 224x140 / 256 colours in `amiga/icon/`; `make_release.py` puts them next to the program), else
+  an empty tile with the name. Any size through datatypes; `tile_from_file()` scales with `PDTM_SCALE` when the
+  picture is not the tile size (the catalog pictures go the same way).
+- Tested on Amiga 1 (A1200 + Warp 1260, 1280x1024), `RAM:WarpHub-test/WarpHub MULTI` beside the user's 0.26:
+  two entries, a 320x200 PNG scaled to 224x140, the other without a tile; group 3 (Available) without them;
+  closed with Esc. Not tested: the Add / Edit window and Run (need the mouse) - for the user.

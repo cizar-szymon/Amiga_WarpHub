@@ -1,10 +1,15 @@
 WARP HUB - wydania
 ==================
 
-Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.26") i w
+Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.27") i w
 Shellu: Version SYS:WarpApps/WarpHub. Opisz, co sie stalo, i podaj
 numer wydania: https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.27 (04.12.2026, wydanie beta)
+-------------------------------
+- Grupa Wlasne (klawisz 8): wlasne gry i programy spoza listy z wlasnym
+  kafelkiem - Dodaj, Edytuj, Uruchom. Widoczne tylko w tej grupie.
 
 0.26 (04.12.2026, wydanie beta)
 -------------------------------

@@ -33,6 +33,8 @@ typedef struct HubGame {
   int local;               /* SOURCE local: repo not public yet (test catalog) */
   int priv;                /* SOURCE private: the full package from the private
                               source (files/<key>/<path> there, after a login) */
+  int mine;                /* the player's own game (WarpHub-mygames.txt): its
+                              index + 1 there, 0 for a game of the catalog */
   int flat;                /* FLAT: the files of <Root>/ go straight into the
                               chosen drawer (a program such as WARP HUB) */
   const char *zip;

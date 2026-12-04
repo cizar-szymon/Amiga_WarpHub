@@ -83,10 +83,11 @@
 #include "hub_clock.h"
 #include "hub_time.h"
 #include "hub_report.h"
+#include "hub_mygames.h"
 
 extern struct WBStartup *_WBenchMsg;
 
-#define WARPHUB_VERSION "0.26"   /* tools/make_release.py reads it */
+#define WARPHUB_VERSION "0.27"   /* tools/make_release.py reads it */
 const char version_tag[] = "$VER: WarpHub " WARPHUB_VERSION " (19.11.2026)";
 static int single_take(void);          /* one WARP HUB in the system (near main) */
 static void single_release(void);
@@ -144,6 +145,7 @@ enum {
   T_BS_DISK, T_BS_NET, T_BS_PUB, T_BS_PRIV, T_BS_PICS, T_BS_WIN,
   T_R_OK, T_R_SAME, T_R_NEW, T_R_FAIL, T_R_STOPPED, T_R_PROG, T_R_GAMES, T_R_MISSING, T_R_INST,
   T_RES_FAIL,
+  T_MY_ADD, T_MY_EDIT, T_MY_WIN_ADD, T_MY_WIN_EDIT, T_MY_NAME, T_MY_KIND, T_MY_GAME, T_MY_SOFT, T_MY_PROG, T_MY_TILE, T_MY_CHOOSE, T_MY_REMOVE, T_MY_ASK_REMOVE, T_MY_NO_PROG, T_MY_FULL, T_MY_TILE_DEF, T_MY_HINT, T_MY_SAVE_FAIL, T_MY_TILE_LBL,
   T_COUNT
 };
 
@@ -252,7 +254,26 @@ static const char *const texts[3][T_COUNT] = {
     "%d games",
     "%d missing",
     "%d installed",
-    "Not finished: %s"
+    "Not finished: %s",
+    "Add",
+    "Edit",
+    "Add my game or program",
+    "Edit my game or program",
+    "Name",
+    "Kind",
+    "Game",
+    "Program",
+    "File to start",
+    "Tile (optional)",
+    "Choose...",
+    "Remove from the list",
+    "Remove %s from the list?\nIts files on the disk stay.",
+    "Choose the file to start.",
+    "The list is full (%d entries).",
+    "the default tile",
+    "Press Add to put your own game or program here.",
+    "Cannot save %s.",
+    "Tile"
   },
   { /* pl */
     "Odswiez", "Zainstaluj", "Aktualizuj", "Sprawdz pliki", "Przerwij", "Zainstalowana %s",
@@ -358,7 +379,26 @@ static const char *const texts[3][T_COUNT] = {
     "%d gier",
     "brakuje %d",
     "zainstalowanych: %d",
-    "Nie skonczone: %s"
+    "Nie skonczone: %s",
+    "Dodaj",
+    "Edytuj",
+    "Dodaj wlasna gre lub program",
+    "Edytuj wlasna gre lub program",
+    "Nazwa",
+    "Rodzaj",
+    "Gra",
+    "Program",
+    "Plik do uruchomienia",
+    "Kafelek (opcjonalnie)",
+    "Wybierz...",
+    "Usun z listy",
+    "Usunac %s z listy?\nPliki na dysku zostaja.",
+    "Wybierz plik do uruchomienia.",
+    "Lista jest pelna (%d pozycji).",
+    "kafelek domyslny",
+    "Nacisnij Dodaj, zeby dodac tu wlasna gre lub program.",
+    "Nie mozna zapisac %s.",
+    "Kafelek"
   },
   { /* de */
     "Aktualisieren", "Installieren", "Update", "Dateien pr\xfc" "fen", "Abbrechen",
@@ -467,26 +507,50 @@ static const char *const texts[3][T_COUNT] = {
     "%d Spiele",
     "%d fehlen",
     "%d installiert",
-    "Nicht fertig: %s"
+    "Nicht fertig: %s",
+    "Hinzuf\xfc" "gen",
+    "Bearbeiten",
+    "Eigenes Spiel oder Programm hinzuf\xfc" "gen",
+    "Eigenes Spiel oder Programm bearbeiten",
+    "Name",
+    "Art",
+    "Spiel",
+    "Programm",
+    "Startdatei",
+    "Kachel (optional)",
+    "W\xe4" "hlen...",
+    "Aus der Liste entfernen",
+    "%s aus der Liste entfernen?\nDie Dateien auf der Festplatte bleiben.",
+    "W\xe4" "hle die Startdatei.",
+    "Die Liste ist voll (%d Eintr\xe4" "ge).",
+    "Standardkachel",
+    "Dr\xfc" "cke Hinzuf\xfc" "gen, um hier ein eigenes Spiel oder Programm abzulegen.",
+    "Kann %s nicht speichern.",
+    "Kachel"
   }
 };
 
 static int lang = HUB_EN;
 
 /* the group buttons (0.16): Favorites and Installed / Available from the
- * settings, the others are groups of the catalog (TAGS); the eighth stays
- * empty and disabled for later. filter_key: the group in the catalog, and the
- * name of the button in WarpHub.prefs (FILTER). */
+ * settings, the others are groups of the catalog (TAGS); the eighth (0.27):
+ * the player's own games and programs (WarpHub-mygames.txt), only there.
+ * filter_key: the group in the catalog, and the name of the button in
+ * WarpHub.prefs (FILTER). */
 #define FILTERS 8
-enum { F_FAV, F_INSTALLED, F_AVAILABLE, F_APPS, F_ARM, F_PPC, F_OTHER, F_SPARE };
+enum { F_FAV, F_INSTALLED, F_AVAILABLE, F_APPS, F_ARM, F_PPC, F_OTHER, F_MINE };
 static const char *const filter_key[FILTERS] = {
-  "favorites", "installed", "available", "apps", "warp_arm", "ppc", "other", ""
+  "favorites", "installed", "available", "apps", "warp_arm", "ppc", "other", "mine"
 };
 static const char *const filter_label[3][FILTERS] = {
-  {"Favorite", "Installed", "Available", "Programs", "ARM mode", "PowerPC", "Other", ""},
-  {"Ulubione", "Zainstalowane", "Dostepne", "Programy", "Tryb ARM", "PowerPC", "Inne", ""},
-  {"Favoriten", "Installiert", "Verf\xfc" "gbar", "Programme", "ARM-Modus", "PowerPC", "Andere", ""}
+  {"Favorite", "Installed", "Available", "Programs", "ARM mode", "PowerPC", "Other", "My Games"},
+  {"Ulubione", "Zainstalowane", "Dostepne", "Programy", "Tryb ARM", "PowerPC", "Inne", "Wlasne"},
+  {"Favoriten", "Installiert", "Verf\xfc" "gbar", "Programme", "ARM-Modus", "PowerPC", "Andere", "Eigene"}
 };
+#define MY_FILE "PROGDIR:WarpHub-mygames.txt"
+static HubMyGames mygames;
+static int cat_base;               /* the games of the catalog in cat; after them the player's own */
+static char mine_keys[HUB_MY_MAX][8];
 static int filter = F_AVAILABLE;
 static int filter_known;           /* FILTER read from the settings */
 static HubCard card;               /* the Warp card of this Amiga */
@@ -609,6 +673,87 @@ static void free_tiles(void)
   tiles = NULL;
 }
 
+/* a picture through datatypes into a tile, scaled to the tile when it has
+ * another size (the catalog pictures are 224x140; the player's own tiles may
+ * be anything). 1 when it is there. */
+static int tile_from_file(Tile *t, const char *name)
+{
+  struct BitMapHeader *bmh = NULL;
+  BPTR lock = Lock((CONST_STRPTR)name, ACCESS_READ);
+  if (lock == 0) return 0;
+  UnLock(lock);
+  t->dt = NewDTObject((APTR)name, DTA_GroupID, GID_PICTURE, PDTA_Remap, TRUE,
+                      PDTA_Screen, (ULONG)scr, PDTA_DestMode, PMODE_V43,
+                      OBP_Precision, PRECISION_IMAGE, TAG_DONE);
+  if (t->dt == NULL) return 0;
+  GetDTAttrs(t->dt, PDTA_BitMapHeader, (ULONG)&bmh, TAG_DONE);
+  if (bmh != NULL ? (bmh->bmh_Width != TILE_W || bmh->bmh_Height != TILE_H) : TILE_W != 224) {
+    struct pdtScale ps;
+    ps.MethodID = PDTM_SCALE;
+    ps.ps_NewWidth = TILE_W;
+    ps.ps_NewHeight = TILE_H;
+    ps.ps_Flags = 0;
+    DoMethodA(t->dt, (Msg)&ps);
+  }
+  bmh = NULL;
+  if (DoDTMethod(t->dt, NULL, NULL, DTM_PROCLAYOUT, NULL, TRUE) == 0 ||
+      GetDTAttrs(t->dt, PDTA_DestBitMap, (ULONG)&t->bm, PDTA_BitMapHeader,
+                 (ULONG)&bmh, TAG_DONE) < 2 || t->bm == NULL || bmh == NULL) {
+    DisposeDTObject(t->dt);
+    t->dt = NULL;
+    t->bm = NULL;
+    return 0;
+  }
+  t->w = bmh->bmh_Width < TILE_W ? bmh->bmh_Width : TILE_W;
+  t->h = bmh->bmh_Height < TILE_H ? bmh->bmh_Height : TILE_H;
+  return 1;
+}
+
+/* the drawer of a file (its path without the name) */
+static void path_dir(const char *file, char *out, int outlen)
+{
+  int n;
+  strncpy(out, file, outlen - 1);
+  out[outlen - 1] = 0;
+  n = (int)(PathPart((CONST_STRPTR)out) - (STRPTR)out);
+  out[n] = 0;
+}
+
+/* the tile of the player's own game i: the picture chosen, else WarpHub.png
+ * beside its program, else the default tile of its kind (WarpHub-mygame.png,
+ * WarpHub-mysoft.png beside WARP HUB), else none (the name under an empty tile) */
+static int mine_tile_file(int i, char *out, int outlen)
+{
+  HubMine *e = &mygames.e[i];
+  BPTR lock;
+  if (e->tile[0]) {
+    snprintf(out, outlen, "%s", e->tile);
+    lock = Lock((CONST_STRPTR)out, ACCESS_READ);
+    if (lock != 0) {
+      UnLock(lock);
+      return 1;
+    }
+  }
+  path_dir(e->run, out, outlen);
+  if (AddPart((STRPTR)out, (CONST_STRPTR)"WarpHub.png", outlen)) {
+    lock = Lock((CONST_STRPTR)out, ACCESS_READ);
+    if (lock != 0) {
+      UnLock(lock);
+      return 1;
+    }
+  }
+  snprintf(out, outlen, "%s", e->soft ? "PROGDIR:WarpHub-mysoft.png" : "PROGDIR:WarpHub-mygame.png");
+  return 0;
+}
+
+static void mine_tile(Tile *t, int i)
+{
+  char name[300];
+  if (mine_tile_file(i, name, sizeof(name)) && tile_from_file(t, name)) return;
+  snprintf(name, sizeof(name), "%s", mygames.e[i].soft ? "PROGDIR:WarpHub-mysoft.png" : "PROGDIR:WarpHub-mygame.png");
+  tile_from_file(t, name);
+}
+
 /* the pictures of the catalog. A game of the catalog before (old, its tiles
  * old_tiles) with the same picture (key and SHA-256) keeps its tile: no
  * datatype again (~90 ms a picture on Amiga 2, all of them after every
@@ -624,7 +769,6 @@ static void load_tiles(HubCatalog *old, Tile *old_tiles)
   for (i = 0; i < cat->ngames; i++) {
     Tile *t = &tiles[i];
     HubGame *g = &cat->games[i];
-    struct BitMapHeader *bmh = NULL;
     for (j = 0; old != NULL && old_tiles != NULL && g->image_sha != NULL && j < old->ngames; j++) {
       if (old_tiles[j].dt != NULL && strcmp(old->games[j].key, g->key) == 0 &&
           strcmp(old_tiles[j].sha, g->image_sha) == 0) {
@@ -634,30 +778,13 @@ static void load_tiles(HubCatalog *old, Tile *old_tiles)
       }
     }
     if (t->dt != NULL) continue;
-    if (g->image_sha != NULL && strlen(g->image_sha) < sizeof(t->sha)) strcpy(t->sha, g->image_sha);
-    hub_cache_image(&work, g->key, name, sizeof(name));
-    t->dt = NewDTObject((APTR)name, DTA_GroupID, GID_PICTURE, PDTA_Remap, TRUE,
-                        PDTA_Screen, (ULONG)scr, PDTA_DestMode, PMODE_V43,
-                        OBP_Precision, PRECISION_IMAGE, TAG_DONE);
-    if (t->dt == NULL) continue;
-    if (TILE_W != 224) {
-      struct pdtScale ps;
-      ps.MethodID = PDTM_SCALE;
-      ps.ps_NewWidth = TILE_W;
-      ps.ps_NewHeight = TILE_H;
-      ps.ps_Flags = 0;
-      DoMethodA(t->dt, (Msg)&ps);
-    }
-    if (DoDTMethod(t->dt, NULL, NULL, DTM_PROCLAYOUT, NULL, TRUE) == 0 ||
-        GetDTAttrs(t->dt, PDTA_DestBitMap, (ULONG)&t->bm, PDTA_BitMapHeader,
-                   (ULONG)&bmh, TAG_DONE) < 2 || t->bm == NULL || bmh == NULL) {
-      DisposeDTObject(t->dt);
-      t->dt = NULL;
-      t->bm = NULL;
+    if (g->mine) {
+      mine_tile(t, g->mine - 1);
       continue;
     }
-    t->w = bmh->bmh_Width < TILE_W ? bmh->bmh_Width : TILE_W;
-    t->h = bmh->bmh_Height < TILE_H ? bmh->bmh_Height : TILE_H;
+    if (g->image_sha != NULL && strlen(g->image_sha) < sizeof(t->sha)) strcpy(t->sha, g->image_sha);
+    hub_cache_image(&work, g->key, name, sizeof(name));
+    tile_from_file(t, name);
   }
 }
 
@@ -689,6 +816,13 @@ static int not_here(HubGame *g)
   if (hub_game_has_tag(g, "warp_arm")) return card.arm == 0 ? T_NEEDS_ARM : 0;
   if (hub_game_has_tag(g, "ppc")) return T_NEEDS_PPC;
   return 0;
+}
+
+/* the name to show: the catalog's in UTF-8, the player's own as typed on the Amiga */
+static void game_name(HubGame *g, char *out, int outlen)
+{
+  if (g->mine) snprintf(out, outlen, "%s", mygames.e[g->mine - 1].name);
+  else latin(hub_text(g->name, lang), out, outlen);
 }
 
 static int favorite(HubGame *g)
@@ -805,8 +939,13 @@ static int needs_data(HubGame *g)
 
 static int game_state(HubGame *g, char *out, int outlen, int with_version)
 {
-  HubInstalled *in = installed(g);
+  HubInstalled *in;
   char v[32];
+  if (g->mine) {
+    snprintf(out, outlen, "%s", TX(mygames.e[g->mine - 1].soft ? T_MY_SOFT : T_MY_GAME));
+    return pens[P_DIM];
+  }
+  in = installed(g);
   latin(g->version, v, sizeof(v));
   if (in == NULL) {
     const char *what = g->local ? TX(T_SOON) : TX(T_AVAILABLE);
@@ -848,14 +987,14 @@ static void draw_gallery(struct RastPort *rp, struct IBox *box)
   SetAPen(rp, pens[P_BG]);
   RectFill(rp, box->Left, box->Top, box->Left + box->Width - 1, box->Top + box->Height - 1);
   if (cat == NULL) {
-    text_at(rp, box->Left + GAP, box->Top + GAP, box->Width - 2 * GAP, TX(T_NO_CATALOG),
-            pens[P_DIM]);
+    text_at(rp, box->Left + GAP, box->Top + GAP, box->Width - 2 * GAP,
+            TX(filter == F_MINE ? T_MY_HINT : T_NO_CATALOG), pens[P_DIM]);
     return;
   }
   gallery_layout(box, &x0, &tile_h);
   if (nview == 0) {
     text_at(rp, box->Left + GAP, box->Top + GAP, box->Width - 2 * GAP,
-            TX(filter == F_FAV ? T_FAV_HINT : T_EMPTY), pens[P_DIM]);
+            TX(filter == F_FAV ? T_FAV_HINT : filter == F_MINE ? T_MY_HINT : T_EMPTY), pens[P_DIM]);
     return;
   }
   for (v = 0; v < nview; v++) {
@@ -895,7 +1034,7 @@ static void draw_gallery(struct RastPort *rp, struct IBox *box)
       draw_star(rp, x + TILE_W - 17, y + TILE_H + (tile_h - TILE_H - 11) / 2);
       textw -= 18;
     }
-    latin(hub_text(g->name, lang), name, sizeof(name));
+    game_name(g, name, sizeof(name));
     SetSoftStyle(rp, FSF_BOLD, AskSoftStyle(rp));
     text_at(rp, x + 6, y + TILE_H + 4, textw, name, pens[dim ? P_DIM : P_TEXT]);
     SetSoftStyle(rp, 0, AskSoftStyle(rp));
@@ -1137,6 +1276,26 @@ static void draw_page(struct RastPort *rp, struct IBox *box)
   p.rp = rp;
   p.box = box;
   p.y = box->Top + 6;
+  if (g->mine) {
+    /* the player's own: its name, kind, the file it starts and its tile */
+    HubMine *e = &mygames.e[g->mine - 1];
+    char f[300];
+    SetSoftStyle(rp, FSF_BOLD, AskSoftStyle(rp));
+    p.pen = pens[P_TEXT];
+    page_line(&p, e->name, (int)strlen(e->name));
+    SetSoftStyle(rp, 0, AskSoftStyle(rp));
+    p.pen = pens[P_DIM];
+    page_line(&p, TX(e->soft ? T_MY_SOFT : T_MY_GAME), (int)strlen(TX(e->soft ? T_MY_SOFT : T_MY_GAME)));
+    p.y += 3;
+    p.pen = pens[P_TEXT];
+    snprintf(a, sizeof(a), "%s: %s", TX(T_MY_PROG), e->run);
+    wrap(rp, a, box->Width - 16, page_line, &p);
+    if (mine_tile_file(g->mine - 1, f, sizeof(f))) snprintf(a, sizeof(a), "%s: %s", TX(T_MY_TILE_LBL), f);
+    else snprintf(a, sizeof(a), "%s: %s", TX(T_MY_TILE_LBL), TX(T_MY_TILE_DEF));
+    p.pen = pens[P_DIM];
+    wrap(rp, a, box->Width - 16, page_line, &p);
+    return;
+  }
   latin(hub_text(g->name, lang), b, sizeof(b));
   latin(g->version, c, sizeof(c));
   snprintf(a, sizeof(a), "%s  %s", b, c);
@@ -1188,6 +1347,7 @@ static void draw_req(struct RastPort *rp, struct IBox *box)
   RectFill(rp, box->Left, box->Top, box->Left + box->Width - 1, box->Top + box->Height - 1);
   if (cat == NULL || selected < 0 || selected >= cat->ngames) return;
   g = &cat->games[selected];
+  if (g->mine) return;                /* the player knows what the own game needs */
   p.rp = rp;
   p.box = box;
   p.y = box->Top + 6;
@@ -1314,7 +1474,7 @@ static void fill_notes(void)
       hub_free(conv);
     }
     hub_free(text);
-  } else if (cat != NULL && selected >= 0) {
+  } else if (cat != NULL && selected >= 0 && !cat->games[selected].mine) {
     notes_add(NULL, TX(T_HISTORY_NONE), (int)strlen(TX(T_HISTORY_NONE)));
   }
   SetGadgetAttrs((struct Gadget *)g_notes, win, NULL, LISTBROWSER_Labels, (ULONG)&notes_list,
@@ -1346,6 +1506,18 @@ static void update_buttons(void)
     }
   }
   if (win == NULL) return;
+  if (filter == F_MINE) {
+    /* the player's own games: Add and Edit in place of Install and Update */
+    int mine = !none && cat->games[selected].mine;
+    SetGadgetAttrs((struct Gadget *)g_guide, win, NULL, GA_Text, (ULONG)TX(T_GUIDE),
+                   GA_Disabled, TRUE, TAG_DONE);
+    SetGadgetAttrs((struct Gadget *)g_run, win, NULL, GA_Text, (ULONG)TX(T_RUN),
+                   GA_Disabled, !mine, TAG_DONE);
+    SetGadgetAttrs((struct Gadget *)g_install, win, NULL, GA_Text, (ULONG)TX(T_MY_ADD),
+                   GA_Disabled, work.busy, TAG_DONE);
+    SetGadgetAttrs((struct Gadget *)g_update, win, NULL, GA_Text, (ULONG)TX(T_MY_EDIT),
+                   GA_Disabled, !mine || work.busy, TAG_DONE);
+  } else {
   SetGadgetAttrs((struct Gadget *)g_guide, win, NULL, GA_Text, (ULONG)TX(T_GUIDE),
                  GA_Disabled, none, TAG_DONE);
   /* Run: an installed game (not WARP HUB itself, it runs already) */
@@ -1357,6 +1529,7 @@ static void update_buttons(void)
                  GA_Disabled, !(can_install || can_uninstall), TAG_DONE);
   SetGadgetAttrs((struct Gadget *)g_update, win, NULL, GA_Text, (ULONG)TX(T_UPDATE),
                  GA_Disabled, !can_update, TAG_DONE);
+  }
   SetGadgetAttrs((struct Gadget *)g_stop, win, NULL, GA_Text, (ULONG)TX(T_STOP),
                  GA_Disabled, !work.busy, TAG_DONE);
   SetGadgetAttrs((struct Gadget *)g_refresh, win, NULL, GA_Text, (ULONG)TX(T_REFRESH),
@@ -1436,11 +1609,12 @@ static int view_pos(int game)
 
 static int in_filter(HubGame *g)
 {
+  /* the player's own games and programs: only in their group, and nothing else there */
+  if (filter == F_MINE || g->mine) return filter == F_MINE && g->mine;
   switch (filter) {
     case F_FAV: return favorite(g);
     case F_INSTALLED: return installed(g) != NULL;
     case F_AVAILABLE: return installed(g) == NULL;
-    case F_SPARE: return 0;
     default: return hub_game_has_tag(g, filter_key[filter]);
   }
 }
@@ -1467,7 +1641,7 @@ static void apply_filter(void)
 
 static void choose_filter(int f)
 {
-  if (f < 0 || f >= F_SPARE) return;
+  if (f < 0 || f >= FILTERS) return;
   filter = f;
   strcpy(prefs.filter, filter_key[f]);
   set_filter_buttons();
@@ -1482,11 +1656,67 @@ static void set_filter_buttons(void)
   for (i = 0; i < FILTERS; i++) {
     SetGadgetAttrs((struct Gadget *)g_filter[i], win, NULL,
                    GA_Text, (ULONG)filter_label[lang == HUB_PL ? 1 : lang == HUB_DE ? 2 : 0][i],
-                   GA_Selected, i == filter, GA_Disabled, i == F_SPARE, TAG_DONE);
+                   GA_Selected, i == filter, TAG_DONE);
   }
 }
 
 /* --- the catalog ------------------------------------------------------------ */
+
+/* the player's own games after the games of catalog c (which has none of them
+ * yet): a new array of games, the old one freed. They are games of the catalog
+ * for the gallery, the selection and the scroller; the group My Games shows
+ * only them, and no other group shows them. */
+static void mine_attach(HubCatalog *c)
+{
+  int base = c->ngames, i;
+  HubGame *g = (HubGame *)hub_calloc(base + mygames.n + 1, sizeof(HubGame));
+  cat_base = base;
+  if (g == NULL) return;
+  if (base > 0) memcpy(g, c->games, base * sizeof(HubGame));
+  for (i = 0; i < mygames.n; i++) {
+    HubGame *m = &g[base + i];
+    snprintf(mine_keys[i], sizeof(mine_keys[i]), "~my%d", i);  /* no key of the catalog has a ~ */
+    m->key = mine_keys[i];
+    m->name[HUB_EN] = mygames.e[i].name;
+    m->version = "";
+    m->repo = "";
+    m->mine = i + 1;
+  }
+  hub_free(c->games);
+  c->games = g;
+  c->ngames = base + mygames.n;
+}
+
+static void take_catalog(HubCatalog *c);
+
+/* the list of the player's own games changed (Add, Edit, Remove): its entries
+ * and tiles again, the catalog's stay; sel: the entry to select, -1 none */
+static void mine_changed(int sel)
+{
+  int i;
+  Tile *t;
+  if (cat == NULL) {
+    HubCatalog *c = (HubCatalog *)hub_calloc(1, sizeof(HubCatalog));
+    if (c == NULL) return;
+    take_catalog(c);                  /* attaches them, loads their tiles */
+  } else {
+    for (i = cat_base; tiles != NULL && i < cat->ngames; i++) {
+      if (tiles[i].dt != NULL) DisposeDTObject(tiles[i].dt);
+    }
+    cat->ngames = cat_base;
+    mine_attach(cat);
+    t = (Tile *)hub_calloc(cat->ngames + 1, sizeof(Tile));
+    if (t != NULL && tiles != NULL) memcpy(t, tiles, cat_base * sizeof(Tile));
+    hub_free(tiles);
+    tiles = t;
+    for (i = cat_base; tiles != NULL && scr != NULL && i < cat->ngames; i++) mine_tile(&tiles[i], i - cat_base);
+    need_data_dirty = 1;
+  }
+  selected = sel >= 0 && cat_base + sel < cat->ngames ? cat_base + sel : -1;
+  build_view();
+  if (view_pos(selected) < 0) selected = nview > 0 ? view[0] : -1;
+  refresh_all();
+}
 
 static void take_catalog(HubCatalog *c)
 {
@@ -1494,6 +1724,7 @@ static void take_catalog(HubCatalog *c)
   HubCatalog *old = cat;
   Tile *old_tiles = tiles;
   int i;
+  if (c != NULL) mine_attach(c);
   if (cat != NULL && selected >= 0) strncpy(key, cat->games[selected].key, sizeof(key) - 1);
   tiles = NULL;
   cat = c;
@@ -1826,6 +2057,7 @@ static int scan_games_dir(const char *dir, int save, int only_new)
     char best[24] = "";
     ULONG best_size = 0;
     int here = 0;
+    if (g->mine) continue;            /* the player's own: not installed by WARP HUB */
     if (only_new && hub_prefs_installed(&prefs, g->key) != NULL) continue;
     /* WARP HUB itself: where it runs is its installation (note_self) - an old
      * cached catalog must not make it look elsewhere and forget itself */
@@ -2035,6 +2267,20 @@ static void run_game(void)
   char prog[300], a[400], name[96];
   if (cat == NULL || selected < 0) return;
   g = &cat->games[selected];
+  if (g->mine) {
+    /* the player's own: its file, as from its icon (Tool Types and stack of
+     * the icon when it has one) */
+    HubMine *e = &mygames.e[g->mine - 1];
+    if (WorkbenchBase == NULL) WorkbenchBase = OpenLibrary((CONST_STRPTR)"workbench.library", 44);
+    if (WorkbenchBase == NULL || !OpenWorkbenchObjectA((STRPTR)e->run, NULL)) {
+      snprintf(a, sizeof(a), TX(T_RUN_FAILED), e->name, e->run);
+      set_status(a);
+      return;
+    }
+    snprintf(a, sizeof(a), TX(T_RUNNING), e->name);
+    set_status(a);
+    return;
+  }
   in = installed(g);
   if (in == NULL || strcmp(g->key, SELF_KEY) == 0) return;
   latin(hub_text(g->name, lang), name, sizeof(name));
@@ -2051,6 +2297,270 @@ static void run_game(void)
   }
   snprintf(a, sizeof(a), TX(T_RUNNING), name);
   set_status(a);
+}
+
+/* --- the player's own games and programs (group My Games, 0.27) ------------- */
+
+/* a file through ASL, starting at the one in the field (or in start_dir) */
+static int ask_file(struct Window *w2, const char *title, const char *now, const char *start_dir,
+                    int pictures, char *out, int outlen)
+{
+  struct FileRequester *fr;
+  char dir[256], file[108];
+  int ok = 0;
+  dir[0] = file[0] = 0;
+  if (now != NULL && now[0]) {
+    path_dir(now, dir, sizeof(dir));
+    snprintf(file, sizeof(file), "%s", (const char *)FilePart((CONST_STRPTR)now));
+  } else if (start_dir != NULL) {
+    snprintf(dir, sizeof(dir), "%s", start_dir);
+  }
+  fr = (struct FileRequester *)AllocAslRequestTags(ASL_FileRequest,
+                                                   ASLFR_Window, (ULONG)w2,
+                                                   ASLFR_TitleText, (ULONG)title,
+                                                   ASLFR_InitialDrawer, (ULONG)(dir[0] ? dir : "Work:"),
+                                                   ASLFR_InitialFile, (ULONG)file,
+                                                   ASLFR_DoPatterns, pictures,
+                                                   ASLFR_InitialPattern,
+                                                   (ULONG)(pictures ? "#?.(png|iff|ilbm|jpg|jpeg|gif|bmp)" : "#?"),
+                                                   ASLFR_SleepWindow, TRUE,
+                                                   TAG_DONE);
+  if (fr == NULL) return 0;
+  if (AslRequest(fr, NULL) && fr->fr_File != NULL && fr->fr_File[0]) {
+    int n;
+    snprintf(out, outlen, "%s", fr->fr_Drawer != NULL ? (char *)fr->fr_Drawer : "");
+    if (AddPart((STRPTR)out, fr->fr_File, outlen)) ok = 1;
+    /* an icon chosen: its program, or the project it starts (WHDLoad) */
+    n = (int)strlen(out);
+    if (ok && !pictures && n > 5 && Stricmp((CONST_STRPTR)out + n - 5, (CONST_STRPTR)".info") == 0) out[n - 5] = 0;
+  }
+  FreeAslRequest(fr);
+  return ok;
+}
+
+/* the name of a program from its file ("Work:Games/Foo/Foo" -> "Foo") */
+static void name_of_file(const char *file, char *out, int outlen)
+{
+  snprintf(out, outlen, "%s", (const char *)FilePart((CONST_STRPTR)file));
+}
+
+/* the window Add / Edit: 0 cancel, 1 OK (e filled in), 2 remove from the list */
+static int mine_window(HubMine *e, int edit)
+{
+  Object *gw, *lay, *s_name, *c_kind, *s_run, *s_tile;
+  struct Window *w2 = NULL;
+  struct List kinds;
+  struct Node *n;
+  ULONG sig = 0, result, v;
+  UWORD code;
+  int done = -1;
+  char name[64], run[256], tile[256];
+  NewList(&kinds);
+  StringBase = OpenLibrary((CONST_STRPTR)"gadgets/string.gadget", SMALL_CLASS_VER);
+  LabelBase = OpenLibrary((CONST_STRPTR)"images/label.image", SMALL_CLASS_VER);
+  if (StringBase == NULL || LabelBase == NULL) {
+    no_class(0);
+    goto out;
+  }
+  if ((n = AllocChooserNode(CNA_Text, (ULONG)TX(T_MY_GAME), TAG_DONE)) != NULL) AddTail(&kinds, n);
+  if ((n = AllocChooserNode(CNA_Text, (ULONG)TX(T_MY_SOFT), TAG_DONE)) != NULL) AddTail(&kinds, n);
+  snprintf(name, sizeof(name), "%s", e->name);
+  snprintf(run, sizeof(run), "%s", e->run);
+  snprintf(tile, sizeof(tile), "%s", e->tile);
+  gw = NewObject(WINDOW_GetClass(), NULL,
+      WA_Title, (ULONG)TX(edit ? T_MY_WIN_EDIT : T_MY_WIN_ADD),
+      WA_PubScreen, (ULONG)scr,
+      WA_DragBar, TRUE, WA_DepthGadget, TRUE, WA_CloseGadget, TRUE,
+      WA_Activate, TRUE,
+      WA_IDCMP, IDCMP_RAWKEY,
+      WINDOW_RefWindow, (ULONG)win,
+      WINDOW_Position, WPOS_CENTERWINDOW,
+      WINDOW_Layout, (ULONG)(lay = NewObject(LAYOUT_GetClass(), NULL, LAYOUT_Orientation, LAYOUT_ORIENT_VERT,
+        LAYOUT_SpaceOuter, TRUE,
+        LAYOUT_AddChild, (ULONG)(s_name = NewObject(STRING_GetClass(), NULL,
+          GA_ID, 1, GA_RelVerify, TRUE, GA_TabCycle, TRUE,
+          STRINGA_MaxChars, sizeof(e->name) - 1, STRINGA_TextVal, (ULONG)name,
+          STRINGA_MinVisible, 30,
+        TAG_END)),
+        CHILD_Label, (ULONG)NewObject(LABEL_GetClass(), NULL, LABEL_Text, (ULONG)TX(T_MY_NAME), TAG_END),
+        LAYOUT_AddChild, (ULONG)(c_kind = NewObject(CHOOSER_GetClass(), NULL,
+          GA_ID, 2, GA_RelVerify, TRUE,
+          CHOOSER_PopUp, TRUE, CHOOSER_Labels, (ULONG)&kinds, CHOOSER_Selected, e->soft ? 1 : 0,
+        TAG_END)),
+        CHILD_Label, (ULONG)NewObject(LABEL_GetClass(), NULL, LABEL_Text, (ULONG)TX(T_MY_KIND), TAG_END),
+        LAYOUT_AddChild, (ULONG)NewObject(LAYOUT_GetClass(), NULL, LAYOUT_Orientation, LAYOUT_ORIENT_HORIZ,
+          LAYOUT_AddChild, (ULONG)(s_run = NewObject(STRING_GetClass(), NULL,
+            GA_ID, 3, GA_RelVerify, TRUE, GA_TabCycle, TRUE,
+            STRINGA_MaxChars, sizeof(e->run) - 1, STRINGA_TextVal, (ULONG)run,
+            STRINGA_MinVisible, 30,
+          TAG_END)),
+          LAYOUT_AddChild, (ULONG)NewObject(BUTTON_GetClass(), NULL,
+            GA_ID, 4, GA_RelVerify, TRUE, GA_Text, (ULONG)TX(T_MY_CHOOSE), TAG_END),
+          CHILD_WeightedWidth, 0,
+        TAG_END),
+        CHILD_Label, (ULONG)NewObject(LABEL_GetClass(), NULL, LABEL_Text, (ULONG)TX(T_MY_PROG), TAG_END),
+        LAYOUT_AddChild, (ULONG)NewObject(LAYOUT_GetClass(), NULL, LAYOUT_Orientation, LAYOUT_ORIENT_HORIZ,
+          LAYOUT_AddChild, (ULONG)(s_tile = NewObject(STRING_GetClass(), NULL,
+            GA_ID, 5, GA_RelVerify, TRUE, GA_TabCycle, TRUE,
+            STRINGA_MaxChars, sizeof(e->tile) - 1, STRINGA_TextVal, (ULONG)tile,
+            STRINGA_MinVisible, 30,
+          TAG_END)),
+          LAYOUT_AddChild, (ULONG)NewObject(BUTTON_GetClass(), NULL,
+            GA_ID, 6, GA_RelVerify, TRUE, GA_Text, (ULONG)TX(T_MY_CHOOSE), TAG_END),
+          CHILD_WeightedWidth, 0,
+        TAG_END),
+        CHILD_Label, (ULONG)NewObject(LABEL_GetClass(), NULL, LABEL_Text, (ULONG)TX(T_MY_TILE), TAG_END),
+        LAYOUT_AddChild, (ULONG)(NewObject(LAYOUT_GetClass(), NULL,
+          LAYOUT_Orientation, LAYOUT_ORIENT_HORIZ, LAYOUT_EvenSize, TRUE,
+          LAYOUT_AddChild, (ULONG)NewObject(BUTTON_GetClass(), NULL,
+            GA_ID, 10, GA_RelVerify, TRUE, GA_Text, (ULONG)TX(T_OK), TAG_END),
+          LAYOUT_AddChild, (ULONG)NewObject(BUTTON_GetClass(), NULL,
+            GA_ID, 11, GA_RelVerify, TRUE, GA_Text, (ULONG)TX(T_MY_REMOVE),
+            GA_Disabled, !edit, TAG_END),
+          LAYOUT_AddChild, (ULONG)NewObject(BUTTON_GetClass(), NULL,
+            GA_ID, 12, GA_RelVerify, TRUE, GA_Text, (ULONG)TX(T_CANCEL), TAG_END),
+        TAG_END)),
+        CHILD_WeightedHeight, 0,
+      TAG_END)),
+    TAG_END);
+  if (gw == NULL) goto out;
+  SetAttrs(win_obj, WA_BusyPointer, TRUE, TAG_DONE);
+  w2 = (struct Window *)RA_OpenWindow(gw);
+  if (w2 != NULL) {
+    GetAttr(WINDOW_SigMask, gw, &sig);
+    ActivateLayoutGadget((struct Gadget *)lay, w2, NULL, (ULONG)s_name);
+  }
+  while (w2 != NULL && done < 0) {
+    ULONG s = Wait(sig | SIGBREAKF_CTRL_C);
+    if (s & SIGBREAKF_CTRL_C) {
+      SetSignal(SIGBREAKF_CTRL_C, SIGBREAKF_CTRL_C);
+      done = 0;
+    }
+    while ((result = RA_HandleInput(gw, &code)) != WMHI_LASTMSG) {
+      switch (result & WMHI_CLASSMASK) {
+        case WMHI_CLOSEWINDOW: done = 0; break;
+        case WMHI_RAWKEY: if (code == 0x45) done = 0; break;     /* Esc */
+        case WMHI_GADGETUP:
+          switch (result & WMHI_GADGETMASK) {
+            case 4: case 6: {
+              int pic = (result & WMHI_GADGETMASK) == 6;
+              char now[256], got[256], startd[256];
+              v = 0;
+              GetAttr(STRINGA_TextVal, pic ? s_tile : s_run, &v);
+              snprintf(now, sizeof(now), "%s", v ? (char *)v : "");
+              snprintf(startd, sizeof(startd), "%s", prefs.gamesdir);
+              if (pic) {                        /* the tile: from the drawer of the program */
+                v = 0;
+                GetAttr(STRINGA_TextVal, s_run, &v);
+                if (v && ((char *)v)[0]) path_dir((char *)v, startd, sizeof(startd));
+              }
+              if (ask_file(w2, TX(pic ? T_MY_TILE : T_MY_PROG), now, startd[0] ? startd : NULL,
+                           pic, got, sizeof(got))) {
+                SetGadgetAttrs((struct Gadget *)(pic ? s_tile : s_run), w2, NULL,
+                               STRINGA_TextVal, (ULONG)got, TAG_DONE);
+                if (!pic) {
+                  /* no name yet: the name of the program */
+                  v = 0;
+                  GetAttr(STRINGA_TextVal, s_name, &v);
+                  if (v == 0 || ((char *)v)[0] == 0) {
+                    char nm[64];
+                    name_of_file(got, nm, sizeof(nm));
+                    SetGadgetAttrs((struct Gadget *)s_name, w2, NULL, STRINGA_TextVal, (ULONG)nm, TAG_DONE);
+                  }
+                }
+              }
+              break;
+            }
+            case 10: {
+              v = 0;
+              GetAttr(STRINGA_TextVal, s_run, &v);
+              if (v == 0 || ((char *)v)[0] == 0) ask(TX(T_MY_NO_PROG), TX(T_OK));
+              else done = 1;
+              break;
+            }
+            case 11: {
+              char a[200];
+              snprintf(a, sizeof(a), TX(T_MY_ASK_REMOVE), e->name);
+              if (ask(a, TX(T_YES_NO)) == 1) done = 2;
+              break;
+            }
+            case 12: done = 0; break;
+          }
+          break;
+      }
+    }
+  }
+  if (done == 1) {
+    v = 0;
+    GetAttr(STRINGA_TextVal, s_run, &v);
+    snprintf(e->run, sizeof(e->run), "%s", v ? (char *)v : "");
+    v = 0;
+    GetAttr(STRINGA_TextVal, s_tile, &v);
+    snprintf(e->tile, sizeof(e->tile), "%s", v ? (char *)v : "");
+    v = 0;
+    GetAttr(STRINGA_TextVal, s_name, &v);
+    snprintf(e->name, sizeof(e->name), "%s", v ? (char *)v : "");
+    if (!e->name[0]) name_of_file(e->run, e->name, sizeof(e->name));
+    v = 0;
+    GetAttr(CHOOSER_Selected, c_kind, &v);
+    e->soft = v == 1;
+  }
+  if (done < 0) done = 0;
+  DisposeObject(gw);
+  SetAttrs(win_obj, WA_BusyPointer, FALSE, TAG_DONE);
+  while (RA_HandleInput(win_obj, &code) != WMHI_LASTMSG) {
+  }
+out:
+  while ((n = RemHead(&kinds)) != NULL) FreeChooserNode(n);
+  if (StringBase != NULL) CloseLibrary(StringBase);
+  if (LabelBase != NULL) CloseLibrary(LabelBase);
+  StringBase = LabelBase = NULL;
+  return done;
+}
+
+static void mine_save(void)
+{
+  if (!hub_mine_save(&mygames, MY_FILE)) {
+    char a[200];
+    snprintf(a, sizeof(a), TX(T_MY_SAVE_FAIL), MY_FILE);
+    ask(a, TX(T_OK));
+  }
+}
+
+static void mine_add(void)
+{
+  HubMine e;
+  if (work.busy) return;            /* the network process may be using the catalog */
+  if (mygames.n >= HUB_MY_MAX) {
+    char a[120];
+    snprintf(a, sizeof(a), TX(T_MY_FULL), HUB_MY_MAX);
+    ask(a, TX(T_OK));
+    return;
+  }
+  memset(&e, 0, sizeof(e));
+  if (mine_window(&e, 0) != 1) return;
+  mygames.e[mygames.n++] = e;
+  mine_save();
+  mine_changed(mygames.n - 1);
+}
+
+static void mine_edit(void)
+{
+  HubMine e;
+  int i, r;
+  if (work.busy || cat == NULL || selected < 0 || !cat->games[selected].mine) return;
+  i = cat->games[selected].mine - 1;
+  e = mygames.e[i];
+  r = mine_window(&e, 1);
+  if (r == 1) {
+    mygames.e[i] = e;
+    mine_save();
+    mine_changed(i);
+  } else if (r == 2) {
+    hub_mine_remove(&mygames, i);
+    mine_save();
+    mine_changed(i < mygames.n ? i : mygames.n - 1);
+  }
 }
 
 /* the games drawer (apps = 0) or the programs drawer (apps = 1); both are
@@ -4143,7 +4653,7 @@ static void free_pens(void)
 static int button_width(void)
 {
   static const int ids[] = {T_INSTALL, T_UNINSTALL, T_UPDATE, T_REPAIR, T_STOP, T_GAMESDIR, T_APPSDIR,
-                            T_GUIDE};
+                            T_GUIDE, T_MY_ADD, T_MY_EDIT};
   struct RastPort *rp = &scr->RastPort;
   int w = 0, l, i;
   for (l = 0; l < 3; l++) {
@@ -4166,8 +4676,7 @@ static Object *filter_row(void)
     g_filter[i] = NewObject(BUTTON_GetClass(), NULL,
                             GA_ID, GID_FILTER + i, GA_RelVerify, TRUE,
                             GA_Text, (ULONG)filter_label[lang == HUB_PL ? 1 : lang == HUB_DE ? 2 : 0][i],
-                            BUTTON_PushButton, TRUE, GA_Selected, i == filter,
-                            GA_Disabled, i == F_SPARE, TAG_END);
+                            BUTTON_PushButton, TRUE, GA_Selected, i == filter, TAG_END);
     if (g_filter[i] != NULL) SetAttrs(row, LAYOUT_AddChild, (ULONG)g_filter[i], TAG_END);
   }
   return row;
@@ -4350,7 +4859,7 @@ static void toggle_favorite(int i)
 {
   char name[96], a[160];
   int on;
-  if (cat == NULL || i < 0 || i >= cat->ngames) return;
+  if (cat == NULL || i < 0 || i >= cat->ngames || cat->games[i].mine) return;
   on = hub_prefs_toggle_favorite(&prefs, cat->games[i].key);
   hub_prefs_save(&prefs, PREFS_FILE);
   latin(hub_text(cat->games[i].name, lang), name, sizeof(name));
@@ -4529,7 +5038,7 @@ int main(void)
   hub_prefs_load(&prefs, PREFS_FILE);
   read_options();
   lang = prefs.language[0] ? hub_lang(prefs.language) : locale_lang();
-  for (i = 0; i < F_SPARE; i++) {
+  for (i = 0; i < FILTERS; i++) {
     if (strcmp(prefs.filter, filter_key[i]) == 0) {
       filter = i;
       filter_known = 1;
@@ -4571,8 +5080,14 @@ int main(void)
   times_log("WARP HUB %s, start", WARPHUB_VERSION);
   times_log("card: %s (warp %d, type %d, arm %d)", card.warp ? card.name : "no Warp card",
             card.warp, card.type, card.arm);
+  hub_mine_load(&mygames, MY_FILE);
   load_cached_catalog();
-  times_log("cached catalog read (%d games)", cat != NULL ? cat->ngames : 0);
+  if (cat == NULL && mygames.n > 0) {
+    /* no catalog yet (the first start without the network): the own games all the same */
+    HubCatalog *c = (HubCatalog *)hub_calloc(1, sizeof(HubCatalog));
+    if (c != NULL) take_catalog(c);
+  }
+  times_log("cached catalog read (%d games, %d own)", cat != NULL ? cat_base : 0, mygames.n);
   win_obj = make_window();
   if (win_obj == NULL) {
     say_error("window object not made");
@@ -4700,7 +5215,7 @@ int main(void)
             else if (code == 0x51) show_clock();                     /* F2: clock */
             else if (code == 0x46 && work.busy) hub_worker_break();  /* Del: Stop */
             else if (code == 0x44 || code == 0x43) run_game();       /* Return, Enter */
-            else if (code >= 0x01 && code <= 0x07) choose_filter(code - 0x01);   /* 1..7: group */
+            else if (code >= 0x01 && code <= 0x08) choose_filter(code - 0x01);   /* 1..8: group */
             else if (code == 0x23) toggle_favorite(selected);        /* F: favorite */
             else if ((code == 0x4E || code == 0x4F) && nview > 0) {
               /* right / left: the next / previous game shown, kept in view */
@@ -4737,12 +5252,17 @@ int main(void)
                 choose_filter((int)(result & WMHI_GADGETMASK) - GID_FILTER);
                 break;
               case GID_INSTALL:
-                if (cat != NULL && selected >= 0 && installed(&cat->games[selected]) != NULL)
+                if (filter == F_MINE)
+                  mine_add();
+                else if (cat != NULL && selected >= 0 && installed(&cat->games[selected]) != NULL)
                   start_uninstall();
                 else
                   start_install();
                 break;
-              case GID_UPDATE: start_install(); break;
+              case GID_UPDATE:
+                if (filter == F_MINE) mine_edit();
+                else start_install();
+                break;
               case GID_STOP: hub_worker_break(); break;
               case GID_SCROLL: {
                 ULONG t = 0;

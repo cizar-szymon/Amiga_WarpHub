@@ -22,10 +22,17 @@ programow Warp) i uruchomic ikone. Obok programu WARP HUB zapisuje swoje
 ustawienia (WarpHub.prefs) i pamiec podreczna (szuflada WarpHub-cache).
 
 OKNO
-- U gory przyciski grup (klawisze 1-7): Ulubione, Zainstalowane, Dostepne
+- U gory przyciski grup (klawisze 1-8): Ulubione, Zainstalowane, Dostepne
   (jeszcze nie zainstalowane), Programy, Tryb ARM (gry korzystajace
-  z procesora ARM kart Warp 1260X i 7060), PowerPC, Inne. WARP HUB pamieta
-  ostatnio wybrana grupe.
+  z procesora ARM kart Warp 1260X i 7060), PowerPC, Inne, Wlasne. WARP HUB
+  pamieta ostatnio wybrana grupe.
+- Wlasne: Twoje gry i programy spoza listy, widoczne tylko w tej grupie.
+  Przycisk Dodaj otwiera okno: nazwa, rodzaj (Gra albo Program), plik do
+  uruchomienia i kafelek (niekoniecznie). Edytuj zmienia wpis albo usuwa go
+  z listy (pliki na dysku zostaja). Uruchom startuje plik jak z ikony.
+  Kafelek przygotowujesz sam (np. na PC): PNG 224x140, najwyzej 256 kolorow;
+  inny rozmiar WARP HUB dopasuje. Bez wybranego kafelka bierze WarpHub.png
+  z szuflady programu. Lista jest w pliku WarpHub-mygames.txt obok WARP HUB.
 - Ulubione: prawy przycisk myszy na kafelku (albo klawisz F dla wybranej
   gry) dodaje gre do ulubionych - zolta gwiazdka w prawym dolnym rogu
   kafelka; drugie klikniecie ja zdejmuje.

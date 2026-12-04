@@ -1,11 +1,17 @@
 WARP HUB - Versionen
 ====================
 
-Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.26")
+Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.27")
 und in der Shell: Version SYS:WarpApps/WarpHub. Beschreibe, was
 passiert ist, mit der Versionsnummer:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.27 (04.12.2026, Beta)
+-----------------------
+- Die Gruppe Eigene (Taste 8): eigene Spiele und Programme ausserhalb der
+  Liste mit eigener Kachel - Hinzufuegen, Bearbeiten, Starten. Nur in
+  dieser Gruppe.
 
 0.26 (04.12.2026, Beta)
 -----------------------

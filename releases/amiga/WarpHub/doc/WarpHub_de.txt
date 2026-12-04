@@ -23,10 +23,18 @@ legt WARP HUB seine Einstellungen (WarpHub.prefs) und seinen Zwischenspeicher
 (Schublade WarpHub-cache) ab.
 
 DAS FENSTER
-- Oben die Gruppen (Tasten 1-7): Favoriten, Installiert, Verfuegbar (noch
+- Oben die Gruppen (Tasten 1-8): Favoriten, Installiert, Verfuegbar (noch
   nicht installiert), Programme, ARM-Modus (Spiele, die den ARM-Prozessor der
-  Warp 1260X und 7060 nutzen), PowerPC, Andere. WARP HUB merkt sich die
-  zuletzt gewaehlte Gruppe.
+  Warp 1260X und 7060 nutzen), PowerPC, Andere, Eigene. WARP HUB merkt sich
+  die zuletzt gewaehlte Gruppe.
+- Eigene: deine eigenen Spiele und Programme ausserhalb der Liste, nur in
+  dieser Gruppe. Hinzufuegen oeffnet ein Fenster: Name, Art (Spiel oder
+  Programm), die Startdatei und eine Kachel (optional). Bearbeiten aendert
+  einen Eintrag oder entfernt ihn aus der Liste (die Dateien bleiben). Starten
+  startet die Datei wie vom Symbol. Die Kachel machst du selbst (z. B. am PC):
+  PNG 224x140, hoechstens 256 Farben; eine andere Groesse passt WARP HUB an.
+  Ohne gewaehlte Kachel nimmt es WarpHub.png aus der Schublade des Programms.
+  Die Liste ist WarpHub-mygames.txt neben WARP HUB.
 - Favoriten: die rechte Maustaste auf einer Kachel (oder die Taste F fuer das
   gewaehlte Spiel) macht das Spiel zum Favoriten - ein gelber Stern unten
   rechts in der Kachel; ein zweiter Klick nimmt ihn weg.
