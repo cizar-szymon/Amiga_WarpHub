@@ -1,11 +1,22 @@
 WARP HUB - releases
 ===================
 
-Reporting bugs: the release number is in the screen title ("WARP HUB 0.28")
+Reporting bugs: the release number is in the screen title ("WARP HUB 0.29")
 and in the Shell: Version SYS:WarpApps/WarpHub. Describe what
 happened and give the release number:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.29 (05.12.2026, beta release)
+-------------------------------
+- The window Add / Edit: the button "Program for the PC..." downloads WARP
+  HUB Game Loader (Windows or Linux) from the private server and gives it to
+  the browser of the PC: open the address shown in the window. Needs the
+  padlock login.
+- After OK in the window Add / Edit WARP HUB is back at the list at once;
+  loading the tiles of My Games shows its progress in the window title.
+- A new default game tile: the whole picture with its frame, in the
+  proportions of the original.
 
 0.28 (05.12.2026, beta release)
 -------------------------------

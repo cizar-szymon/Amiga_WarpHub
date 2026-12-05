@@ -34,7 +34,7 @@ THE WINDOW
   WARP HUB fits another size. Without a chosen tile it takes WarpHub.png from
   the drawer of the program. The list is WarpHub-mygames.txt next to WARP HUB.
 - From the PC: while the window Add / Edit is open, it shows the address of the
-  Amiga and a 4-digit code. The PC program WARP HUB Game Loader (Windows) makes
+  Amiga and a 4-digit code. The PC program WARP HUB Game Loader (Windows, Linux) makes
   a tile and sends it to the Amiga, or a whole game drawer with its icon and the
   tile (into the games drawer; a program into the programs drawer); the fields
   of the window fill in by themselves. The PC program finds the Amiga in the home

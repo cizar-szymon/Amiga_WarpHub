@@ -11,7 +11,10 @@
 #include "hub_catalog.h"
 #include "hub_install.h"
 
-enum { HUB_JOB_NONE, HUB_JOB_REFRESH, HUB_JOB_INSTALL, HUB_JOB_PROBE, HUB_JOB_QUIT, HUB_JOB_TIME };
+/* HUB_JOB_PCPROG: WARP HUB Game Loader for the PC from the private source
+ * (key "win" / "linux") into <cache>/pc/, for the receiver (hub_recv) */
+enum { HUB_JOB_NONE, HUB_JOB_REFRESH, HUB_JOB_INSTALL, HUB_JOB_PROBE, HUB_JOB_QUIT, HUB_JOB_TIME,
+       HUB_JOB_PCPROG };
 
 /* the private source after a job */
 enum { HUB_PRIV_NONE, HUB_PRIV_OK, HUB_PRIV_BAD_PASSWORD, HUB_PRIV_BLOCKED,

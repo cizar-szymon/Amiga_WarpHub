@@ -188,54 +188,66 @@ def drop_old(www, keys, log):
 
 PC_SOURCES = ('game_loader.pyw', 'warphub_send.py')
 PC_EXE = 'WarpHubGameLoader.exe'
+# the builds of tools/build_game_loader.py: the file and its version file
+# (Windows keeps version.txt: what Game Loader 1.1 asks for)
+PC_BUILDS = ((PC_EXE, 'version.txt'), ('WarpHubGameLoader-linux.tar.gz', 'version-linux.txt'))
 
 
 def pc_program(tools, www, log, exe_dir=None):
-    """WARP HUB Game Loader (the PC program, one exe made by
-    tools/build_game_loader.py in build/pc) into www/pc/gameloader/ with
-    version.txt: VERSION <v> (GAME_LOADER_VERSION of game_loader.pyw), FILE
-    <name> <size> <sha256>, NOTE lines from tools/game_loader_notes.txt. The
-    program asks for version.txt (with the same key as WARP HUB) and updates
-    itself. An exe older than its sources is not sent (built again first).
-    Unchanged files are not written again (private_sync sends only changed ones)."""
+    """WARP HUB Game Loader (the PC program, made by tools/build_game_loader.py
+    in build/pc: the exe for Windows, a tar.gz for Linux) into
+    www/pc/gameloader/, each with its version file: VERSION <v>
+    (GAME_LOADER_VERSION of game_loader.pyw), FILE <name> <size> <sha256>, NOTE
+    lines from tools/game_loader_notes.txt. The program asks for its version
+    file (with the same key as WARP HUB) and updates itself; WARP HUB 0.29
+    takes the file from there for the browser of the PC. A build older than
+    its sources is not sent (built again first). Unchanged files are not
+    written again (private_sync sends only changed ones)."""
     src = os.path.join(tools, PC_SOURCES[0])
     exe_dir = exe_dir or os.path.join(os.path.dirname(tools), 'build', 'pc')
-    exe = os.path.join(exe_dir, PC_EXE)
-    if not os.path.exists(src) or not os.path.exists(exe):
-        log('WARP HUB Game Loader: no %s - python tools/build_game_loader.py' % PC_EXE)
-        return
-    newest = max(os.path.getmtime(os.path.join(tools, n)) for n in PC_SOURCES)
-    if os.path.getmtime(exe) < newest:
-        log('WARP HUB Game Loader: %s is older than its sources - build it again '
-            '(python tools/build_game_loader.py); not sent' % PC_EXE)
+    if not os.path.exists(src):
         return
     with open(src, encoding='utf-8') as f:
         m = re.search(r"^GAME_LOADER_VERSION = '([0-9.]+)'", f.read(), re.M)
     if m is None:
         log('game_loader.pyw: no GAME_LOADER_VERSION - not on the server')
         return
+    newest = max(os.path.getmtime(os.path.join(tools, n)) for n in PC_SOURCES)
+    builds = []
+    for name, vname in PC_BUILDS:
+        b = os.path.join(exe_dir, name)
+        if not os.path.exists(b):
+            log('WARP HUB Game Loader: no %s - python tools/build_game_loader.py' % name)
+        elif os.path.getmtime(b) < newest:
+            log('WARP HUB Game Loader: %s is older than its sources - build it again '
+                '(python tools/build_game_loader.py); not sent' % name)
+        else:
+            builds.append((name, vname, b))
+    if not builds:
+        return
     out = os.path.join(www, 'pc', 'gameloader')
     os.makedirs(out, exist_ok=True)
+    keep = {n for n, _ in PC_BUILDS} | {v for _, v in PC_BUILDS}
     for old in os.listdir(out):                 # the Python files of version 1.0
-        if old not in (PC_EXE, 'version.txt'):
+        if old not in keep:
             os.remove(os.path.join(out, old))
-    lines = ['VERSION %s' % m.group(1)]
-    for name, s in ((PC_EXE, exe),):
+    notes = []
+    nf = os.path.join(tools, 'game_loader_notes.txt')
+    if os.path.exists(nf):
+        with open(nf, encoding='utf-8') as f:
+            notes = ['NOTE ' + ln.rstrip('\n') for ln in f]
+    for name, vname, b in builds:
         d = os.path.join(out, name)
-        if not (os.path.exists(d) and sha_of_file(d) == sha_of_file(s)):
-            shutil.copyfile(s, d)
-        lines.append('FILE %s %d %s' % (name, os.path.getsize(s), sha_of_file(s)))
-    notes = os.path.join(tools, 'game_loader_notes.txt')
-    if os.path.exists(notes):
-        with open(notes, encoding='utf-8') as f:
-            lines += ['NOTE ' + ln.rstrip('\n') for ln in f]
-    text = '\n'.join(lines) + '\n'
-    v = os.path.join(out, 'version.txt')
-    old = open(v, encoding='utf-8').read() if os.path.exists(v) else None
-    if old != text:
-        with open(v, 'w', encoding='utf-8', newline='\n') as f:
-            f.write(text)
-    log('WARP HUB Game Loader %s: www/pc/gameloader' % m.group(1))
+        if not (os.path.exists(d) and sha_of_file(d) == sha_of_file(b)):
+            shutil.copyfile(b, d)
+        lines = ['VERSION %s' % m.group(1), 'FILE %s %d %s' % (name, os.path.getsize(b), sha_of_file(b))]
+        text = '\n'.join(lines + notes) + '\n'
+        v = os.path.join(out, vname)
+        old = open(v, encoding='utf-8').read() if os.path.exists(v) else None
+        if old != text:
+            with open(v, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(text)
+    log('WARP HUB Game Loader %s: www/pc/gameloader (%s)' % (m.group(1), ', '.join(n for n, _, _ in builds)))
 
 
 def main(argv=None):

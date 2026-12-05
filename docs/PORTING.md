@@ -1497,6 +1497,53 @@ the right message; to the game server - "Sent: report 29", shown on /warphub. Th
   two entries, a 320x200 PNG scaled to 224x140, the other without a tile; group 3 (Available) without them;
   closed with Esc. Not tested: the Add / Edit window and Run (need the mouse) - for the user.
 
+## 0.29: the PC program from the Amiga, Game Loader for Linux (5.12.2026, user's decision)
+
+- **The button "Program for the PC..."** in the window Add / Edit (decisions: the Amiga gives the file to
+  the PC; only with a key (RP4); macOS later):
+  - not logged in with the padlock: a message; the network process busy (refresh / install): a message;
+  - asks Windows | Linux | Cancel; the network process (`HUB_JOB_PCPROG`, `job_pcprog` in `hub_worker.c`)
+    reads `/pc/gameloader/version.txt` (Windows) or `version-linux.txt`, and downloads its FILE piece by
+    piece into `WarpHub-cache/pc/` (`.tmp`, SHA-256 checked, renamed); kept while the SHA-256 is the same;
+  - the window shows the progress, then "On the PC in the browser: http://<address>:6833/<code>";
+    files in the cache from an earlier window are served at once (`pc_known`).
+  - The window closed during the download: the job is stopped and waited for; signals of other jobs of
+    the network process seen by this window are given back to the main window.
+- **The receiver speaks HTTP on the same port** (`hub_recv.c`, a first line `GET `):
+  `/<code>/` a page (PL/EN/DE) with the links, `/<code>/<file>` the file in 64 KB blocks
+  (`Content-Disposition: attachment`), progress in the window; a wrong code of 4 digits counts as a
+  wrong code (3 -> off), other paths (favicon.ico) a plain 404. The first line must come within 5 s
+  (spare connections of browsers send nothing), then 60 s; backlog 4.
+- **Game Loader 1.2** (`tools/game_loader.pyw`): Linux - fonts League Spartan Black, Liberation Sans Bold,
+  DejaVu Sans Bold packed in (Windows fonts may not be given away), settings in `~/.config/WarpHub`
+  (mode 600, no DPAPI there), `version-linux.txt`, the update unpacks the tar.gz; Ctrl+V needs
+  `xclip` / `wl-paste`.
+  - `tools/build_game_loader.py [--windows] [--linux]`: Linux in Docker `python:3.12-bullseye`
+    (glibc 2.31: Ubuntu 20.04 / Debian 11 and newer), the same PyInstaller / Pillow as on the PC,
+    `--hidden-import PIL._tkinter_finder` (without it the window fails at the first image),
+    `WarpHubGameLoader-linux.tar.gz` (31 MB, the program with mode 755). A running exe is renamed
+    to `.old` before the build.
+  - `make_private.PC_BUILDS`: each build with its version file; Windows keeps `version.txt` (what 1.1
+    asks for), so Windows never downloads the Linux file.
+- **Tests:** 53 OK; the Linux build started in a clean `ubuntu:20.04` with Xvfb (window shown, fonts).
+  Game Loader 1.2 on RP4 (SHA-256 the same on the PC and on RP4, the catalog of games unchanged).
+  **Amiga 1** (`RAM:WarpHub-test/WarpHub` 0.29, logged in): the user pressed "Program for the PC..." -
+  Windows, the exe came into `WarpHub-cache/pc/` (19 861 097 B), the browser of the PC downloaded it
+  from the Amiga: SHA-256 `ab12daf5...` the same as on RP4.
+  Not tested: Linux through the Amiga, a wrong code in the address, the window closed during the download.
+- **OK in Add / Edit did not answer for a while** (user's report): `mine_changed` set `need_data_dirty`,
+  so `check_need_data` read the file lists (`files-<key>.txt`) of every installed full game - own games
+  never need data (they come after `cat_base`), so it stays now. Loading the own tiles shows
+  "Saving My Games: tile N of M (name)" in the title, with the busy pointer. Amiga 1: answers at once
+  (the user).
+- **Tiles cut at the sides** (user's report): AI pictures are 16:9, the tile 1.6:1, Game Loader always cut
+  the middle. Game Loader 1.3: "Whole picture (no cutting)", on by default (`whole()`): within 3% of
+  1.6:1 stretched, else fitted on a blurred darker copy; zoom or dragging switch to the cut as before.
+  The default game tile was squeezed / cut: made again by `tools/make_default_tile.py` from
+  `private/Gra_kafelek.jpeg` - the window frame whole (title bar ends and side borders unscaled), the
+  inside in its own proportions, the gap above / below its reflected edge (the user: no bars, as the
+  program tile). The program tile (1.61:1) is the whole picture.
+
 ## 0.28: tiles and games from the PC - WARP HUB Game Loader (5.12.2026, user's decision)
 
 - **The PC program** `tools/game_loader.pyw` (WARP HUB Game Loader, Python + Pillow, Tk window):

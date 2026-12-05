@@ -378,6 +378,122 @@ static void job_probe(HubWork *w)
   }
 }
 
+/* --- the PC program (WARP HUB Game Loader) for the PC, from the private source - */
+
+typedef struct FileSink {
+  BPTR fh;
+  HubSha *sha;
+  HubWork *w;
+} FileSink;
+
+static int file_sink(void *user, const UBYTE *data, LONG len)
+{
+  FileSink *f = (FileSink *)user;
+  if (Write(f->fh, (APTR)data, len) != len) return 0;
+  hub_sha_add(f->sha, data, len);
+  f->w->done += len;
+  if (f->w->done - last_signal_done >= 262144UL) {
+    last_signal_done = f->w->done;
+    tell_window();
+  }
+  return !hub_break;
+}
+
+/* w->key "win" / "linux": version(-linux).txt of /pc/gameloader/ -> the file
+ * in <cache>/pc/ (kept while its SHA-256 is the same); w->file its path,
+ * w->msg the version */
+static void job_pcprog(HubWork *w)
+{
+  HubConn *c;
+  char *text, *line, *next, vname[48], path[200], name[300], fname[64] = "", sha[65] = "", hex[65];
+  char version[24] = "", tmp[310];
+  ULONG size = 0;
+  int status;
+  FileSink f;
+  if (!sums_loaded) {
+    snprintf(name, sizeof(name), "%s/sums.txt", w->cache);
+    hub_stamps_load(&sums, name);
+    sums_loaded = 1;
+  }
+  c = priv_conn(w, 1);
+  if (c == NULL) {
+    snprintf(w->msg, sizeof(w->msg), "No memory.");
+    return;
+  }
+  snprintf(vname, sizeof(vname), "version%s.txt", strcmp(w->key, "linux") == 0 ? "-linux" : "");
+  snprintf(path, sizeof(path), "/pc/gameloader/%s", vname);
+  text = get_private(w, c, path, 65536, NULL);
+  if (text == NULL) {
+    snprintf(w->msg, sizeof(w->msg), "%s", w->priv_msg);
+    hub_conn_free(c);
+    return;
+  }
+  for (line = text; line != NULL && *line; line = next) {
+    next = strchr(line, '\n');
+    if (next != NULL) *next++ = 0;
+    if (strncmp(line, "VERSION ", 8) == 0) {
+      sscanf(line + 8, "%23s", version);
+    } else if (strncmp(line, "FILE ", 5) == 0 && !fname[0]) {
+      if (sscanf(line + 5, "%63s %lu %64s", fname, &size, sha) != 3) fname[0] = 0;
+    }
+  }
+  hub_free(text);
+  if (!fname[0] || strchr(fname, '/') != NULL || strchr(fname, ':') != NULL || strlen(sha) != 64) {
+    snprintf(w->msg, sizeof(w->msg), "No program in %s.", path);
+    hub_conn_free(c);
+    return;
+  }
+  snprintf(name, sizeof(name), "%s/pc/%s", w->cache, fname);
+  snprintf(w->file, sizeof(w->file), "%s", name);
+  snprintf(w->msg, sizeof(w->msg), "%s", version);
+  if (cached(name, size, sha)) {
+    w->ok = 1;
+    hub_conn_free(c);
+    return;
+  }
+  /* to <file>.tmp, piece by piece (about 20 MB), checked, then renamed */
+  snprintf(tmp, sizeof(tmp), "%s.tmp", name);
+  hub_make_dirs_for(name);
+  f.fh = Open((CONST_STRPTR)tmp, MODE_NEWFILE);
+  f.sha = hub_sha_new();
+  f.w = w;
+  w->total = size;
+  w->done = 0;
+  last_signal_done = 0;
+  if (f.fh == 0 || f.sha == NULL) {
+    if (f.fh != 0) Close(f.fh);
+    if (f.sha != NULL) hub_sha_end(f.sha, hex);
+    snprintf(w->msg, sizeof(w->msg), "Cannot write %s.", tmp);
+    hub_conn_free(c);
+    return;
+  }
+  snprintf(path, sizeof(path), "/pc/gameloader/%s", fname);
+  {
+    char p[300];
+    hub_url_path(p, sizeof(p), path);
+    status = hub_get(c, p, file_sink, &f, NULL, 0, err, sizeof(err));
+  }
+  Close(f.fh);
+  hub_sha_end(f.sha, hex);
+  hub_conn_free(c);
+  if (status != 200 || w->done != size || strcmp(hex, sha) != 0) {
+    DeleteFile((CONST_STRPTR)tmp);
+    if (status == 200) snprintf(w->msg, sizeof(w->msg), "Wrong SHA-256: %s", path);
+    else if (status > 0) snprintf(w->msg, sizeof(w->msg), "HTTP %d: %s", status, path);
+    else snprintf(w->msg, sizeof(w->msg), "%s", err);
+    return;
+  }
+  DeleteFile((CONST_STRPTR)name);
+  if (!Rename((CONST_STRPTR)tmp, (CONST_STRPTR)name)) {
+    snprintf(w->msg, sizeof(w->msg), "Cannot write %s.", name);
+    return;
+  }
+  hub_stamps_set(&sums, name, sha);
+  snprintf(tmp, sizeof(tmp), "%s/sums.txt", w->cache);
+  hub_stamps_save(&sums, tmp);
+  w->ok = 1;
+}
+
 static void job_refresh(HubWork *w)
 {
   char *text, *copy, base[300], src[700], name[300], pname[300], *ptext = NULL;
@@ -744,6 +860,8 @@ static void net_main(void)
       job_install(w);
     } else if (w->job == HUB_JOB_PROBE) {
       job_probe(w);
+    } else if (w->job == HUB_JOB_PCPROG) {
+      job_pcprog(w);
     }
     if (hub_break && !w->ok) snprintf(w->msg, sizeof(w->msg), "Stopped.");
     if (hub_conn_cipher(NULL)[0]) {

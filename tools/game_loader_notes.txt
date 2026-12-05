@@ -1,3 +1,7 @@
+- 1.3: Caly obrazek (bez przycinania) - domyslnie obrazek AI miesci sie w kafelku caly; Powiekszenie
+  albo przesuniecie podgladu wlacza przycinanie jak dotad.
+- 1.2: wersja na Linux (WarpHubGameLoader-linux.tar.gz); program mozna pobrac z Amigi: WARP HUB 0.29,
+  Wlasne - Dodaj - Program na PC, potem w przegladarce adres pokazany w oknie.
 - 1.1: jeden plik WarpHubGameLoader.exe (bez instalowania Pythona); dwa osobne panele: Generator kafelka
   i Wysylanie do Amigi; przyciski Dodaj kafelek (wygenerowany albo gotowy z komputera), Dodaj katalog
   z gra, Wyslij, Przerwij.

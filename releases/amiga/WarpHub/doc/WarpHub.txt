@@ -34,7 +34,7 @@ OKNO
   inny rozmiar WARP HUB dopasuje. Bez wybranego kafelka bierze WarpHub.png
   z szuflady programu. Lista jest w pliku WarpHub-mygames.txt obok WARP HUB.
 - Z PC: gdy okno Dodaj / Edytuj jest otwarte, WARP HUB pokazuje w nim adres
-  Amigi i 4-cyfrowy kod. Program na PC WARP HUB Game Loader (Windows) robi
+  Amigi i 4-cyfrowy kod. Program na PC WARP HUB Game Loader (Windows, Linux) robi
   kafelek i wysyla go na Amige albo cala szuflade gry z ikona i kafelkiem
   (do Katalogu gier, a program do Katalogu programow); pola okna wypelniaja
   sie same. Program na PC sam znajduje Amige w sieci domowej albo wpisuje sie

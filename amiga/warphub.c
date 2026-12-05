@@ -88,7 +88,7 @@
 
 extern struct WBStartup *_WBenchMsg;
 
-#define WARPHUB_VERSION "0.28"   /* tools/make_release.py reads it */
+#define WARPHUB_VERSION "0.29"   /* tools/make_release.py reads it */
 const char version_tag[] = "$VER: WarpHub " WARPHUB_VERSION " (19.11.2026)";
 static int single_take(void);          /* one WARP HUB in the system (near main) */
 static void single_release(void);
@@ -148,6 +148,8 @@ enum {
   T_RES_FAIL,
   T_MY_ADD, T_MY_EDIT, T_MY_WIN_ADD, T_MY_WIN_EDIT, T_MY_NAME, T_MY_KIND, T_MY_GAME, T_MY_SOFT, T_MY_PROG, T_MY_TILE, T_MY_CHOOSE, T_MY_REMOVE, T_MY_ASK_REMOVE, T_MY_NO_PROG, T_MY_FULL, T_MY_TILE_DEF, T_MY_HINT, T_MY_SAVE_FAIL, T_MY_TILE_LBL,
   T_RX_WAIT, T_RX_ADDR, T_RX_STACK, T_RX_PORT, T_RX_BLOCKED, T_RX_BUSY, T_RX_TILE, T_RX_GAME, T_RX_NODIR, T_RX_BROKEN, T_RX_WRITE,
+  T_PC_BTN, T_PC_ASK, T_PC_BTNS, T_PC_LOGIN, T_PC_BUSY, T_PC_GETTING, T_PC_READY, T_PC_FAIL, T_PC_SERVING,
+  T_PC_SERVED, T_MY_SAVING,
   T_COUNT
 };
 
@@ -286,7 +288,21 @@ static const char *const texts[3][T_COUNT] = {
     "The game from the PC is here: %s. Press OK.",
     "Set the games drawer in WARP HUB first - the game has nowhere to go.",
     "The PC stopped in the middle - the game is not complete.",
-    "Cannot write on the disk (full or protected)."
+    "Cannot write on the disk (full or protected).",
+    "Program for the PC...",
+    "WARP HUB Game Loader - the program for the PC that makes tiles and sends games here.\n\n"
+    "WARP HUB downloads it from the private server (about 20 MB);\n"
+    "then open in the browser of the PC the address shown in this window.\n\n"
+    "For which system? (macOS: later)",
+    "Windows|Linux|Cancel",
+    "The program for the PC is on the private server:\nlog in with the padlock first (Refresh).",
+    "WARP HUB is busy (refresh / install) - try again in a moment.",
+    "Downloading the program for the PC: %lu%%",
+    "On the PC in the browser: http://%s:6833/%s",
+    "The program for the PC was not downloaded: %s",
+    "The PC is downloading %s: %lu%%",
+    "The program is on the PC. In it: address %s, code %s.",
+    "Saving My Games: tile %d of %d (%s)"
   },
   { /* pl */
     "Odswiez", "Zainstaluj", "Aktualizuj", "Sprawdz pliki", "Przerwij", "Zainstalowana %s",
@@ -422,7 +438,21 @@ static const char *const texts[3][T_COUNT] = {
     "Gra z PC juz jest: %s. Nacisnij OK.",
     "Najpierw ustaw Katalog gier w WARP HUB - gra nie ma dokad trafic.",
     "PC przerwal w polowie - gra nie jest kompletna.",
-    "Nie mozna zapisac na dysku (pelny albo zabezpieczony)."
+    "Nie mozna zapisac na dysku (pelny albo zabezpieczony).",
+    "Program na PC...",
+    "WARP HUB Game Loader - program na PC, ktory robi kafelki i wysyla tu gry.\n\n"
+    "WARP HUB pobierze go z serwera prywatnego (ok. 20 MB);\n"
+    "potem otworz na PC w przegladarce adres pokazany w tym oknie.\n\n"
+    "Dla jakiego systemu? (macOS: pozniej)",
+    "Windows|Linux|Anuluj",
+    "Program na PC jest na serwerze prywatnym:\nnajpierw zaloguj sie klodka (Odswiez).",
+    "WARP HUB jest zajety (odswiezanie / instalacja) - sprobuj za chwile.",
+    "Pobieram program na PC: %lu%%",
+    "Na PC w przegladarce: http://%s:6833/%s",
+    "Nie pobrano programu na PC: %s",
+    "PC pobiera %s: %lu%%",
+    "Program jest na PC. Wpisz w nim: adres %s, kod %s.",
+    "Zapisuje Wlasne: kafelek %d z %d (%s)"
   },
   { /* de */
     "Aktualisieren", "Installieren", "Update", "Dateien pr\xfc" "fen", "Abbrechen",
@@ -561,7 +591,21 @@ static const char *const texts[3][T_COUNT] = {
     "Das Spiel vom PC ist da: %s. OK dr\xfc" "cken.",
     "Zuerst die Spiele-Schublade in WARP HUB setzen - das Spiel hat kein Ziel.",
     "Der PC hat mittendrin aufgeh\xf6" "rt - das Spiel ist nicht vollst\xe4" "ndig.",
-    "Kann nicht auf die Platte schreiben (voll oder gesch\xfc" "tzt)."
+    "Kann nicht auf die Platte schreiben (voll oder gesch\xfc" "tzt).",
+    "Programm f\xfc" "r den PC...",
+    "WARP HUB Game Loader - das Programm f\xfc" "r den PC, das Kacheln macht und Spiele hierher schickt.\n\n"
+    "WARP HUB l\xe4" "dt es vom privaten Server (ca. 20 MB);\n"
+    "dann im Browser des PCs die Adresse aus diesem Fenster \xf6" "ffnen.\n\n"
+    "F\xfc" "r welches System? (macOS: sp\xe4" "ter)",
+    "Windows|Linux|Abbrechen",
+    "Das Programm f\xfc" "r den PC liegt auf dem privaten Server:\nzuerst mit dem Schloss anmelden (Aktualisieren).",
+    "WARP HUB ist besch\xe4" "ftigt (Aktualisieren / Installieren) - gleich nochmal versuchen.",
+    "Lade das Programm f\xfc" "r den PC: %lu%%",
+    "Am PC im Browser: http://%s:6833/%s",
+    "Das Programm f\xfc" "r den PC wurde nicht geladen: %s",
+    "Der PC l\xe4" "dt %s: %lu%%",
+    "Das Programm ist auf dem PC. Dort eintragen: Adresse %s, Code %s.",
+    "Speichere Eigene: Kachel %d von %d (%s)"
   }
 };
 
@@ -1730,6 +1774,7 @@ static void mine_changed(int sel)
 {
   int i;
   Tile *t;
+  static char old_status[sizeof(status_text)];
   if (cat == NULL) {
     HubCatalog *c = (HubCatalog *)hub_calloc(1, sizeof(HubCatalog));
     if (c == NULL) return;
@@ -1744,8 +1789,22 @@ static void mine_changed(int sel)
     if (t != NULL && tiles != NULL) memcpy(t, tiles, cat_base * sizeof(Tile));
     hub_free(tiles);
     tiles = t;
-    for (i = cat_base; tiles != NULL && scr != NULL && i < cat->ngames; i++) mine_tile(&tiles[i], i - cat_base);
-    need_data_dirty = 1;
+    /* the tiles through datatypes (a large own picture is scaled - seconds on
+     * a 68060): which one, in the title, so it does not look hung */
+    if (win_obj != NULL) SetAttrs(win_obj, WA_BusyPointer, TRUE, TAG_DONE);
+    snprintf(old_status, sizeof(old_status), "%s", status_text);
+    for (i = cat_base; tiles != NULL && scr != NULL && i < cat->ngames; i++) {
+      char a[200];
+      snprintf(a, sizeof(a), TX(T_MY_SAVING), i - cat_base + 1, cat->ngames - cat_base,
+               mygames.e[i - cat_base].name);
+      set_status(a);
+      mine_tile(&tiles[i], i - cat_base);
+    }
+    set_status(old_status);
+    if (win_obj != NULL) SetAttrs(win_obj, WA_BusyPointer, FALSE, TAG_DONE);
+    /* need_data stays: it is about the games of the catalog only (own games
+     * come after cat_base and are never "needs data"); working it out again
+     * reads the file lists of every installed full game */
   }
   selected = sel >= 0 && cat_base + sel < cat->ngames ? cat_base + sel : -1;
   build_view();
@@ -2406,10 +2465,31 @@ static void rx_text(void)
   }
 }
 
+/* the program for the PC already in the cache (from an earlier window): served
+ * at once. The newest version is fetched again only with the button. */
+static void pc_known(HubRecv *r)
+{
+  static const char *const names[2] = {"WarpHubGameLoader.exe", "WarpHubGameLoader-linux.tar.gz"};
+  int i;
+  for (i = 0; i < 2; i++) {
+    BPTR l;
+    snprintf(r->pc_file[i], sizeof(r->pc_file[0]), "%s/pc/%s", CACHE_DIR, names[i]);
+    l = Lock((CONST_STRPTR)r->pc_file[i], ACCESS_READ);
+    if (l != 0) {
+      UnLock(l);
+      snprintf(r->pc_name[i], sizeof(r->pc_name[0]), "%s", names[i]);
+    } else {
+      r->pc_file[i][0] = 0;
+    }
+  }
+}
+
 /* the window Add / Edit: 0 cancel, 1 OK (e filled in), 2 remove from the list */
 static int mine_window(HubMine *e, int edit)
 {
-  Object *gw, *lay, *s_name, *c_kind, *s_run, *s_tile, *l_rx;
+  Object *gw, *lay, *s_name, *c_kind, *s_run, *s_tile, *l_rx, *b_pc;
+  ULONG wmask = work_signal >= 0 ? 1UL << work_signal : 0;
+  int pc_job = 0, pc_sys = 0, seen_served = 0, other_news = 0;
   struct Window *w2 = NULL;
   struct List kinds;
   struct Node *n;
@@ -2426,6 +2506,8 @@ static int mine_window(HubMine *e, int edit)
   snprintf(recv.gamesdir, sizeof(recv.gamesdir), "%s", prefs.gamesdir);
   snprintf(recv.appsdir, sizeof(recv.appsdir), "%s", prefs.appsdir);
   snprintf(recv.version, sizeof(recv.version), "%s", WARPHUB_VERSION);
+  recv.lang = lang == HUB_PL ? 1 : lang == HUB_DE ? 2 : 0;
+  pc_known(&recv);
   rx_sig = AllocSignal(-1);
   if (rx_sig >= 0) {
     rx_mask = 1UL << rx_sig;
@@ -2487,10 +2569,15 @@ static int mine_window(HubMine *e, int edit)
           CHILD_WeightedWidth, 0,
         TAG_END),
         CHILD_Label, (ULONG)NewObject(LABEL_GetClass(), NULL, LABEL_Text, (ULONG)TX(T_MY_TILE), TAG_END),
-        LAYOUT_AddChild, (ULONG)(l_rx = NewObject(BUTTON_GetClass(), NULL,
-          GA_ID, 20, GA_ReadOnly, TRUE, GA_Text, (ULONG)rx_line,
-          BUTTON_Justification, BCJ_LEFT, BUTTON_BevelStyle, BVS_NONE,
-        TAG_END)),
+        LAYOUT_AddChild, (ULONG)NewObject(LAYOUT_GetClass(), NULL, LAYOUT_Orientation, LAYOUT_ORIENT_HORIZ,
+          LAYOUT_AddChild, (ULONG)(l_rx = NewObject(BUTTON_GetClass(), NULL,
+            GA_ID, 20, GA_ReadOnly, TRUE, GA_Text, (ULONG)rx_line,
+            BUTTON_Justification, BCJ_LEFT, BUTTON_BevelStyle, BVS_NONE,
+          TAG_END)),
+          LAYOUT_AddChild, (ULONG)(b_pc = NewObject(BUTTON_GetClass(), NULL,
+            GA_ID, 21, GA_RelVerify, TRUE, GA_Text, (ULONG)TX(T_PC_BTN), TAG_END)),
+          CHILD_WeightedWidth, 0,
+        TAG_END),
         CHILD_WeightedHeight, 0,
         LAYOUT_AddChild, (ULONG)(NewObject(LAYOUT_GetClass(), NULL,
           LAYOUT_Orientation, LAYOUT_ORIENT_HORIZ, LAYOUT_EvenSize, TRUE,
@@ -2513,14 +2600,42 @@ static int mine_window(HubMine *e, int edit)
     ActivateLayoutGadget((struct Gadget *)lay, w2, NULL, (ULONG)s_name);
   }
   while (w2 != NULL && done < 0) {
-    ULONG s = Wait(sig | rx_mask | SIGBREAKF_CTRL_C);
+    ULONG s = Wait(sig | rx_mask | wmask | SIGBREAKF_CTRL_C);
     if (s & SIGBREAKF_CTRL_C) {
       SetSignal(SIGBREAKF_CTRL_C, SIGBREAKF_CTRL_C);
       done = 0;
     }
+    if ((s & wmask) && !pc_job) other_news = 1;   /* for the main window (a refresh) */
+    if ((s & wmask) && pc_job) {
+      /* the program for the PC from the private source */
+      if (work.busy) {
+        snprintf(rx_line, sizeof(rx_line), TX(T_PC_GETTING),
+                 (unsigned long)(work.total ? ((work.done >> 8) * 100UL) / ((work.total >> 8) + 1) : 0));
+      } else if (work.finished == HUB_JOB_PCPROG) {
+        work.finished = 0;
+        pc_job = 0;
+        if (work.ok) {
+          snprintf(recv.pc_file[pc_sys], sizeof(recv.pc_file[0]), "%s", work.file);
+          snprintf(recv.pc_name[pc_sys], sizeof(recv.pc_name[0]), "%s", FilePart((STRPTR)work.file));
+          snprintf(rx_line, sizeof(rx_line), TX(T_PC_READY), recv.address[0] ? recv.address : "?", recv.code);
+        } else {
+          snprintf(rx_line, sizeof(rx_line), TX(T_PC_FAIL), work.msg);
+        }
+        SetGadgetAttrs((struct Gadget *)b_pc, w2, NULL, GA_Disabled, FALSE, TAG_DONE);
+      }
+      SetGadgetAttrs((struct Gadget *)l_rx, w2, NULL, GA_Text, (ULONG)rx_line, TAG_DONE);
+    }
     if (s & rx_mask) {
       /* news from the PC: the line, and the fields filled in */
       rx_text();
+      if (recv.serving) {
+        snprintf(rx_line, sizeof(rx_line), TX(T_PC_SERVING), recv.pc_name[recv.serve_index],
+                 (unsigned long)(recv.serve_total ? ((recv.serve_done >> 8) * 100UL) /
+                                                    ((recv.serve_total >> 8) + 1) : 0));
+      } else if (recv.served_new != seen_served) {
+        seen_served = recv.served_new;
+        snprintf(rx_line, sizeof(rx_line), TX(T_PC_SERVED), recv.address[0] ? recv.address : "?", recv.code);
+      }
       if (recv.tile_new != seen_tile) {
         seen_tile = recv.tile_new;
         SetGadgetAttrs((struct Gadget *)s_tile, w2, NULL, STRINGA_TextVal, (ULONG)recv.tile, TAG_DONE);
@@ -2587,11 +2702,42 @@ static int mine_window(HubMine *e, int edit)
               break;
             }
             case 12: done = 0; break;
+            case 21: {                          /* the program for the PC */
+              int k;
+              private_to_work(0);
+              if (work.priv_host[0] == 0) {
+                ask(TX(T_PC_LOGIN), TX(T_OK));
+                break;
+              }
+              if (work.busy) {
+                ask(TX(T_PC_BUSY), TX(T_OK));
+                break;
+              }
+              k = ask(TX(T_PC_ASK), TX(T_PC_BTNS));
+              if (k != 1 && k != 2) break;
+              pc_sys = k - 1;
+              snprintf(work.key, sizeof(work.key), "%s", pc_sys ? "linux" : "win");
+              work.job = HUB_JOB_PCPROG;
+              pc_job = 1;
+              SetGadgetAttrs((struct Gadget *)b_pc, w2, NULL, GA_Disabled, TRUE, TAG_DONE);
+              snprintf(rx_line, sizeof(rx_line), TX(T_PC_GETTING), 0UL);
+              SetGadgetAttrs((struct Gadget *)l_rx, w2, NULL, GA_Text, (ULONG)rx_line, TAG_DONE);
+              hub_worker_go(&work);
+              break;
+            }
           }
           break;
       }
     }
   }
+  if (pc_job) {
+    /* closed while downloading: stop it and wait, the main window must not
+     * get the end of this job */
+    hub_worker_break();
+    while (work.busy) Wait(wmask);
+    work.finished = 0;
+  }
+  if (other_news) SetSignal(wmask, wmask);
   if (done == 1) {
     v = 0;
     GetAttr(STRINGA_TextVal, s_run, &v);

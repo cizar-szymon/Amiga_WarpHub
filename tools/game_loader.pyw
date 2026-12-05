@@ -2,6 +2,7 @@
 of WARP HUB, and sending a tile or a whole game to the Amiga.
 
     WarpHubGameLoader.exe          (one file, made by tools/build_game_loader.py)
+    ./WarpHubGameLoader            (Linux: the same, from WarpHubGameLoader-linux.tar.gz)
     pythonw game_loader.pyw        (the same from the sources)
 
 1. Type the title, choose Game or Program.
@@ -19,17 +20,20 @@ of WARP HUB, and sending a tile or a whole game to the Amiga.
    padlock of WARP HUB; settings in "Server RP4...".
 
 Needs Python 3 with Pillow (pip install pillow). Settings in
-%APPDATA%\\WarpHub\\game_loader.ini (the key encrypted by Windows, DPAPI).
+%APPDATA%\\WarpHub\\game_loader.ini (the key encrypted by Windows, DPAPI); on
+Linux ~/.config/WarpHub/game_loader.ini (readable only by the user).
 """
 import base64
 import configparser
 import ctypes
 import ctypes.wintypes
 import hashlib
+import io
 import http.client
 import os
 import ssl
 import subprocess
+import tarfile
 import sys
 import tempfile
 import threading
@@ -37,17 +41,23 @@ import tkinter as tk
 import webbrowser
 from tkinter import filedialog, messagebox, ttk
 
-from PIL import Image, ImageDraw, ImageFont, ImageGrab, ImageTk
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageGrab, ImageTk
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import warphub_send as ws  # noqa: E402
 
-GAME_LOADER_VERSION = '1.1'
+GAME_LOADER_VERSION = '1.3'
 W, H = 224, 140                  # the tile
 K = 4                            # composed 4x larger, then scaled down (smooth letters)
 PREVIEW = 2                      # preview 448x280
-FONTS = [('Impact', 'impact.ttf'), ('Arial Bold', 'arialbd.ttf'),
-         ('Segoe UI Bold', 'segoeuib.ttf'), ('Bahnschrift', 'bahnschrift.ttf')]
+WINDOWS = os.name == 'nt'
+if WINDOWS:
+    FONTS = [('Impact', 'impact.ttf'), ('Arial Bold', 'arialbd.ttf'),
+             ('Segoe UI Bold', 'segoeuib.ttf'), ('Bahnschrift', 'bahnschrift.ttf')]
+else:
+    # free fonts, packed into the Linux build (fonts/, with their licences)
+    FONTS = [('League Spartan Black', 'LeagueSpartan-Black.otf'), ('Liberation Sans Bold', 'LiberationSans-Bold.ttf'),
+             ('DejaVu Sans Bold', 'DejaVuSans-Bold.ttf')]
 SIZES = {'large': 1.0, 'medium': 0.85, 'small': 0.7}
 STYLES = {                       # top and bottom colour of the letters (as the default tiles)
     'game': ((255, 236, 64), (232, 40, 24)),
@@ -59,6 +69,7 @@ TEXTS = {
            'soft': 'Program', 'gen': 'Open AI generator', 'prompt': 'Kopiuj AI prompt',
            'paste': 'Wczytaj obrazek AI (Ctrl+V)',
            'open': 'Otworz obrazek...', 'clear': 'Bez obrazka', 'zoom': 'Powiekszenie',
+           'whole': 'Caly obrazek (bez przycinania)',
            'font': 'Czcionka', 'size': 'Rozmiar napisu', 'large': 'duzy', 'medium': 'sredni', 'small': 'maly',
            'pos': 'Napis', 'top': 'u gory', 'mid': 'na srodku',
            'bottom': 'na dole', 'none': 'bez napisu', 'colour': 'Kolor', 'white': 'Bialy',
@@ -101,6 +112,7 @@ TEXTS = {
            'soft': 'Program', 'gen': 'Open AI generator', 'prompt': 'Copy AI prompt',
            'paste': 'Load AI picture (Ctrl+V)',
            'open': 'Open picture...', 'clear': 'No picture', 'zoom': 'Zoom',
+           'whole': 'Whole picture (no cutting)',
            'font': 'Font', 'size': 'Title size', 'large': 'large', 'medium': 'medium', 'small': 'small',
            'pos': 'Title', 'top': 'top', 'mid': 'middle',
            'bottom': 'bottom', 'none': 'no title', 'colour': 'Colour', 'white': 'White',
@@ -145,8 +157,16 @@ T = TEXTS[LANG]
 # the drawer of the program: of the exe (PyInstaller, one file) or of this source
 FROZEN = getattr(sys, 'frozen', False)
 HERE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
-EXE = 'WarpHubGameLoader.exe'
-INI = os.path.join(os.environ.get('APPDATA', HERE), 'WarpHub', 'game_loader.ini')
+# the program file, and its version file on the private server (make_private.PC_BUILDS)
+EXE = 'WarpHubGameLoader.exe' if WINDOWS else 'WarpHubGameLoader'
+VERSION_FILE = 'version.txt' if WINDOWS else 'version-linux.txt'
+if WINDOWS:
+    INI = os.path.join(os.environ.get('APPDATA', HERE), 'WarpHub', 'game_loader.ini')
+else:
+    INI = os.path.join(os.environ.get('XDG_CONFIG_HOME', os.path.expanduser('~/.config')),
+                       'WarpHub', 'game_loader.ini')
+FONT_DIRS = [os.path.join(getattr(sys, '_MEIPASS', HERE), 'fonts'), os.path.join(HERE, 'fonts'),
+             os.path.join(os.environ.get('WINDIR', r'C:\Windows'), 'Fonts')]
 
 
 # --- the tile -------------------------------------------------------------------
@@ -154,9 +174,14 @@ INI = os.path.join(os.environ.get('APPDATA', HERE), 'WarpHub', 'game_loader.ini'
 def font_path(name):
     for label, f in FONTS:
         if label == name:
-            p = os.path.join(os.environ.get('WINDIR', r'C:\Windows'), 'Fonts', f)
-            if os.path.exists(p):
-                return p
+            for d in FONT_DIRS:
+                p = os.path.join(d, f)
+                if os.path.exists(p):
+                    return p
+            for d in ('/usr/share/fonts', '/usr/local/share/fonts', os.path.expanduser('~/.local/share/fonts')):
+                for root, _, files in os.walk(d):
+                    if f in files:
+                        return os.path.join(root, f)
     return None
 
 
@@ -222,6 +247,25 @@ def cut(src, zoom, ox, oy):
     return src.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W * K, H * K), Image.LANCZOS)
 
 
+STRETCH = 0.03                   # the whole picture: up to 3% off 1.6:1 is stretched (more changes the look)
+
+
+def whole(src):
+    """The whole picture in the tile, nothing cut off: a picture close to 1.6:1
+    (1.6:1 within 3%) is stretched a little; another one (AI pictures are often 16:9) is fitted
+    in, on a blurred, darker copy of itself."""
+    sw, sh = src.size
+    src = src.convert('RGB')
+    if abs((sw / sh) / (W / H) - 1) <= STRETCH:
+        return src.resize((W * K, H * K), Image.LANCZOS)
+    bg = cut(src, 1.0, 0, 0).filter(ImageFilter.GaussianBlur(6 * K))
+    bg = ImageEnhance.Brightness(bg).enhance(0.45)
+    f = min(W * K / sw, H * K / sh)
+    fg = src.resize((max(1, int(sw * f)), max(1, int(sh * f))), Image.LANCZOS)
+    bg.paste(fg, ((W * K - fg.width) // 2, (H * K - fg.height) // 2))
+    return bg
+
+
 def fit_title(draw, text, fpath, maxw, maxh):
     """The largest font (and the lines) for which text fits in maxw x maxh."""
     words = text.split()
@@ -284,8 +328,12 @@ def draw_title(im, text, fpath, pos, style, scale=1.0):
     return im
 
 
-def make_tile(src, zoom, ox, oy, text, fpath, pos, style, kind, scale=1.0):
-    big = cut(src, zoom, ox, oy) if src is not None else background(kind)
+def make_tile(src, zoom, ox, oy, text, fpath, pos, style, kind, scale=1.0, full=False):
+    """full: the whole picture (whole()), zoom and the place of the cut not used"""
+    if src is None:
+        big = background(kind)
+    else:
+        big = whole(src) if full else cut(src, zoom, ox, oy)
     big = draw_title(big.convert('RGB'), text, fpath, pos, style, scale)
     tile = big.resize((W, H), Image.LANCZOS)
     return tile.quantize(256, method=Image.MEDIANCUT, dither=Image.NONE)
@@ -340,6 +388,12 @@ def save_ini(s, path=INI):
                 if s.get('key') else ''}
     c['amiga'] = {'address': s.get('amiga', '')}
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    if not WINDOWS:                              # no DPAPI: only the user may read it
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        os.chmod(path, 0o600)
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            c.write(f)
+        return
     with open(path, 'w', encoding='utf-8') as f:
         c.write(f)
 
@@ -413,17 +467,29 @@ def newer(a, b):
 
 def install_update(server, key, pin, files, where=HERE):
     """Downloads every file, checks its SHA-256, and only then replaces the
-    files in where (the old ones stay as *.old)."""
+    files in where (the old ones stay as *.old). A .tar.gz (Linux) is unpacked:
+    its program replaces the program."""
     tmp = tempfile.mkdtemp(prefix='gameloader-')
+    names = []
     for name, size, sha in files:
         if os.path.basename(name) != name:
             raise ServerError(T['bad_sum'] % name)
         body = server_get(server, key, pin, '/pc/gameloader/' + name, timeout=60)
         if len(body) != size or hashlib.sha256(body).hexdigest() != sha:
             raise ServerError(T['bad_sum'] % name)
-        with open(os.path.join(tmp, name), 'wb') as f:
-            f.write(body)
-    for name, _, _ in files:
+        if name.endswith('.tar.gz'):
+            with tarfile.open(fileobj=io.BytesIO(body), mode='r:gz') as t:
+                m = t.getmember(EXE)
+                data = t.extractfile(m).read()
+            with open(os.path.join(tmp, EXE), 'wb') as f:
+                f.write(data)
+            os.chmod(os.path.join(tmp, EXE), 0o755)
+            names.append(EXE)
+        else:
+            with open(os.path.join(tmp, name), 'wb') as f:
+                f.write(body)
+            names.append(name)
+    for name in names:
         dst = os.path.join(where, name)
         if os.path.exists(dst + '.old'):
             try:
@@ -463,6 +529,7 @@ class App:
         self.pos = tk.StringVar(value='bottom')
         self.style = tk.StringVar(value='game')
         self.zoom = tk.DoubleVar(value=1.0)
+        self.whole_pic = tk.BooleanVar(value=True)     # the whole picture; zoom / drag switch to a cut
         self.ox = self.oy = 0.0
         self.status = tk.StringVar(value=T['hint'])
         self.addr = tk.StringVar(value=self.settings['amiga'])
@@ -494,9 +561,11 @@ class App:
         # the settings right of the preview: zoom, font and size, under them Title | Colour
         o = ttk.Frame(f)
         o.grid(row=3, column=3, rowspan=6, padx=8, sticky='nw')
-        ttk.Label(o, text=T['zoom']).grid(row=0, column=0, columnspan=2, sticky='w')
-        ttk.Scale(o, from_=1.0, to=3.0, variable=self.zoom, command=lambda v: self.update(),
-                  length=170).grid(row=1, column=0, columnspan=2, sticky='w')
+        ttk.Checkbutton(o, text=T['whole'], variable=self.whole_pic,
+                        command=self.update).grid(row=0, column=0, columnspan=2, sticky='w')
+        ttk.Label(o, text=T['zoom']).grid(row=0, column=2, sticky='w', padx=(8, 0))
+        ttk.Scale(o, from_=1.0, to=3.0, variable=self.zoom, command=lambda v: self.zoomed(),
+                  length=170).grid(row=1, column=0, columnspan=3, sticky='w')
         ttk.Label(o, text=T['font']).grid(row=2, column=0, columnspan=2, sticky='w', pady=(6, 0))
         cb = ttk.Combobox(o, textvariable=self.font, values=[n for n, _ in FONTS], state='readonly',
                           width=20)
@@ -608,10 +677,14 @@ class App:
         self.src = self.full.crop(self.boxes[i]) if self.boxes else self.full
         self.ox = self.oy = 0.0
         self.zoom.set(1.0)
+        self.whole_pic.set(True)
         self.update()
 
     def paste(self):
-        im = ImageGrab.grabclipboard()
+        try:
+            im = ImageGrab.grabclipboard()
+        except Exception:                            # Linux without xclip / wl-paste
+            im = None
         if isinstance(im, list) and im:              # files copied in Explorer
             try:
                 im = Image.open(im[0])
@@ -637,9 +710,14 @@ class App:
     def press(self, ev):
         self.drag = (ev.x, ev.y, self.ox, self.oy)
 
+    def zoomed(self):
+        self.whole_pic.set(False)                     # zooming means cutting
+        self.update()
+
     def motion(self, ev):
         if self.drag is None or self.src is None:
             return
+        self.whole_pic.set(False)                     # moving the cut means cutting
         x, y, ox, oy = self.drag
         z = self.zoom.get()
         # moving the picture to the right shows more of its left side
@@ -650,7 +728,7 @@ class App:
     def tile(self):
         return make_tile(self.src, self.zoom.get(), self.ox, self.oy, self.name.get(),
                          font_path(self.font.get()), self.pos.get(), self.style.get(), self.kind.get(),
-                         SIZES[self.size.get()])
+                         SIZES[self.size.get()], self.whole_pic.get())
 
     def update(self):
         rgb = self.tile().convert('RGB')
@@ -839,7 +917,7 @@ class App:
     def fetch_version(self):
         s = self.settings
         try:
-            body = server_get(s['server'], s['key'], s['pin'], '/pc/gameloader/version.txt')
+            body = server_get(s['server'], s['key'], s['pin'], '/pc/gameloader/' + VERSION_FILE)
         except CertUnknown as c:
             # the first connection: ask (in the window thread), the key not sent yet
             raise c

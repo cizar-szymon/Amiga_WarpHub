@@ -1,11 +1,23 @@
 WARP HUB - Versionen
 ====================
 
-Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.28")
+Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.29")
 und in der Shell: Version SYS:WarpApps/WarpHub. Beschreibe, was
 passiert ist, mit der Versionsnummer:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.29 (05.12.2026, Beta)
+-----------------------
+- Fenster Hinzufuegen / Bearbeiten: der Knopf "Programm fuer den PC..."
+  laedt WARP HUB Game Loader (Windows oder Linux) vom privaten Server und
+  gibt ihn an den Browser des PCs: die Adresse aus dem Fenster oeffnen.
+  Braucht die Anmeldung mit dem Schloss.
+- Nach OK im Fenster Hinzufuegen / Bearbeiten ist WARP HUB sofort wieder
+  bei der Liste; das Laden der Kacheln von Eigene zeigt den Fortschritt im
+  Fenstertitel.
+- Neue Standard-Kachel fuer Spiele: das ganze Bild mit Rahmen, in den
+  Proportionen des Originals.
 
 0.28 (05.12.2026, Beta)
 -----------------------

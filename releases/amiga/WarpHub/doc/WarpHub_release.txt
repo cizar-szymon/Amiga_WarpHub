@@ -1,10 +1,20 @@
 WARP HUB - wydania
 ==================
 
-Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.28") i w
+Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.29") i w
 Shellu: Version SYS:WarpApps/WarpHub. Opisz, co sie stalo, i podaj
 numer wydania: https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.29 (05.12.2026, wydanie beta)
+-------------------------------
+- Okno Dodaj / Edytuj: przycisk "Program na PC..." pobiera WARP HUB Game
+  Loader (Windows albo Linux) z serwera prywatnego i podaje go przegladarce
+  na PC: wystarczy otworzyc adres pokazany w oknie. Wymaga zalogowania
+  klodka.
+- Po OK w oknie Dodaj / Edytuj WARP HUB od razu wraca do listy; wczytywanie
+  kafelkow Wlasnych pokazuje postep w tytule okna.
+- Nowy domyslny kafelek gry: caly obrazek z ramka, w proporcjach oryginalu.
 
 0.28 (05.12.2026, wydanie beta)
 -------------------------------

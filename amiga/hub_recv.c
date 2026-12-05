@@ -216,14 +216,168 @@ static void tile_name(const char *in, char *out, int outlen)
   if (n == 0) snprintf(out, outlen, "tile");
 }
 
+/* --- a browser of the PC: WARP HUB Game Loader (0.29) ------------------------- */
+
+static int send_all(const char *data, LONG len)
+{
+  while (len > 0) {
+    LONG n = send(fd, (APTR)data, len, 0);
+    if (n <= 0) return 0;
+    data += n;
+    len -= n;
+  }
+  return 1;
+}
+
+static void http_reply(int status, const char *type, const char *body)
+{
+  char head[300];
+  int n = snprintf(head, sizeof(head),
+                   "HTTP/1.0 %d %s\r\nContent-Type: %s\r\nContent-Length: %lu\r\n"
+                   "Cache-Control: no-store\r\nConnection: close\r\n\r\n",
+                   status, status == 200 ? "OK" : "Not Found", type, (unsigned long)strlen(body));
+  if (send_all(head, n)) send_all(body, (LONG)strlen(body));
+}
+
+static const char *const page_text[3][5] = {
+  {"WARP HUB Game Loader for the PC",
+   "Download the program for your system:",
+   "Nothing to download yet. On the Amiga: WARP HUB - My Games - Add - \"Program for the PC...\".",
+   "Linux: unpack it (tar xzf) and start ./WarpHubGameLoader.",
+   "Windows: on the first start SmartScreen may say \"unknown publisher\": More info - Run anyway."},
+  {"WARP HUB Game Loader na PC",
+   "Pobierz program dla swojego systemu:",
+   "Na razie nie ma nic do pobrania. Na Amidze: WARP HUB - W&#322;asne - Dodaj - \"Program na PC...\".",
+   "Linux: rozpakuj (tar xzf) i uruchom ./WarpHubGameLoader.",
+   "Windows: przy pierwszym starcie SmartScreen mo&#380;e napisa&#263; \"nieznany wydawca\": "
+   "Wi&#281;cej informacji - Uruchom mimo to."},
+  {"WARP HUB Game Loader f&#252;r den PC",
+   "Lade das Programm f&#252;r dein System:",
+   "Noch nichts zum Laden. Auf der Amiga: WARP HUB - Eigene - Hinzuf&#252;gen - \"Programm f&#252;r den PC...\".",
+   "Linux: entpacken (tar xzf) und ./WarpHubGameLoader starten.",
+   "Windows: beim ersten Start meldet SmartScreen evtl. \"unbekannter Herausgeber\": "
+   "Weitere Informationen - Trotzdem ausf&#252;hren."},
+};
+
+static void http_page(void)
+{
+  static char page[2048];
+  const char *const *t = page_text[rv->lang >= 0 && rv->lang < 3 ? rv->lang : 0];
+  int n, i, any = 0;
+  n = snprintf(page, sizeof(page),
+               "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>%s</title>"
+               "<style>body{font-family:sans-serif;background:#0e121e;color:#eee;margin:40px}"
+               "a{color:#ffa31a;font-size:1.3em}li{margin:12px 0}p{color:#bbb}</style></head>"
+               "<body><h1>%s</h1>", t[0], t[0]);
+  for (i = 0; i < 2; i++) {
+    if (rv->pc_name[i][0]) any = 1;
+  }
+  if (!any) {
+    n += snprintf(page + n, sizeof(page) - n, "<p>%s</p>", t[2]);
+  } else {
+    n += snprintf(page + n, sizeof(page) - n, "<p>%s</p><ul>", t[1]);
+    for (i = 0; i < 2 && n < (int)sizeof(page); i++) {
+      if (rv->pc_name[i][0]) {
+        n += snprintf(page + n, sizeof(page) - n, "<li><a href=\"/%s/%s\">%s</a> (%s)</li>",
+                      rv->code, rv->pc_name[i], i == 0 ? "Windows" : "Linux", rv->pc_name[i]);
+      }
+    }
+    if (n < (int)sizeof(page)) n += snprintf(page + n, sizeof(page) - n, "</ul><p>%s</p><p>%s</p>", t[4], t[3]);
+  }
+  if (n < (int)sizeof(page)) snprintf(page + n, sizeof(page) - n, "</body></html>");
+  http_reply(200, "text/html; charset=utf-8", page);
+}
+
+/* pc_file[i] to the browser, in blocks; Ctrl-C (the window closes) stops */
+static void http_file(int i, char *buf)
+{
+  char head[400];
+  BPTR fh = Open((CONST_STRPTR)rv->pc_file[i], MODE_OLDFILE);
+  struct FileInfoBlock *fib;
+  ULONG size = 0;
+  int n;
+  if (fh == 0) {
+    http_reply(404, "text/plain", "not here\n");
+    return;
+  }
+  fib = (struct FileInfoBlock *)AllocDosObject(DOS_FIB, NULL);
+  if (fib != NULL && ExamineFH(fh, fib)) size = (ULONG)fib->fib_Size;
+  if (fib != NULL) FreeDosObject(DOS_FIB, fib);
+  n = snprintf(head, sizeof(head),
+               "HTTP/1.0 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: %lu\r\n"
+               "Content-Disposition: attachment; filename=\"%s\"\r\nConnection: close\r\n\r\n",
+               (unsigned long)size, rv->pc_name[i]);
+  rv->serve_index = i;
+  rv->serve_total = size;
+  rv->serve_done = 0;
+  rv->serving = 1;
+  tell();
+  if (send_all(head, n)) {
+    for (;;) {
+      LONG k = Read(fh, buf, BLOCK);
+      if (k <= 0) break;
+      if (!send_all(buf, k)) break;
+      rv->serve_done += k;
+      if ((rv->serve_done & 0x3FFFF) < (ULONG)k) tell();
+      if (SetSignal(0, 0) & SIGBREAKF_CTRL_C) break;
+    }
+  }
+  Close(fh);
+  rv->serving = 0;
+  if (rv->serve_done == size) rv->served_new++;
+  tell();
+}
+
+/* "GET /<code>/[name] HTTP/1.x": the page or a file; a wrong code of 4
+ * digits counts as a wrong code (favicon.ico and the like do not) */
+static void http_session(char *line, char *buf)
+{
+  char hdr[400], *p = line + 4, *e, *slash;
+  int i, codelen = (int)strlen(rv->code);
+  while (get_line(hdr, sizeof(hdr)) && hdr[0]) {
+  }                                             /* the headers: not needed */
+  e = strchr(p, ' ');
+  if (e != NULL) *e = 0;
+  if (*p == '/') p++;
+  if (strncmp(p, rv->code, codelen) != 0 || (p[codelen] != 0 && p[codelen] != '/')) {
+    if (p[0] >= '0' && p[0] <= '9' && p[1] >= '0' && p[1] <= '9' && p[2] >= '0' && p[2] <= '9' &&
+        p[3] >= '0' && p[3] <= '9') {
+      if (++rv->bad_count >= MAX_BAD) rv->state = RECV_BLOCKED;
+      tell();
+    }
+    http_reply(404, "text/plain", "WARP HUB: http://<address>:6833/<code>/\n");
+    return;
+  }
+  slash = p[codelen] == '/' ? p + codelen + 1 : p + codelen;
+  if (*slash == 0) {
+    http_page();
+    return;
+  }
+  for (i = 0; i < 2; i++) {
+    if (rv->pc_name[i][0] && strcmp(slash, rv->pc_name[i]) == 0) {
+      http_file(i, buf);
+      return;
+    }
+  }
+  http_reply(404, "text/plain", "not here\n");
+}
+
 /* --- one PC ------------------------------------------------------------------- */
 
 static void session(char *buf)
 {
   char line[400], drawer[300] = "", a[400];
   int ok, icon = 0;
+  struct timeval tv;
   inlen = 0;
   if (!get_line(line, sizeof(line))) return;
+  tv.tv_sec = 60;                               /* then: a PC that stops sending */
+  tv.tv_usec = 0;
+  setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+  if (strncmp(line, "GET ", 4) == 0) {
+    http_session(line, buf);
+    return;
+  }
   if (strncmp(line, "HELLO 1 ", 8) != 0 || strcmp(line + 8, rv->code) != 0) {
     say("ERR code");
     if (++rv->bad_count >= MAX_BAD) rv->state = RECV_BLOCKED;
@@ -444,7 +598,7 @@ static void recv_main(void)
   udp = socket(AF_INET, SOCK_DGRAM, 0);
   if (tcp >= 0) setsockopt(tcp, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one));
   if (buf == NULL || tcp < 0 || udp < 0 || bind(tcp, (struct sockaddr *)&sa, sizeof(sa)) != 0 ||
-      listen(tcp, 1) != 0 || bind(udp, (struct sockaddr *)&sa, sizeof(sa)) != 0) {
+      listen(tcp, 4) != 0 || bind(udp, (struct sockaddr *)&sa, sizeof(sa)) != 0) {
     rv->err = RECV_E_PORT;
     rv->state = RECV_FAIL;
     goto out;
@@ -488,7 +642,8 @@ static void recv_main(void)
           CloseSocket(fd);
         } else {
           struct timeval tv;
-          tv.tv_sec = 60;                   /* a PC that stops sending */
+          tv.tv_sec = 5;                    /* the first line at once (a browser's spare
+                                               connection sends nothing: not kept waiting) */
           tv.tv_usec = 0;
           setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
           session(buf);

@@ -42,6 +42,17 @@ typedef struct HubRecv {
   char game_drawer[300];
   char game_prog[300];        /* "" when no program was found */
   char game_tile[300];        /* <drawer>/WarpHub.png when it came */
+
+  /* 0.29: WARP HUB Game Loader for the browser of the PC, over HTTP on the same
+   * port: http://<address>:6833/<code>/ is a page with the files below (set by
+   * the window after the download from the private source, "" = none) */
+  int lang;                   /* of the page: 0 en, 1 pl, 2 de */
+  char pc_file[2][128];       /* the file on the Amiga (Windows, Linux) */
+  char pc_name[2][64];        /* its name for the PC */
+  volatile int serving;       /* the PC is downloading pc_name[serve_index] */
+  volatile int serve_index;
+  volatile ULONG serve_done, serve_total;
+  volatile int served_new;    /* counts the downloads that ended (all bytes sent) */
 } HubRecv;
 
 /* Starts the process; signal: a signal bit of the window, set at every news.
