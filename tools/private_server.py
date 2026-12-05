@@ -532,9 +532,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if self.command != 'HEAD':
                 self.wfile.write(body)
             return
-        if games is not None and game not in games:
+        # pc/: the PC program (WARP HUB Game Loader) and its version.txt - for
+        # every valid key, also a code for some games only (user's decision
+        # 5.12.2026: the same key and the same time limit as WARP HUB)
+        pc = self.path.startswith('/pc/')
+        if games is not None and game not in games and not pc:
             self.reply(403, b'not for this code\n', 'code')
             return
+        if pc and self.path.endswith('/version.txt'):
+            self.state.log('pc %s %s' % (self.grant['who'], self.client_address[0]))
         if game is not None and self.path.startswith('/files/'):
             st = self.state
             key = (self.grant['who'], self.client_address[0], game)

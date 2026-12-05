@@ -35,6 +35,14 @@ DAS FENSTER
   PNG 224x140, hoechstens 256 Farben; eine andere Groesse passt WARP HUB an.
   Ohne gewaehlte Kachel nimmt es WarpHub.png aus der Schublade des Programms.
   Die Liste ist WarpHub-mygames.txt neben WARP HUB.
+- Vom PC: solange das Fenster Hinzufuegen / Bearbeiten offen ist, zeigt es die
+  Adresse des Amiga und einen 4-stelligen Code. Das PC-Programm WARP HUB Game
+  Loader (Windows) macht eine Kachel und schickt sie zum Amiga, oder eine ganze
+  Spiele-Schublade mit Symbol und Kachel (in die Spiele-Schublade; ein Programm
+  in die Programm-Schublade); die Felder des Fensters fuellen sich selbst. Das
+  PC-Programm findet den Amiga im Heimnetz, oder die Adresse wird eingetippt.
+  Port 6833 ist nur offen, solange dieses Fenster offen ist; nur Heimnetz -
+  Port 6833 nicht im Router weiterleiten.
 - Favoriten: die rechte Maustaste auf einer Kachel (oder die Taste F fuer das
   gewaehlte Spiel) macht das Spiel zum Favoriten - ein gelber Stern unten
   rechts in der Kachel; ein zweiter Klick nimmt ihn weg.

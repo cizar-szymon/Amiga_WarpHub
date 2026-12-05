@@ -1,11 +1,18 @@
 WARP HUB - Versionen
 ====================
 
-Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.27")
+Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.28")
 und in der Shell: Version SYS:WarpApps/WarpHub. Beschreibe, was
 passiert ist, mit der Versionsnummer:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.28 (05.12.2026, Beta)
+-----------------------
+- Das Fenster Hinzufuegen / Bearbeiten von Eigene zeigt die Adresse des
+  Amiga und einen Code: das PC-Programm WARP HUB Game Loader schickt eine
+  Kachel dorthin, oder ein ganzes Spiel mit Symbol und Kachel, und die
+  Felder fuellen sich selbst.
 
 0.27 (04.12.2026, Beta)
 -----------------------

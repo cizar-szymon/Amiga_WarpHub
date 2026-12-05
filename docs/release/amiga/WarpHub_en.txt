@@ -33,6 +33,13 @@ THE WINDOW
   You make the tile yourself (e.g. on a PC): PNG 224x140, up to 256 colours;
   WARP HUB fits another size. Without a chosen tile it takes WarpHub.png from
   the drawer of the program. The list is WarpHub-mygames.txt next to WARP HUB.
+- From the PC: while the window Add / Edit is open, it shows the address of the
+  Amiga and a 4-digit code. The PC program WARP HUB Game Loader (Windows) makes
+  a tile and sends it to the Amiga, or a whole game drawer with its icon and the
+  tile (into the games drawer; a program into the programs drawer); the fields
+  of the window fill in by themselves. The PC program finds the Amiga in the home
+  network, or the address is typed. Port 6833 is open only while that window is
+  open; home network only - do not forward port 6833 on the router.
 - Favorites: the right mouse button on a tile (or the key F for the chosen
   game) adds the game to the favorites - a yellow star in the bottom right
   corner of the tile; a second click takes it away.

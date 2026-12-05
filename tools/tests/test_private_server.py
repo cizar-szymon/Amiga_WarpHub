@@ -60,6 +60,9 @@ class PrivateServerTest(unittest.TestCase):
             f.write('odd')                          # ( ) ' in a name
         with open(os.path.join(www, 'files', 'beta', 'Beta', 'map030.b&b'), 'w') as f:
             f.write('map')                          # '&' in a name (Syndicate Wars)
+        os.makedirs(os.path.join(www, 'pc', 'gameloader'))
+        with open(os.path.join(www, 'pc', 'gameloader', 'version.txt'), 'w', newline='') as f:
+            f.write('VERSION 1.0\n')
         os.makedirs(os.path.join(www, 'images'))
         for key in ('alpha', 'beta'):
             with open(os.path.join(www, 'images', key + '.png'), 'wb') as f:
@@ -228,6 +231,16 @@ class PrivateServerTest(unittest.TestCase):
         finally:
             with st.lock:
                 st.blocked.pop('127.0.0.1', None)
+
+    def test_pc_program_for_every_valid_key(self):
+        # WARP HUB Game Loader: pc/ for the main password and every valid code,
+        # also one for one game; an expired code not
+        for pw in ('main-password-1', self.code_alpha, self.code_day):
+            self.assertEqual(self.get('/pc/gameloader/version.txt', pw), (200, 'VERSION 1.0\n'), pw)
+        status, text = self.get('/pc/gameloader/version.txt', self.code_old)
+        self.assertEqual(status, 401)
+        self.assertIn('expired', text)
+        self.assertEqual(self.get('/pc/gameloader/version.txt', None)[0], 401)
 
     def test_code_for_a_day_everything(self):
         status, text = self.get('/catalog.txt', self.code_day)

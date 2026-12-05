@@ -186,6 +186,45 @@ def drop_old(www, keys, log):
             os.remove(os.path.join(images, n))
 
 
+PC_FILES = ('game_loader.pyw', 'warphub_send.py')
+
+
+def pc_program(tools, www, log):
+    """WARP HUB Game Loader (the PC program) into www/pc/gameloader/ with
+    version.txt: VERSION <v>, FILE <name> <size> <sha256> for every file, NOTE
+    lines from tools/game_loader_notes.txt. The program asks for version.txt
+    (with the same key as WARP HUB) and updates itself. Unchanged files are not
+    written again (private_sync sends only changed ones)."""
+    src = os.path.join(tools, PC_FILES[0])
+    if not os.path.exists(src):
+        return
+    with open(src, encoding='utf-8') as f:
+        m = re.search(r"^GAME_LOADER_VERSION = '([0-9.]+)'", f.read(), re.M)
+    if m is None:
+        log('game_loader.pyw: no GAME_LOADER_VERSION - not on the server')
+        return
+    out = os.path.join(www, 'pc', 'gameloader')
+    os.makedirs(out, exist_ok=True)
+    lines = ['VERSION %s' % m.group(1)]
+    for name in PC_FILES:
+        s = os.path.join(tools, name)
+        d = os.path.join(out, name)
+        if not (os.path.exists(d) and sha_of_file(d) == sha_of_file(s)):
+            shutil.copyfile(s, d)
+        lines.append('FILE %s %d %s' % (name, os.path.getsize(s), sha_of_file(s)))
+    notes = os.path.join(tools, 'game_loader_notes.txt')
+    if os.path.exists(notes):
+        with open(notes, encoding='utf-8') as f:
+            lines += ['NOTE ' + ln.rstrip('\n') for ln in f]
+    text = '\n'.join(lines) + '\n'
+    v = os.path.join(out, 'version.txt')
+    old = open(v, encoding='utf-8').read() if os.path.exists(v) else None
+    if old != text:
+        with open(v, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(text)
+    log('WARP HUB Game Loader %s: www/pc/gameloader' % m.group(1))
+
+
 def main(argv=None):
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     projects = paths.GAMES
@@ -218,6 +257,7 @@ def main(argv=None):
         games.append(g)
     if only is None:
         drop_old(www, {g['key'] for g in games}, print)
+    pc_program(os.path.join(here, 'tools'), www, print)
     text = make_catalog.write_catalog(games).replace(
         '# made by tools/make_catalog.py from catalog/games/ (do not edit)',
         '# private: made by tools/make_private.py (do not edit, never in a repo)')

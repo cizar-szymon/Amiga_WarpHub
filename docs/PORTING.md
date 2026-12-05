@@ -1496,3 +1496,45 @@ the right message; to the game server - "Sent: report 29", shown on /warphub. Th
 - Tested on Amiga 1 (A1200 + Warp 1260, 1280x1024), `RAM:WarpHub-test/WarpHub MULTI` beside the user's 0.26:
   two entries, a 320x200 PNG scaled to 224x140, the other without a tile; group 3 (Available) without them;
   closed with Esc. Not tested: the Add / Edit window and Run (need the mouse) - for the user.
+
+## 0.28: tiles and games from the PC - WARP HUB Game Loader (5.12.2026, user's decision)
+
+- **The PC program** `tools/game_loader.pyw` (WARP HUB Game Loader, Python + Pillow, Tk window):
+  - makes the tile (AI picture pasted, a collage of proposals found by `find_panels`, the title
+    written by the program, size large / medium / small);
+  - sends it to the Amiga, or a whole game drawer with its icon and the tile.
+  - Protocol in `tools/warphub_send.py`.
+- **The receiver** `amiga/hub_recv.c`:
+  - a process of its own with its own bsdsocket base;
+  - runs only while the window Add / Edit of My Games is open; the window shows the address of the
+    Amiga (UDP "connect" to an outside address + `getsockname`) and a new 4-digit code every time;
+  - port 6833: UDP `WARPHUB? 1` -> `WARPHUB 1 <version> <hostname>` (finding);
+  - TCP `HELLO 1 <code>`, `TILE`, `GAME <kind> <files> <bytes> <overwrite> <drawer>`, `ICON`, `FILE`
+    (paths relative, no `:` / `..`), `END` -> the program (the largest file with a tool icon, else a
+    project icon), `QUIT`;
+  - 3 wrong codes switch it off until the window opens again;
+  - a drawer that is there is refused (`ERR exists`) unless the PC asked the user to overwrite;
+  - without an icon of the drawer the default drawer icon is written.
+  - The window fills Name, Kind, Program and Tile by itself.
+- **RP4:** `private_server.py` serves `/pc/...` to every valid key (the main password and every code
+  not expired, also one for some games only - the same key and time limit as WARP HUB).
+  `make_private.py` (`pc_program`) puts the PC program and `version.txt` (VERSION, FILE name size
+  sha256, NOTE from `tools/game_loader_notes.txt`) into `www/pc/gameloader/`.
+  - The PC program checks it at the start in the background.
+  - It pins the certificate (asks at the first connection, like WARP HUB).
+  - It keeps the key encrypted by Windows DPAPI in `%APPDATA%\WarpHub\game_loader.ini`.
+  - It replaces its files only when every SHA-256 matches (the old ones as `*.old`).
+- **Tests on the PC:** `tools/tests/test_warphub_send.py` (protocol against a stand-in receiver) and
+  `test_game_loader_update.py` (update from a local `private_server.py`: certificate, valid / wrong /
+  expired key, code for one game, wrong checksum, the encrypted key); 52 tests OK.
+- **Tested on Amiga 1** (A1200 + Warp 1260, `RAM:WarpHub-test/WarpHub MULTI`, games drawer
+  `RAM:MyGamesTest`):
+  - the window opened by the user (code 1702);
+  - the PC found the Amiga by broadcast in 2 s;
+  - tile to `PROGDIR:WarpHub-tiles/`;
+  - a game of 21 MB (program with icon, 20 MB data, tile) in 8.3 s = 2.55 MB/s, the files read back
+    with AmiAgent and the same SHA-256, the program found, the default drawer icon written;
+  - a wrong code and the same drawer again refused;
+  - the user pressed OK and the tile is in My Games;
+  - after the window closed, UDP and TCP 6833 do not answer.
+  - Not tested: the windows of the PC program clicked by the user, the update from the real RP4.

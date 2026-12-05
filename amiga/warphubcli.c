@@ -40,7 +40,7 @@
 #include "hub_clock.h"
 #include "hub_util.h"
 
-#define WARPHUB_VERSION "0.27"   /* the same as amiga/warphub.c (make_release.py checks) */
+#define WARPHUB_VERSION "0.28"   /* the same as amiga/warphub.c (make_release.py checks) */
 #ifndef BUILD_UNIX
 #define BUILD_UNIX 1795046400UL   /* 2026-11-19 */
 #endif

@@ -84,10 +84,11 @@
 #include "hub_time.h"
 #include "hub_report.h"
 #include "hub_mygames.h"
+#include "hub_recv.h"
 
 extern struct WBStartup *_WBenchMsg;
 
-#define WARPHUB_VERSION "0.27"   /* tools/make_release.py reads it */
+#define WARPHUB_VERSION "0.28"   /* tools/make_release.py reads it */
 const char version_tag[] = "$VER: WarpHub " WARPHUB_VERSION " (19.11.2026)";
 static int single_take(void);          /* one WARP HUB in the system (near main) */
 static void single_release(void);
@@ -146,6 +147,7 @@ enum {
   T_R_OK, T_R_SAME, T_R_NEW, T_R_FAIL, T_R_STOPPED, T_R_PROG, T_R_GAMES, T_R_MISSING, T_R_INST,
   T_RES_FAIL,
   T_MY_ADD, T_MY_EDIT, T_MY_WIN_ADD, T_MY_WIN_EDIT, T_MY_NAME, T_MY_KIND, T_MY_GAME, T_MY_SOFT, T_MY_PROG, T_MY_TILE, T_MY_CHOOSE, T_MY_REMOVE, T_MY_ASK_REMOVE, T_MY_NO_PROG, T_MY_FULL, T_MY_TILE_DEF, T_MY_HINT, T_MY_SAVE_FAIL, T_MY_TILE_LBL,
+  T_RX_WAIT, T_RX_ADDR, T_RX_STACK, T_RX_PORT, T_RX_BLOCKED, T_RX_BUSY, T_RX_TILE, T_RX_GAME, T_RX_NODIR, T_RX_BROKEN, T_RX_WRITE,
   T_COUNT
 };
 
@@ -273,7 +275,18 @@ static const char *const texts[3][T_COUNT] = {
     "the default tile",
     "Press Add to put your own game or program here.",
     "Cannot save %s.",
-    "Tile"
+    "Tile",
+    "PC: starting the receiver...",
+    "From the PC (WARP HUB Game Loader): %s   code %s",
+    "From the PC: no TCP/IP stack.",
+    "From the PC: port 6833 is in use.",
+    "From the PC: off after 3 wrong codes - open this window again.",
+    "Receiving %s: file %d of %d, %lu%%",
+    "The tile from the PC is in the field Tile.   %s   code %s",
+    "The game from the PC is here: %s. Press OK.",
+    "Set the games drawer in WARP HUB first - the game has nowhere to go.",
+    "The PC stopped in the middle - the game is not complete.",
+    "Cannot write on the disk (full or protected)."
   },
   { /* pl */
     "Odswiez", "Zainstaluj", "Aktualizuj", "Sprawdz pliki", "Przerwij", "Zainstalowana %s",
@@ -398,7 +411,18 @@ static const char *const texts[3][T_COUNT] = {
     "kafelek domyslny",
     "Nacisnij Dodaj, zeby dodac tu wlasna gre lub program.",
     "Nie mozna zapisac %s.",
-    "Kafelek"
+    "Kafelek",
+    "PC: uruchamiam odbior...",
+    "Z PC (WARP HUB Game Loader): %s   kod %s",
+    "Z PC: brak stosu TCP/IP.",
+    "Z PC: port 6833 jest zajety.",
+    "Z PC: wylaczone po 3 zlych kodach - otworz to okno ponownie.",
+    "Odbieram %s: plik %d z %d, %lu%%",
+    "Kafelek z PC jest w polu Kafelek.   %s   kod %s",
+    "Gra z PC juz jest: %s. Nacisnij OK.",
+    "Najpierw ustaw Katalog gier w WARP HUB - gra nie ma dokad trafic.",
+    "PC przerwal w polowie - gra nie jest kompletna.",
+    "Nie mozna zapisac na dysku (pelny albo zabezpieczony)."
   },
   { /* de */
     "Aktualisieren", "Installieren", "Update", "Dateien pr\xfc" "fen", "Abbrechen",
@@ -526,7 +550,18 @@ static const char *const texts[3][T_COUNT] = {
     "Standardkachel",
     "Dr\xfc" "cke Hinzuf\xfc" "gen, um hier ein eigenes Spiel oder Programm abzulegen.",
     "Kann %s nicht speichern.",
-    "Kachel"
+    "Kachel",
+    "PC: Empfang startet...",
+    "Vom PC (WARP HUB Game Loader): %s   Code %s",
+    "Vom PC: kein TCP/IP-Stack.",
+    "Vom PC: Port 6833 ist belegt.",
+    "Vom PC: aus nach 3 falschen Codes - dieses Fenster neu \xf6" "ffnen.",
+    "Empfange %s: Datei %d von %d, %lu%%",
+    "Die Kachel vom PC steht im Feld Kachel.   %s   Code %s",
+    "Das Spiel vom PC ist da: %s. OK dr\xfc" "cken.",
+    "Zuerst die Spiele-Schublade in WARP HUB setzen - das Spiel hat kein Ziel.",
+    "Der PC hat mittendrin aufgeh\xf6" "rt - das Spiel ist nicht vollst\xe4" "ndig.",
+    "Kann nicht auf die Platte schreiben (voll oder gesch\xfc" "tzt)."
   }
 };
 
@@ -2344,18 +2379,60 @@ static void name_of_file(const char *file, char *out, int outlen)
   snprintf(out, outlen, "%s", (const char *)FilePart((CONST_STRPTR)file));
 }
 
+/* --- the receiver for WARP HUB Game Loader on the PC (0.28): only while the
+ * window Add / Edit is open; it shows the address of the Amiga and a code */
+static HubRecv recv;
+static char rx_line[200];
+
+static void rx_text(void)
+{
+  HubRecv *r = &recv;
+  switch (r->state) {
+    case RECV_START: snprintf(rx_line, sizeof(rx_line), "%s", TX(T_RX_WAIT)); break;
+    case RECV_FAIL:
+      snprintf(rx_line, sizeof(rx_line), "%s", TX(r->err == RECV_E_STACK ? T_RX_STACK : T_RX_PORT));
+      break;
+    case RECV_BLOCKED: snprintf(rx_line, sizeof(rx_line), "%s", TX(T_RX_BLOCKED)); break;
+    case RECV_BUSY:
+      snprintf(rx_line, sizeof(rx_line), TX(T_RX_BUSY), r->name, r->files_done + 1, r->files_total,
+               (unsigned long)(r->total ? (r->done / 1024) * 100 / (r->total / 1024 + 1) : 100));
+      break;
+    default:
+      if (r->err == RECV_E_NODIR) snprintf(rx_line, sizeof(rx_line), "%s", TX(T_RX_NODIR));
+      else if (r->err == RECV_E_BROKEN) snprintf(rx_line, sizeof(rx_line), "%s", TX(T_RX_BROKEN));
+      else if (r->err == RECV_E_WRITE) snprintf(rx_line, sizeof(rx_line), "%s", TX(T_RX_WRITE));
+      else snprintf(rx_line, sizeof(rx_line), TX(T_RX_ADDR), r->address[0] ? r->address : "?", r->code);
+      break;
+  }
+}
+
 /* the window Add / Edit: 0 cancel, 1 OK (e filled in), 2 remove from the list */
 static int mine_window(HubMine *e, int edit)
 {
-  Object *gw, *lay, *s_name, *c_kind, *s_run, *s_tile;
+  Object *gw, *lay, *s_name, *c_kind, *s_run, *s_tile, *l_rx;
   struct Window *w2 = NULL;
   struct List kinds;
   struct Node *n;
-  ULONG sig = 0, result, v;
+  ULONG sig = 0, result, v, rx_mask = 0;
   UWORD code;
-  int done = -1;
+  int done = -1, rx_on = 0, seen_tile, seen_game;
+  BYTE rx_sig = -1;
   char name[64], run[256], tile[256];
   NewList(&kinds);
+  /* the receiver first: a new code every time, the drawers for a whole game */
+  memset(&recv, 0, sizeof(recv));
+  snprintf(recv.code, sizeof(recv.code), "%04lu",
+           (unsigned long)(((hub_ms() * 1103515245UL + 12345UL) >> 8) % 9000UL + 1000UL));
+  snprintf(recv.gamesdir, sizeof(recv.gamesdir), "%s", prefs.gamesdir);
+  snprintf(recv.appsdir, sizeof(recv.appsdir), "%s", prefs.appsdir);
+  snprintf(recv.version, sizeof(recv.version), "%s", WARPHUB_VERSION);
+  rx_sig = AllocSignal(-1);
+  if (rx_sig >= 0) {
+    rx_mask = 1UL << rx_sig;
+    rx_on = hub_recv_start(&recv, rx_sig);
+  }
+  seen_tile = seen_game = 0;
+  rx_text();
   StringBase = OpenLibrary((CONST_STRPTR)"gadgets/string.gadget", SMALL_CLASS_VER);
   LabelBase = OpenLibrary((CONST_STRPTR)"images/label.image", SMALL_CLASS_VER);
   if (StringBase == NULL || LabelBase == NULL) {
@@ -2410,6 +2487,11 @@ static int mine_window(HubMine *e, int edit)
           CHILD_WeightedWidth, 0,
         TAG_END),
         CHILD_Label, (ULONG)NewObject(LABEL_GetClass(), NULL, LABEL_Text, (ULONG)TX(T_MY_TILE), TAG_END),
+        LAYOUT_AddChild, (ULONG)(l_rx = NewObject(BUTTON_GetClass(), NULL,
+          GA_ID, 20, GA_ReadOnly, TRUE, GA_Text, (ULONG)rx_line,
+          BUTTON_Justification, BCJ_LEFT, BUTTON_BevelStyle, BVS_NONE,
+        TAG_END)),
+        CHILD_WeightedHeight, 0,
         LAYOUT_AddChild, (ULONG)(NewObject(LAYOUT_GetClass(), NULL,
           LAYOUT_Orientation, LAYOUT_ORIENT_HORIZ, LAYOUT_EvenSize, TRUE,
           LAYOUT_AddChild, (ULONG)NewObject(BUTTON_GetClass(), NULL,
@@ -2431,10 +2513,30 @@ static int mine_window(HubMine *e, int edit)
     ActivateLayoutGadget((struct Gadget *)lay, w2, NULL, (ULONG)s_name);
   }
   while (w2 != NULL && done < 0) {
-    ULONG s = Wait(sig | SIGBREAKF_CTRL_C);
+    ULONG s = Wait(sig | rx_mask | SIGBREAKF_CTRL_C);
     if (s & SIGBREAKF_CTRL_C) {
       SetSignal(SIGBREAKF_CTRL_C, SIGBREAKF_CTRL_C);
       done = 0;
+    }
+    if (s & rx_mask) {
+      /* news from the PC: the line, and the fields filled in */
+      rx_text();
+      if (recv.tile_new != seen_tile) {
+        seen_tile = recv.tile_new;
+        SetGadgetAttrs((struct Gadget *)s_tile, w2, NULL, STRINGA_TextVal, (ULONG)recv.tile, TAG_DONE);
+        snprintf(rx_line, sizeof(rx_line), TX(T_RX_TILE), recv.address, recv.code);
+      }
+      if (recv.game_new != seen_game) {
+        seen_game = recv.game_new;
+        SetGadgetAttrs((struct Gadget *)s_name, w2, NULL, STRINGA_TextVal, (ULONG)recv.game_name, TAG_DONE);
+        SetGadgetAttrs((struct Gadget *)c_kind, w2, NULL, CHOOSER_Selected, recv.game_soft ? 1 : 0, TAG_DONE);
+        SetGadgetAttrs((struct Gadget *)s_run, w2, NULL, STRINGA_TextVal, (ULONG)recv.game_prog, TAG_DONE);
+        if (recv.game_tile[0]) {
+          SetGadgetAttrs((struct Gadget *)s_tile, w2, NULL, STRINGA_TextVal, (ULONG)recv.game_tile, TAG_DONE);
+        }
+        snprintf(rx_line, sizeof(rx_line), TX(T_RX_GAME), recv.game_drawer);
+      }
+      SetGadgetAttrs((struct Gadget *)l_rx, w2, NULL, GA_Text, (ULONG)rx_line, TAG_DONE);
     }
     while ((result = RA_HandleInput(gw, &code)) != WMHI_LASTMSG) {
       switch (result & WMHI_CLASSMASK) {
@@ -2511,6 +2613,8 @@ static int mine_window(HubMine *e, int edit)
   while (RA_HandleInput(win_obj, &code) != WMHI_LASTMSG) {
   }
 out:
+  if (rx_on) hub_recv_stop(&recv);      /* the port is closed with the window */
+  if (rx_sig >= 0) FreeSignal(rx_sig);
   while ((n = RemHead(&kinds)) != NULL) FreeChooserNode(n);
   if (StringBase != NULL) CloseLibrary(StringBase);
   if (LabelBase != NULL) CloseLibrary(LabelBase);

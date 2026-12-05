@@ -1,11 +1,17 @@
 WARP HUB - releases
 ===================
 
-Reporting bugs: the release number is in the screen title ("WARP HUB 0.27")
+Reporting bugs: the release number is in the screen title ("WARP HUB 0.28")
 and in the Shell: Version SYS:WarpApps/WarpHub. Describe what
 happened and give the release number:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.28 (05.12.2026, beta release)
+-------------------------------
+- The window Add / Edit of My Games shows the address of the Amiga and a
+  code: the PC program WARP HUB Game Loader sends a tile to it, or a whole
+  game with its icon and tile, and the fields fill in by themselves.
 
 0.27 (04.12.2026, beta release)
 -------------------------------
