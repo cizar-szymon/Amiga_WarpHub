@@ -186,17 +186,28 @@ def drop_old(www, keys, log):
             os.remove(os.path.join(images, n))
 
 
-PC_FILES = ('game_loader.pyw', 'warphub_send.py')
+PC_SOURCES = ('game_loader.pyw', 'warphub_send.py')
+PC_EXE = 'WarpHubGameLoader.exe'
 
 
-def pc_program(tools, www, log):
-    """WARP HUB Game Loader (the PC program) into www/pc/gameloader/ with
-    version.txt: VERSION <v>, FILE <name> <size> <sha256> for every file, NOTE
-    lines from tools/game_loader_notes.txt. The program asks for version.txt
-    (with the same key as WARP HUB) and updates itself. Unchanged files are not
-    written again (private_sync sends only changed ones)."""
-    src = os.path.join(tools, PC_FILES[0])
-    if not os.path.exists(src):
+def pc_program(tools, www, log, exe_dir=None):
+    """WARP HUB Game Loader (the PC program, one exe made by
+    tools/build_game_loader.py in build/pc) into www/pc/gameloader/ with
+    version.txt: VERSION <v> (GAME_LOADER_VERSION of game_loader.pyw), FILE
+    <name> <size> <sha256>, NOTE lines from tools/game_loader_notes.txt. The
+    program asks for version.txt (with the same key as WARP HUB) and updates
+    itself. An exe older than its sources is not sent (built again first).
+    Unchanged files are not written again (private_sync sends only changed ones)."""
+    src = os.path.join(tools, PC_SOURCES[0])
+    exe_dir = exe_dir or os.path.join(os.path.dirname(tools), 'build', 'pc')
+    exe = os.path.join(exe_dir, PC_EXE)
+    if not os.path.exists(src) or not os.path.exists(exe):
+        log('WARP HUB Game Loader: no %s - python tools/build_game_loader.py' % PC_EXE)
+        return
+    newest = max(os.path.getmtime(os.path.join(tools, n)) for n in PC_SOURCES)
+    if os.path.getmtime(exe) < newest:
+        log('WARP HUB Game Loader: %s is older than its sources - build it again '
+            '(python tools/build_game_loader.py); not sent' % PC_EXE)
         return
     with open(src, encoding='utf-8') as f:
         m = re.search(r"^GAME_LOADER_VERSION = '([0-9.]+)'", f.read(), re.M)
@@ -205,9 +216,11 @@ def pc_program(tools, www, log):
         return
     out = os.path.join(www, 'pc', 'gameloader')
     os.makedirs(out, exist_ok=True)
+    for old in os.listdir(out):                 # the Python files of version 1.0
+        if old not in (PC_EXE, 'version.txt'):
+            os.remove(os.path.join(out, old))
     lines = ['VERSION %s' % m.group(1)]
-    for name in PC_FILES:
-        s = os.path.join(tools, name)
+    for name, s in ((PC_EXE, exe),):
         d = os.path.join(out, name)
         if not (os.path.exists(d) and sha_of_file(d) == sha_of_file(s)):
             shutil.copyfile(s, d)

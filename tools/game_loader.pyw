@@ -1,7 +1,8 @@
 """WARP HUB Game Loader - tiles (PNG 224x140, 256 colours) for the group My Games
 of WARP HUB, and sending a tile or a whole game to the Amiga.
 
-    pythonw game_loader.pyw        (or a double click)
+    WarpHubGameLoader.exe          (one file, made by tools/build_game_loader.py)
+    pythonw game_loader.pyw        (the same from the sources)
 
 1. Type the title, choose Game or Program.
 2. "Open AI generator" opens Gemini, "Copy AI prompt" copies a prompt for
@@ -11,8 +12,9 @@ of WARP HUB, and sending a tile or a whole game to the Amiga.
 3. The program writes the title itself (size Large / Medium / Small).
 4. "Save WarpHub.png", or send to the Amiga: on the Amiga open WARP HUB,
    My Games - Add (or Edit); it shows its address and a code. Here: "Find
-   Amiga" (or type the address), the code, then "Send tile" or "Send game
-   with tile" (a game drawer of the PC with its Amiga files and icons).
+   Amiga" (or type the address), the code; "Add tile" (the generated one or a
+   ready file), "Add game drawer" (optional: a game drawer of the PC with its
+   Amiga files and icons), then "Send": the tile alone, or the game with it.
 5. Updates come from the private server (RP4) with the same key as the
    padlock of WARP HUB; settings in "Server RP4...".
 
@@ -40,7 +42,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageGrab, ImageTk
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import warphub_send as ws  # noqa: E402
 
-GAME_LOADER_VERSION = '1.0'
+GAME_LOADER_VERSION = '1.1'
 W, H = 224, 140                  # the tile
 K = 4                            # composed 4x larger, then scaled down (smooth letters)
 PREVIEW = 2                      # preview 448x280
@@ -67,8 +69,12 @@ TEXTS = {
            'hint': 'Przeciagnij podglad mysza, zeby przesunac kadr.',
            'found': 'W obrazku jest %d propozycji - wybierz numer.',
            'proposal': 'Propozycja:',
+           'panel_gen': ' Generator kafelka ', 'panel_send': ' Wysylanie do Amigi ',
            'amiga': 'Amiga', 'address': 'Adres', 'code': 'Kod', 'find': 'Szukaj Amigi',
-           'send_tile': 'Wyslij kafelek do Amigi', 'send_game': 'Wyslij gre z kafelkiem do Amigi...',
+           'add_tile': 'Dodaj kafelek', 'add_game': 'Dodaj katalog z gra...', 'send': 'Wyslij',
+           'tile_use_gen': 'Wygenerowany (podglad)', 'tile_use_file': 'Gotowy kafelek z komputera...',
+           'tile_gen': 'Kafelek: wygenerowany (podglad)', 'tile_file': 'Kafelek: %s',
+           'game_dir': 'Gra: %s', 'game_none': 'Gra: brak - wyslany bedzie sam kafelek',
            'stop': 'Przerwij',
            'finding': 'Szukam Amigi z otwartym oknem Dodaj / Edytuj w WARP HUB...',
            'none_found': 'Nie znaleziono. Na Amidze: WARP HUB - Wlasne - Dodaj; albo wpisz adres z tego okna.',
@@ -105,8 +111,12 @@ TEXTS = {
            'hint': 'Drag the preview with the mouse to move the cut.',
            'found': 'The picture has %d proposals - choose the number.',
            'proposal': 'Proposal:',
+           'panel_gen': ' Tile generator ', 'panel_send': ' Sending to the Amiga ',
            'amiga': 'Amiga', 'address': 'Address', 'code': 'Code', 'find': 'Find Amiga',
-           'send_tile': 'Send tile to the Amiga', 'send_game': 'Send game with tile to the Amiga...',
+           'add_tile': 'Add tile', 'add_game': 'Add game drawer...', 'send': 'Send',
+           'tile_use_gen': 'The generated one (preview)', 'tile_use_file': 'A ready tile from the computer...',
+           'tile_gen': 'Tile: the generated one (preview)', 'tile_file': 'Tile: %s',
+           'game_dir': 'Game: %s', 'game_none': 'Game: none - only the tile is sent',
            'stop': 'Stop',
            'finding': 'Looking for an Amiga with the window Add / Edit of WARP HUB open...',
            'none_found': 'None found. On the Amiga: WARP HUB - My Games - Add; or type the address shown there.',
@@ -132,7 +142,10 @@ TEXTS = {
 }
 LANG = 'pl'
 T = TEXTS[LANG]
-HERE = os.path.dirname(os.path.abspath(__file__))
+# the drawer of the program: of the exe (PyInstaller, one file) or of this source
+FROZEN = getattr(sys, 'frozen', False)
+HERE = os.path.dirname(os.path.abspath(sys.executable if FROZEN else __file__))
+EXE = 'WarpHubGameLoader.exe'
 INI = os.path.join(os.environ.get('APPDATA', HERE), 'WarpHub', 'game_loader.ini')
 
 
@@ -412,7 +425,13 @@ def install_update(server, key, pin, files, where=HERE):
             f.write(body)
     for name, _, _ in files:
         dst = os.path.join(where, name)
+        if os.path.exists(dst + '.old'):
+            try:
+                os.remove(dst + '.old')          # the one before the last update
+            except OSError:
+                pass
         if os.path.exists(dst):
+            # a running exe cannot be overwritten on Windows, but it can be renamed
             os.replace(dst, dst + '.old')
         os.replace(os.path.join(tmp, name), dst)
     os.rmdir(tmp)
@@ -432,8 +451,11 @@ class App:
         self.new = None                              # (version, files, notes) of an update
         root.title('WARP HUB Game Loader %s' % GAME_LOADER_VERSION)
         root.resizable(False, False)
-        f = ttk.Frame(root, padding=8)
-        f.grid()
+        # two panels apart: the generator of the tile, and sending to the Amiga
+        top = ttk.Frame(root, padding=8)
+        top.grid()
+        f = ttk.LabelFrame(top, text=T['panel_gen'], padding=8)
+        f.grid(row=0, column=0, sticky='nwe')
         self.name = tk.StringVar(value='')
         self.kind = tk.StringVar(value='game')
         self.font = tk.StringVar(value=FONTS[0][0])
@@ -501,25 +523,36 @@ class App:
                                                               pady=(6, 0), sticky='we')
 
         # the Amiga: address (found or typed), the code from its window, sending
-        a = ttk.LabelFrame(f, text=T['amiga'], padding=6)
-        a.grid(row=11, column=0, columnspan=4, pady=(8, 0), sticky='we')
+        a = ttk.LabelFrame(top, text=T['panel_send'], padding=8)
+        a.grid(row=1, column=0, pady=(12, 0), sticky='we')
         ttk.Label(a, text=T['address']).grid(row=0, column=0, sticky='w')
         self.addr_box = ttk.Combobox(a, textvariable=self.addr, width=34)
         self.addr_box.grid(row=0, column=1, sticky='w')
         ttk.Button(a, text=T['find'], command=self.find).grid(row=0, column=2, padx=4)
         ttk.Label(a, text=T['code']).grid(row=0, column=3, sticky='w', padx=(8, 2))
         ttk.Entry(a, textvariable=self.code, width=6).grid(row=0, column=4, sticky='w')
-        ttk.Button(a, text=T['send_tile'], command=self.send_tile).grid(row=1, column=0, columnspan=2,
-                                                                        pady=(6, 0), sticky='we')
-        ttk.Button(a, text=T['send_game'], command=self.send_game).grid(row=1, column=2, columnspan=2,
-                                                                        pady=(6, 0), padx=4, sticky='we')
-        self.stop_btn = ttk.Button(a, text=T['stop'], command=self.stop, state='disabled')
-        self.stop_btn.grid(row=1, column=4, pady=(6, 0), sticky='we')
+        # what goes: the tile (the generated one or a ready file), optionally a
+        # game drawer; then Send / Stop
+        row = ttk.Frame(a)
+        row.grid(row=1, column=0, columnspan=5, pady=(6, 0), sticky='we')
+        self.tile_btn = ttk.Button(row, text=T['add_tile'], command=self.add_tile)
+        self.tile_btn.pack(side='left')
+        ttk.Button(row, text=T['add_game'], command=self.add_game).pack(side='left', padx=4)
+        ttk.Button(row, text=T['send'], command=self.send).pack(side='left')
+        self.stop_btn = ttk.Button(row, text=T['stop'], command=self.stop, state='disabled')
+        self.stop_btn.pack(side='left', padx=4)
+        self.what_tile = tk.StringVar()
+        self.what_game = tk.StringVar()
+        ttk.Label(a, textvariable=self.what_tile).grid(row=2, column=0, columnspan=5, sticky='w', pady=(4, 0))
+        ttk.Label(a, textvariable=self.what_game).grid(row=3, column=0, columnspan=5, sticky='w')
         self.bar = ttk.Progressbar(a, maximum=1000, length=200)
-        self.bar.grid(row=2, column=0, columnspan=5, pady=(6, 0), sticky='we')
+        self.bar.grid(row=4, column=0, columnspan=5, pady=(6, 0), sticky='we')
+        self.ready_tile = None                     # (PNG bytes, file) of a ready tile, None = generated
+        self.game_dir = ''
+        self.show_what()
 
-        bottom = ttk.Frame(f)
-        bottom.grid(row=12, column=0, columnspan=4, pady=(6, 0), sticky='we')
+        bottom = ttk.Frame(top)
+        bottom.grid(row=2, column=0, pady=(8, 0), sticky='we')
         ttk.Label(bottom, textvariable=self.status, foreground='#555', wraplength=520).pack(side='left')
         self.update_btn = ttk.Button(bottom, text=T['update'], command=self.do_update)
         ttk.Button(bottom, text=T['server'], command=self.server_dialog).pack(side='right')
@@ -671,32 +704,72 @@ class App:
     def stop(self):
         self.stop_send = True
 
-    def send_tile(self):
-        t = self.target()
-        if t is None or self.sending:
-            return
-        png = png_bytes(self.tile())
-        name = self.name.get().strip() or 'tile'
-        try:
-            with ws.Sender(t[0], t[1]) as s:
-                path = s.send_tile(png, name)
-            self.status.set(T['tile_sent'] % path)
-        except (ws.SendError, OSError) as e:
-            self.status.set(T['send_fail'] % e)
+    def show_what(self):
+        if self.ready_tile is None:
+            self.what_tile.set(T['tile_gen'])
+        else:
+            self.what_tile.set(T['tile_file'] % os.path.basename(self.ready_tile[1]))
+        self.what_game.set(T['game_dir'] % self.game_dir if self.game_dir else T['game_none'])
 
-    def send_game(self):
-        t = self.target()
-        if t is None or self.sending:
+    def add_tile(self):
+        """Which tile goes: the one of the preview, or a ready file of the PC."""
+        m = tk.Menu(self.root, tearoff=0)
+        m.add_command(label=T['tile_use_gen'], command=self.use_generated)
+        m.add_command(label=T['tile_use_file'], command=self.use_file)
+        b = self.tile_btn
+        m.tk_popup(b.winfo_rootx(), b.winfo_rooty() + b.winfo_height())
+
+    def use_generated(self):
+        self.ready_tile = None
+        self.show_what()
+
+    def use_file(self):
+        p = filedialog.askopenfilename(filetypes=[('Pictures', '*.png *.jpg *.jpeg *.webp *.bmp *.gif *.iff'),
+                                                  ('*', '*.*')])
+        if not p:
             return
+        try:
+            im = Image.open(p)
+            # a tile of WARP HUB as it is; anything else made one (224x140, 256 colours)
+            if im.size == (W, H) and im.format == 'PNG' and im.mode == 'P':
+                with open(p, 'rb') as f:
+                    data = f.read()
+            else:
+                data = png_bytes(im.convert('RGB').resize((W, H), Image.LANCZOS)
+                                 .quantize(256, method=Image.MEDIANCUT, dither=Image.NONE))
+        except OSError as e:
+            messagebox.showerror('WARP HUB Game Loader', str(e))
+            return
+        self.ready_tile = (data, p)
+        self.show_what()
+
+    def add_game(self):
         folder = filedialog.askdirectory(title=T['pick_game'])
         if not folder:
             return
+        self.game_dir = folder
         if not self.name.get().strip():
             self.name.set(os.path.basename(folder.rstrip('\\/')))
-        png = png_bytes(self.tile())
+        self.show_what()
+
+    def send(self):
+        """The tile alone, or the game drawer with the tile."""
+        t = self.target()
+        if t is None or self.sending:
+            return
+        png = self.ready_tile[0] if self.ready_tile else png_bytes(self.tile())
+        if not self.game_dir:
+            name = self.name.get().strip() or 'tile'
+            try:
+                with ws.Sender(t[0], t[1]) as s:
+                    path = s.send_tile(png, name)
+                self.status.set(T['tile_sent'] % path)
+            except (ws.SendError, OSError) as e:
+                self.status.set(T['send_fail'] % e)
+            return
         kind = 'software' if self.kind.get() == 'soft' else 'game'
         self.busy(True)
-        self.go_send(t, folder, kind, png, False)
+        self.go_send(t, self.game_dir, kind, png, False)
 
     def go_send(self, t, folder, kind, png, overwrite):
         name = os.path.basename(folder.rstrip('\\/'))
@@ -709,7 +782,7 @@ class App:
                 with ws.Sender(t[0], t[1]) as s:
                     drawer, prog = s.send_game(folder, kind, png, overwrite, progress,
                                                lambda: self.stop_send)
-                self.root.after(0, lambda: self.sent(T['game_sent'] % (drawer, prog)))
+                self.root.after(0, lambda: self.game_done(T['game_sent'] % (drawer, prog)))
             except ws.SendError as e:
                 if str(e) == 'exists' and not overwrite:
                     self.root.after(0, lambda: self.ask_overwrite(t, folder, kind, png, name))
@@ -733,6 +806,11 @@ class App:
     def sent(self, text):
         self.busy(False)
         self.status.set(text)
+
+    def game_done(self, text):
+        self.game_dir = ''                       # the next game is chosen again
+        self.show_what()
+        self.sent(text)
 
     # --- the private server (RP4): settings and update
     def server_dialog(self):
@@ -800,7 +878,8 @@ class App:
         if v and newer(v, GAME_LOADER_VERSION):
             self.new = val
             self.status.set(T['new_version'] % v)
-            self.update_btn.pack(side='right', padx=4)
+            if FROZEN:                           # the sources (a developer) are updated by git
+                self.update_btn.pack(side='right', padx=4)
         elif loud:
             self.status.set(T['up_to_date'] % GAME_LOADER_VERSION)
 
@@ -818,7 +897,10 @@ class App:
             messagebox.showerror('WARP HUB Game Loader', str(e))
             return
         if messagebox.askyesno('WARP HUB Game Loader', T['updated'] % v):
-            subprocess.Popen([sys.executable, os.path.join(HERE, 'game_loader.pyw')])
+            if FROZEN:
+                subprocess.Popen([os.path.join(HERE, EXE)])
+            else:
+                subprocess.Popen([sys.executable, os.path.join(HERE, 'game_loader.pyw')])
             self.root.destroy()
 
 

@@ -1,1 +1,4 @@
-- WARP HUB Game Loader 1.0: kafelki dla grupy Wlasne, wysylanie kafelka i gry do Amigi (WARP HUB 0.28+), aktualizacja z serwera RP4.
+- 1.1: jeden plik WarpHubGameLoader.exe (bez instalowania Pythona); dwa osobne panele: Generator kafelka
+  i Wysylanie do Amigi; przyciski Dodaj kafelek (wygenerowany albo gotowy z komputera), Dodaj katalog
+  z gra, Wyslij, Przerwij.
+- 1.0: kafelki dla grupy Wlasne, wysylanie kafelka i gry do Amigi (WARP HUB 0.28+), aktualizacja z RP4.

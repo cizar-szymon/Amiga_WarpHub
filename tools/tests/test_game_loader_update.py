@@ -55,8 +55,15 @@ class GameLoaderUpdateTest(unittest.TestCase):
             f.write('# new protocol\n')
         with open(os.path.join(cls.src, 'game_loader_notes.txt'), 'w', encoding='utf-8') as f:
             f.write('- nowa wersja testowa\n')
+        # the one-file exe, newer than its sources (else it is not sent)
+        cls.exe_dir = os.path.join(cls.src, 'build')
+        os.makedirs(cls.exe_dir)
+        with open(os.path.join(cls.exe_dir, make_private.PC_EXE), 'wb') as f:
+            f.write(b'MZ new exe' + bytes(1000))
+        later = time.time() + 5
+        os.utime(os.path.join(cls.exe_dir, make_private.PC_EXE), (later, later))
         with redirect_stdout(io.StringIO()):
-            make_private.pc_program(cls.src, www, print)
+            make_private.pc_program(cls.src, www, print, cls.exe_dir)
         cls.port = free_port()
         out = io.StringIO()
         with redirect_stdout(out):
@@ -110,7 +117,7 @@ class GameLoaderUpdateTest(unittest.TestCase):
             v, files, notes = self.version(key)
             self.assertEqual(v, '1.1')
             self.assertTrue(gl.newer(v, '1.0'))
-            self.assertEqual([f[0] for f in files], ['game_loader.pyw', 'warphub_send.py'])
+            self.assertEqual([f[0] for f in files], ['WarpHubGameLoader.exe'])
             self.assertEqual(notes, ['- nowa wersja testowa'])
 
     def test_wrong_and_expired_key(self):
@@ -129,23 +136,38 @@ class GameLoaderUpdateTest(unittest.TestCase):
     def test_install(self):
         where = tempfile.mkdtemp()
         try:
-            with open(os.path.join(where, 'game_loader.pyw'), 'w') as f:
+            with open(os.path.join(where, 'WarpHubGameLoader.exe'), 'w') as f:
                 f.write('old')
             _, files, _ = self.version(self.code_alpha)
             # a wrong checksum: nothing replaced
             bad = [(n, s, '0' * 64) for n, s, _ in files]
             with self.assertRaises(gl.ServerError):
                 gl.install_update(self.server, self.code_alpha, self.pin, bad, where)
-            with open(os.path.join(where, 'game_loader.pyw')) as f:
+            with open(os.path.join(where, 'WarpHubGameLoader.exe')) as f:
                 self.assertEqual(f.read(), 'old')
             gl.install_update(self.server, self.code_alpha, self.pin, files, where)
             for name, size, sha in files:
                 with open(os.path.join(where, name), 'rb') as f:
                     self.assertEqual(hashlib.sha256(f.read()).hexdigest(), sha)
-            with open(os.path.join(where, 'game_loader.pyw.old')) as f:
+            with open(os.path.join(where, 'WarpHubGameLoader.exe.old')) as f:
                 self.assertEqual(f.read(), 'old')
         finally:
             shutil.rmtree(where, ignore_errors=True)
+
+    def test_old_exe_not_sent(self):
+        www = tempfile.mkdtemp()
+        old = time.time() - 100
+        os.utime(os.path.join(self.exe_dir, make_private.PC_EXE), (old, old))
+        try:
+            out = io.StringIO()
+            with redirect_stdout(out):
+                make_private.pc_program(self.src, www, print, self.exe_dir)
+            self.assertIn('older than its sources', out.getvalue())
+            self.assertFalse(os.path.exists(os.path.join(www, 'pc')))
+        finally:
+            later = time.time() + 5
+            os.utime(os.path.join(self.exe_dir, make_private.PC_EXE), (later, later))
+            shutil.rmtree(www, ignore_errors=True)
 
     def test_settings_key_encrypted(self):
         path = os.path.join(tempfile.mkdtemp(), 'game_loader.ini')
