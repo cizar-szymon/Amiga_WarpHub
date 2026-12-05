@@ -2,6 +2,7 @@
 (tools/private_server.py on a test port, www/pc/gameloader made by
 make_private.pc_program), with the same keys as WARP HUB."""
 import hashlib
+import importlib.machinery
 import importlib.util
 import io
 import os
@@ -20,12 +21,21 @@ import make_private  # noqa: E402
 import private_server as ps  # noqa: E402
 from test_private_server import CATALOG, free_port  # noqa: E402
 
-spec = importlib.util.spec_from_file_location('game_loader', os.path.join(TOOLS, 'game_loader.pyw'))
-gl = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(gl)
+try:
+    import tkinter  # noqa: F401  (the program has a window; some Pythons come without Tk)
+except ImportError:
+    tkinter = None
+gl = None
+if tkinter is not None:
+    # .pyw is a module only on Windows: the loader is given by hand (GitHub runs Linux)
+    _loader = importlib.machinery.SourceFileLoader('game_loader', os.path.join(TOOLS, 'game_loader.pyw'))
+    spec = importlib.util.spec_from_loader('game_loader', _loader)
+    gl = importlib.util.module_from_spec(spec)
+    _loader.exec_module(gl)
 
 
 @unittest.skipUnless(shutil.which('openssl'), 'needs openssl (setup)')
+@unittest.skipIf(gl is None, 'needs tkinter')
 class GameLoaderUpdateTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
