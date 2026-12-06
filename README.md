@@ -89,7 +89,8 @@ python -m unittest discover -s tools/tests
 ## Your port in WARP HUB
 
 Authors of Amiga ports on GitHub: how to prepare a release so that WARP HUB can install and
-update it, and how to get it added - **[docs/FOR_PORT_AUTHORS.md](docs/FOR_PORT_AUTHORS.md)**.
+update it, and how to get it added - **[docs/FOR_PORT_AUTHORS.md](docs/FOR_PORT_AUTHORS.md)**
+(po polsku: [docs/FOR_PORT_AUTHORS_pl.md](docs/FOR_PORT_AUTHORS_pl.md)).
 
 ## Building
 

@@ -204,3 +204,5 @@ then appears in WARP HUB after the next hourly run.
 ## Questions
 
 Open an issue in https://github.com/cizar-szymon/Amiga_WarpHub/issues.
+
+*Polish version: [FOR_PORT_AUTHORS_pl.md](FOR_PORT_AUTHORS_pl.md).*
