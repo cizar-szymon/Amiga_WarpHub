@@ -469,8 +469,13 @@ static int put_in_place(HubGame *g, const char *dest, const char *old_version,
         full_name(old, sizeof(old), dest, rel, "");
         DeleteFile((CONST_STRPTR)old);
         if (!Rename((CONST_STRPTR)to, (CONST_STRPTR)old)) DeleteFile((CONST_STRPTR)to);
-      } else {
-        DeleteFile((CONST_STRPTR)to);
+      } else if (!DeleteFile((CONST_STRPTR)to)) {
+        /* in use: WARP HUB updating itself keeps its default tiles open
+         * (WarpHub-mygame.png: error 203 at the rename, 0.28 -> 0.29). An open
+         * file can be renamed: it goes away as <name>.old, the new one in */
+        snprintf(old, sizeof(old), "%s.old", to);
+        DeleteFile((CONST_STRPTR)old);
+        Rename((CONST_STRPTR)to, (CONST_STRPTR)old);
       }
     }
     if (!Rename((CONST_STRPTR)from, (CONST_STRPTR)to)) {

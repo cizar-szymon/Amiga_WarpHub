@@ -88,7 +88,7 @@
 
 extern struct WBStartup *_WBenchMsg;
 
-#define WARPHUB_VERSION "0.29"   /* tools/make_release.py reads it */
+#define WARPHUB_VERSION "0.30"   /* tools/make_release.py reads it */
 const char version_tag[] = "$VER: WarpHub " WARPHUB_VERSION " (19.11.2026)";
 static int single_take(void);          /* one WARP HUB in the system (near main) */
 static void single_release(void);
@@ -5275,6 +5275,37 @@ static void single_release(void)
   single_port = NULL;
 }
 
+/* The default tiles at the start, before anything opens them. WARP HUB 0.28 /
+ * 0.29 updating itself could not replace a tile it kept open (error 203): the
+ * new one stayed as <tile>.upd - put in place now when it is a whole PNG (the
+ * signature and IEND at the end; a cut download stays for the next update).
+ * Since 0.30 an open tile goes away as <tile>.old: deleted here. */
+static void finish_left_tiles(void)
+{
+  static const char *const names[] = {"PROGDIR:WarpHub-mygame.png", "PROGDIR:WarpHub-mysoft.png"};
+  static const UBYTE sig[8] = {0x89, 'P', 'N', 'G', 13, 10, 26, 10};
+  char upd[48];
+  UBYTE head[8], tail[8];
+  int i;
+  for (i = 0; i < 2; i++) {
+    BPTR fh;
+    LONG n1, n2 = 0;
+    snprintf(upd, sizeof(upd), "%s.old", names[i]);
+    DeleteFile((CONST_STRPTR)upd);
+    snprintf(upd, sizeof(upd), "%s.upd", names[i]);
+    fh = Open((CONST_STRPTR)upd, MODE_OLDFILE);
+    if (fh == 0) continue;
+    n1 = Read(fh, head, 8);
+    if (Seek(fh, -8, OFFSET_END) >= 0) n2 = Read(fh, tail, 8);
+    Close(fh);
+    if (n1 == 8 && n2 == 8 && memcmp(head, sig, 8) == 0 && memcmp(tail, "IEND", 4) == 0) {
+      DeleteFile((CONST_STRPTR)names[i]);
+      if (Rename((CONST_STRPTR)upd, (CONST_STRPTR)names[i]))
+        times_log("%s: the tile left by the update put in place", names[i]);
+    }
+  }
+}
+
 int main(void)
 {
   ULONG win_sig = 0, work_mask, sigs;
@@ -5330,6 +5361,7 @@ int main(void)
   times_log("WARP HUB %s, start", WARPHUB_VERSION);
   times_log("card: %s (warp %d, type %d, arm %d)", card.warp ? card.name : "no Warp card",
             card.warp, card.type, card.arm);
+  finish_left_tiles();
   hub_mine_load(&mygames, MY_FILE);
   load_cached_catalog();
   if (cat == NULL && mygames.n > 0) {

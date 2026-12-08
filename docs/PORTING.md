@@ -1497,6 +1497,20 @@ the right message; to the game server - "Sent: report 29", shown on /warphub. Th
   two entries, a 320x200 PNG scaled to 224x140, the other without a tile; group 3 (Available) without them;
   closed with Esc. Not tested: the Add / Edit window and Run (need the mouse) - for the user.
 
+## 0.30: the self-update with a default tile shown (8.12.2026, user's report)
+
+- **"Cannot put WarpHub/WarpHub-mygame.png in place (error 203)"** (user's photo, update 0.28 -> 0.29 in
+  `SYS:WarpApps`): the running WARP HUB keeps the default tiles of My Games open (datatype objects of the
+  tiles), the default game tile changed in 0.29; `put_in_place` (`hub_install.c`) could not delete the open
+  file and the rename of `.upd` gave 203. The program and the rest went in; the new tile stayed as
+  `WarpHub-mygame.png.upd`.
+- **Fix:** when the old file cannot be deleted it is renamed to `<name>.old` (an open file can be renamed)
+  and the new one goes in. At the start (`finish_left_tiles()` in `warphub.c`, before the tiles are opened)
+  WARP HUB deletes `WarpHub-mygame.png.old` / `-mysoft.png.old` and puts a left `.upd` in place when it is a
+  whole PNG (signature + `IEND` at the end) - so an Amiga stuck after 0.29 fixes itself after 0.30 and a
+  restart (0.29 still hits 203 while installing 0.30, the new program then fixes it).
+- **Tests, Amiga 1** (`RAM:WarpHub-test/WHTest` 0.30 `MULTI TIMES`, an own game with the default tile, the 0.27 game tile): (1) `WarpHubCLI INSTALL warphub TO RAM:WarpHub-test` while the GUI showed the tile - "Done", the old tile as `WarpHub-mygame.png.old` (19 067 B), the new one in place (20 868 B); (2) the old tile + the new one as `.upd` + `.old`, start: "the tile left by the update put in place", `.upd` and `.old` gone, the tile the same as in the release (cmp). Test drawer removed.
+
 ## 0.29: the PC program from the Amiga, Game Loader for Linux (5.12.2026, user's decision)
 
 - **The button "Program for the PC..."** in the window Add / Edit (decisions: the Amiga gives the file to
