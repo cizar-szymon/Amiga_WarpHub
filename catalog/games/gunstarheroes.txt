@@ -1,0 +1,16 @@
+# WARP HUB: Gunstar Heroes (format: tools/game_files.py)
+NAME en Gunstar Heroes
+DESC en Gunstar Heroes (Treasure / Sega, 1993) from the Mega Drive: the original code runs natively on the 68060, 60 frames per second, with the console's raster effects. Two players at once (player 2 joins during a stage): two joysticks, or joystick and keyboard; CD32 pad. Settings window for both players, English or Polish game texts. Needs the Mega Drive ROM (USA, not included); without the recordings of the game sounds it runs without sound. Beta.
+DESC pl Gunstar Heroes (Treasure / Sega, 1993) z Mega Drive: oryginalny kod działa wprost na 68060, 60 klatek na sekundę, z efektami rastrowymi konsoli. Dwóch graczy naraz (gracz 2 dołącza w trakcie etapu): dwa joysticki albo joystick i klawiatura; pad CD32. Okno ustawień dla obu graczy, napisy w grze po angielsku albo po polsku. Potrzebny ROM Mega Drive (wersja USA, nie dołączony); bez nagrań dźwięków gry działa bez dźwięku. Wersja testowa.
+DESC de Gunstar Heroes (Treasure / Sega, 1993) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, 60 Bilder pro Sekunde, mit den Rastereffekten der Konsole. Zwei Spieler gleichzeitig (Spieler 2 steigt während eines Levels ein): zwei Joysticks oder Joystick und Tastatur; CD32-Pad. Einstellungsfenster für beide Spieler, Spieltexte auf Englisch oder Polnisch. Benötigt das Mega-Drive-ROM (USA, nicht enthalten); ohne die Aufnahmen der Spielsounds läuft es ohne Ton. Beta.
+TAGS warp
+REQ en 68060, Fast RAM
+REQ en AmigaOS 3.2, RTG, mmu.library
+REQ pl 68060, Fast RAM
+REQ pl AmigaOS 3.2, RTG, mmu.library
+REQ de 68060, Fast RAM
+REQ de AmigaOS 3.2, RTG, mmu.library
+REPO cizar-szymon/Amiga_Game_GunstarHeroes
+ORDER 81
+LOCAL Gunstar Heroes
+IMAGE-SOURCE Gunstar Heroes/private/Kafelek.jpeg
