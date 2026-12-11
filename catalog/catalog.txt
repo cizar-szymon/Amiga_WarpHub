@@ -1433,6 +1433,49 @@ FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N SoR
 FILE 257 37b9304754515a8dff5a22101e0d7e7dcbe0ef6ba4b369d3b0c7cabb7ef198a0 N SoR2/rom/ReadMe.txt
 FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N SoR2/sounds/ReadMe.txt
 END
+GAME gunstarheroes
+NAME en Gunstar Heroes
+DESC en Gunstar Heroes (Treasure / Sega, 1993) from the Mega Drive: the original code runs natively on the 68060, 60 frames per second, with the console's raster effects. Two players at once (player 2 joins during a stage): two joysticks, or joystick and keyboard; CD32 pad. Settings window for both players, English or Polish game texts. Needs the Mega Drive ROM (USA, not included); without the recordings of the game sounds it runs without sound. Beta.
+DESC pl Gunstar Heroes (Treasure / Sega, 1993) z Mega Drive: oryginalny kod działa wprost na 68060, 60 klatek na sekundę, z efektami rastrowymi konsoli. Dwóch graczy naraz (gracz 2 dołącza w trakcie etapu): dwa joysticki albo joystick i klawiatura; pad CD32. Okno ustawień dla obu graczy, napisy w grze po angielsku albo po polsku. Potrzebny ROM Mega Drive (wersja USA, nie dołączony); bez nagrań dźwięków gry działa bez dźwięku. Wersja testowa.
+DESC de Gunstar Heroes (Treasure / Sega, 1993) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, 60 Bilder pro Sekunde, mit den Rastereffekten der Konsole. Zwei Spieler gleichzeitig (Spieler 2 steigt während eines Levels ein): zwei Joysticks oder Joystick und Tastatur; CD32-Pad. Einstellungsfenster für beide Spieler, Spieltexte auf Englisch oder Polnisch. Benötigt das Mega-Drive-ROM (USA, nicht enthalten); ohne die Aufnahmen der Spielsounds läuft es ohne Ton. Beta.
+TAGS warp,warp1260,warp1240,warp1260x,warp7060
+REQ en 68060, Fast RAM
+REQ en AmigaOS 3.2, RTG, mmu.library
+REQ pl 68060, Fast RAM
+REQ pl AmigaOS 3.2, RTG, mmu.library
+REQ de 68060, Fast RAM
+REQ de AmigaOS 3.2, RTG, mmu.library
+REPO cizar-szymon/Amiga_Game_GunstarHeroes
+BRANCH main
+VERSION 0.01
+ZIP GunstarHeroes-0.01.zip 212698
+SIZE 366745
+IMAGE 20898 f53f1fd700ccf2e1d6bda1619b0767d750eb44fe9f5d36a6917bd6456c1f1735 images/gunstarheroes.png
+NOTES en GunstarHeroes/doc/GunstarHeroes_release_en.txt
+NOTES pl GunstarHeroes/doc/GunstarHeroes_release.txt
+NOTES de GunstarHeroes/doc/GunstarHeroes_release_de.txt
+README GunstarHeroes/rom/ReadMe.txt
+README GunstarHeroes/sounds/ReadMe.txt
+FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K GunstarHeroes.info
+FILE 33168 8f05cdfdf17489da9cc9e82c1fee6ebf61e819c2559aa670d78986f3a33b98b4 N GunstarHeroes/GunstarHeroes
+FILE 5900 7a6954aaa27473e5fc820434dbe765b1b2625be009f9f2fec1524fdff0f834db K GunstarHeroes/GunstarHeroes.info
+FILE 248344 be0a1706b4ec0aae6d515146f09a462ed4222e2bf67008354340837fbb641a4c N GunstarHeroes/GunstarHeroesNative
+FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N GunstarHeroes/WarpReport
+FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N GunstarHeroes/doc.info
+FILE 18431 189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b N GunstarHeroes/doc/COPYING
+FILE 4478 68a4a3f26f4c2b8b24f1ae031d2db4a5075ff3df7ac637e4a7177c67b0c334ca N GunstarHeroes/doc/GunstarHeroes.txt
+FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N GunstarHeroes/doc/GunstarHeroes.txt.info
+FILE 4690 56f1c3a7fd7a989811bd2240021acb58a13d3f15457c58a1d6d0cb19ac0e9439 N GunstarHeroes/doc/GunstarHeroes_en.txt
+FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N GunstarHeroes/doc/GunstarHeroes_en.txt.info
+FILE 1197 4d5b8fc215bfe8650afcf4eb6e2614051e33c8d128039fe8a815f501831305e5 N GunstarHeroes/doc/GunstarHeroes_release.txt
+FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N GunstarHeroes/doc/GunstarHeroes_release.txt.info
+FILE 1331 16e75b683f4a2e90ad8a3ac79a9e4d708dba6e56228a23f1ebae86dba3b77215 N GunstarHeroes/doc/GunstarHeroes_release_de.txt
+FILE 1264 c479456c6a29969db4d89dde54d0bfcad92e6ad845dfe607ed95d9d8054957fe N GunstarHeroes/doc/GunstarHeroes_release_en.txt
+FILE 1021 ef7f8364d20fe19ef595ce5a99f86361182bdd64048e962b120db1fd8c7a7571 N GunstarHeroes/doc/Install.txt
+FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N GunstarHeroes/doc/Install.txt.info
+FILE 257 14a62b80b4b1ff82937e3f5ac3ad453dc2627b4bdaae39428c4a293aa8634621 N GunstarHeroes/rom/ReadMe.txt
+FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N GunstarHeroes/sounds/ReadMe.txt
+END
 GAME zod
 NAME en Zod Engine (Z)
 DESC en Z, the real-time strategy of the Bitmap Brothers, on the Zod Engine: robots, forts and territories.
