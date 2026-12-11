@@ -1447,9 +1447,9 @@ REQ de 68060, Fast RAM
 REQ de AmigaOS 3.2, RTG, mmu.library
 REPO cizar-szymon/Amiga_Game_GunstarHeroes
 BRANCH main
-VERSION 0.01
-ZIP GunstarHeroes-0.01.zip 212698
-SIZE 366745
+VERSION 0.02
+ZIP GunstarHeroes-0.02.zip 214695
+SIZE 370521
 IMAGE 20898 f53f1fd700ccf2e1d6bda1619b0767d750eb44fe9f5d36a6917bd6456c1f1735 images/gunstarheroes.png
 NOTES en GunstarHeroes/doc/GunstarHeroes_release_en.txt
 NOTES pl GunstarHeroes/doc/GunstarHeroes_release.txt
@@ -1457,9 +1457,9 @@ NOTES de GunstarHeroes/doc/GunstarHeroes_release_de.txt
 README GunstarHeroes/rom/ReadMe.txt
 README GunstarHeroes/sounds/ReadMe.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K GunstarHeroes.info
-FILE 33168 8f05cdfdf17489da9cc9e82c1fee6ebf61e819c2559aa670d78986f3a33b98b4 N GunstarHeroes/GunstarHeroes
+FILE 33168 03b0f42d4571455cf5db9b0f5171acdae52e474cf6e3a3c4c254c554f3d8fe03 N GunstarHeroes/GunstarHeroes
 FILE 5900 7a6954aaa27473e5fc820434dbe765b1b2625be009f9f2fec1524fdff0f834db K GunstarHeroes/GunstarHeroes.info
-FILE 248344 be0a1706b4ec0aae6d515146f09a462ed4222e2bf67008354340837fbb641a4c N GunstarHeroes/GunstarHeroesNative
+FILE 251840 d915f048146820aa64175ab2d728ab9fa98f46f89bc632cb963271a52081365e N GunstarHeroes/GunstarHeroesNative
 FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N GunstarHeroes/WarpReport
 FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N GunstarHeroes/doc.info
 FILE 18431 189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b N GunstarHeroes/doc/COPYING
@@ -1467,14 +1467,57 @@ FILE 4478 68a4a3f26f4c2b8b24f1ae031d2db4a5075ff3df7ac637e4a7177c67b0c334ca N Gun
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N GunstarHeroes/doc/GunstarHeroes.txt.info
 FILE 4690 56f1c3a7fd7a989811bd2240021acb58a13d3f15457c58a1d6d0cb19ac0e9439 N GunstarHeroes/doc/GunstarHeroes_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N GunstarHeroes/doc/GunstarHeroes_en.txt.info
-FILE 1197 4d5b8fc215bfe8650afcf4eb6e2614051e33c8d128039fe8a815f501831305e5 N GunstarHeroes/doc/GunstarHeroes_release.txt
+FILE 1294 7b5e445aac5d5b307b5d08170c52e6b8511e83ff2314dc1ac2214c79b3ac3f0f N GunstarHeroes/doc/GunstarHeroes_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N GunstarHeroes/doc/GunstarHeroes_release.txt.info
-FILE 1331 16e75b683f4a2e90ad8a3ac79a9e4d708dba6e56228a23f1ebae86dba3b77215 N GunstarHeroes/doc/GunstarHeroes_release_de.txt
-FILE 1264 c479456c6a29969db4d89dde54d0bfcad92e6ad845dfe607ed95d9d8054957fe N GunstarHeroes/doc/GunstarHeroes_release_en.txt
+FILE 1426 2d67e9cfdfda9a9b55cff9e1f5974e1ba81c64a09ade46458d2e4a2c20349698 N GunstarHeroes/doc/GunstarHeroes_release_de.txt
+FILE 1352 c1c22c953d39c6de42472184906d2501b184e795ced55d4a39fdf1106e2bf334 N GunstarHeroes/doc/GunstarHeroes_release_en.txt
 FILE 1021 ef7f8364d20fe19ef595ce5a99f86361182bdd64048e962b120db1fd8c7a7571 N GunstarHeroes/doc/Install.txt
 FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N GunstarHeroes/doc/Install.txt.info
 FILE 257 14a62b80b4b1ff82937e3f5ac3ad453dc2627b4bdaae39428c4a293aa8634621 N GunstarHeroes/rom/ReadMe.txt
 FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N GunstarHeroes/sounds/ReadMe.txt
+END
+GAME earthwormjim
+NAME en Earthworm Jim
+DESC en Earthworm Jim (Shiny Entertainment / Playmates, 1994) from the Mega Drive: the original code runs natively on the 68060, the game always at full speed (60 frames per second); in the stages with column scrolling the picture runs at about 40 frames per second. Keyboard, joystick or CD32 pad; settings window in Polish or English. Needs the Mega Drive ROM (USA, not included); without the recordings of the game sounds it runs without sound. Beta.
+DESC pl Earthworm Jim (Shiny Entertainment / Playmates, 1994) z Mega Drive: oryginalny kod działa wprost na 68060, gra zawsze w pełnym tempie (60 klatek na sekundę); w etapach z przewijaniem kolumnami obraz ok. 40 klatek na sekundę. Klawiatura, joystick albo pad CD32; okno ustawień po polsku albo po angielsku. Potrzebny ROM Mega Drive (wersja USA, nie dołączony); bez nagrań dźwięków gry działa bez dźwięku. Wersja testowa.
+DESC de Earthworm Jim (Shiny Entertainment / Playmates, 1994) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, das Spiel immer in vollem Tempo (60 Bilder pro Sekunde); in den Leveln mit spaltenweisem Scrollen etwa 40 Bilder pro Sekunde. Tastatur, Joystick oder CD32-Pad; Einstellungsfenster auf Polnisch oder Englisch. Benötigt das Mega-Drive-ROM (USA, nicht enthalten); ohne die Aufnahmen der Spielsounds läuft es ohne Ton. Beta.
+TAGS warp,warp1260,warp1240,warp1260x,warp7060
+REQ en 68060, Fast RAM
+REQ en AmigaOS 3.2, RTG, mmu.library
+REQ pl 68060, Fast RAM
+REQ pl AmigaOS 3.2, RTG, mmu.library
+REQ de 68060, Fast RAM
+REQ de AmigaOS 3.2, RTG, mmu.library
+REPO cizar-szymon/Amiga_Game_EarthwormJim
+BRANCH main
+VERSION 0.01
+ZIP EarthwormJim-0.01.zip 199409
+SIZE 347442
+IMAGE 22912 f37c1ac83801042151581e5f49782fc6ef01e97c53702acc485520060d5697b1 images/earthwormjim.png
+NOTES en EarthwormJim/doc/EarthwormJim_release_en.txt
+NOTES pl EarthwormJim/doc/EarthwormJim_release.txt
+NOTES de EarthwormJim/doc/EarthwormJim_release_de.txt
+README EarthwormJim/rom/ReadMe.txt
+README EarthwormJim/sounds/ReadMe.txt
+FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K EarthwormJim.info
+FILE 32072 4a0834336068123604123e67a7f4071c3a9ef89f59741aa4766bc152491b2e4a N EarthwormJim/EarthwormJim
+FILE 2980 4495ee32c4532e4eff4a5d5cbd1067559b84d5922619ba25c290928ad07141a1 K EarthwormJim/EarthwormJim.info
+FILE 234936 fe6c4688fc3f53180107f7c22d0d994f443fba89ac9f059a238d6263be04fd76 N EarthwormJim/EarthwormJimNative
+FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N EarthwormJim/WarpReport
+FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N EarthwormJim/doc.info
+FILE 18431 189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b N EarthwormJim/doc/COPYING
+FILE 3738 3aa22050cd4cb40604120de1af3f375de28a70624c65c716df72ad52a6421af1 N EarthwormJim/doc/EarthwormJim.txt
+FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N EarthwormJim/doc/EarthwormJim.txt.info
+FILE 3867 9ea12cd7a3f091cf8e974acc530c35aba5e58103524da246c62d3d7e3b3eabab N EarthwormJim/doc/EarthwormJim_en.txt
+FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N EarthwormJim/doc/EarthwormJim_en.txt.info
+FILE 1099 637f8918cae99fd2674597c0acfa73b032e6292d53535266335347fe763f0a29 N EarthwormJim/doc/EarthwormJim_release.txt
+FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N EarthwormJim/doc/EarthwormJim_release.txt.info
+FILE 1221 a782743e16d534df742916fd107bf13706895b28528372ecaebb09dcf4d53f2a N EarthwormJim/doc/EarthwormJim_release_de.txt
+FILE 1177 80abc3cc7e3438eae8714d32a6e09dd61b24f4fdeffef36bace7a0dd51ba2f39 N EarthwormJim/doc/EarthwormJim_release_en.txt
+FILE 1005 bf1872ad05647dc1069ae3c578b2e665fd7e39eee6d89620c447584096c75813 N EarthwormJim/doc/Install.txt
+FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N EarthwormJim/doc/Install.txt.info
+FILE 247 cd16a1ebacd7e8350a7d829f0061c22b1f88639bce151fbc14690ff7a1f6b44c N EarthwormJim/rom/ReadMe.txt
+FILE 209 dd7b3f3e080bec05cf5e20c8debc13a6d237281ad930696b76166442ad67c3b8 N EarthwormJim/sounds/ReadMe.txt
 END
 GAME zod
 NAME en Zod Engine (Z)
