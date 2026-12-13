@@ -91,6 +91,9 @@ Danych gier i ROM-ow WARP HUB nie rozprowadza - instrukcja uruchomienia mowi,
 skad je wziac i gdzie polozyc.
 
 ZAINSTALOWANE GRY
+Przy pierwszym starcie WARP HUB pyta, w jakich szufladach trzymasz gry i
+programy (dowolny dysk); zmienisz je przyciskami Katalog gier / Katalog
+programow.
 Przy kazdym starcie WARP HUB przeszukuje szuflady gier i programow i rozpoznaje
 zainstalowane gry (takze zainstalowane recznie) po numerze wersji programu.
 Szuflada gry musi miec nazwe taka jak w paczce (np. Settlers).

@@ -88,7 +88,7 @@
 
 extern struct WBStartup *_WBenchMsg;
 
-#define WARPHUB_VERSION "0.30"   /* tools/make_release.py reads it */
+#define WARPHUB_VERSION "0.31"   /* tools/make_release.py reads it */
 const char version_tag[] = "$VER: WarpHub " WARPHUB_VERSION " (19.11.2026)";
 static int single_take(void);          /* one WARP HUB in the system (near main) */
 static void single_release(void);
@@ -2024,6 +2024,15 @@ static void no_class(int checkbox)
   ask(msg, TX(T_OK));
 }
 
+/* 1 = the drawer is there now (no "insert volume" requester: pr_WindowPtr is -1) */
+static int drawer_there(const char *dir)
+{
+  BPTR l = Lock((CONST_STRPTR)dir, ACCESS_READ);
+  if (l == 0) return 0;
+  UnLock(l);
+  return 1;
+}
+
 static int ask_drawer(const char *title, const char *start, char *out, int outlen)
 {
   struct FileRequester *fr;
@@ -2033,7 +2042,7 @@ static int ask_drawer(const char *title, const char *start, char *out, int outle
                                                    ASLFR_TitleText, (ULONG)title,
                                                    ASLFR_DrawersOnly, TRUE,
                                                    ASLFR_InitialDrawer,
-                                                   (ULONG)(start != NULL && start[0] ? start : "Work:"),
+                                                   (ULONG)(start != NULL && start[0] && drawer_there(start) ? start : "SYS:"),
                                                    ASLFR_SleepWindow, TRUE,
                                                    TAG_DONE);
   if (fr == NULL) return 0;
@@ -2412,7 +2421,7 @@ static int ask_file(struct Window *w2, const char *title, const char *now, const
   fr = (struct FileRequester *)AllocAslRequestTags(ASL_FileRequest,
                                                    ASLFR_Window, (ULONG)w2,
                                                    ASLFR_TitleText, (ULONG)title,
-                                                   ASLFR_InitialDrawer, (ULONG)(dir[0] ? dir : "Work:"),
+                                                   ASLFR_InitialDrawer, (ULONG)(dir[0] && drawer_there(dir) ? dir : "SYS:"),
                                                    ASLFR_InitialFile, (ULONG)file,
                                                    ASLFR_DoPatterns, pictures,
                                                    ASLFR_InitialPattern,
@@ -3392,7 +3401,8 @@ static ULONG lock_dispatch(Class *cl, Object *o, Msg msg)
     SetAPen(rp, sess_on && pens[P_GREEN] >= 0 ? pens[P_GREEN] : dp[TEXTPEN]);
     RectFill(rp, bx, by, bx + bw - 1, by + bh - 1);
     RectFill(rp, sx, st, sx + 1, by - 1);              /* left of the shackle */
-    RectFill(rp, sx + sw - 2, st, sx + sw - 1, by - 1);  /* right */
+    /* logged in: the padlock open - the right leg ends above the body */
+    RectFill(rp, sx + sw - 2, st, sx + sw - 1, sess_on ? st + (by - st) / 2 - 1 : by - 1);
     RectFill(rp, sx, st, sx + sw - 1, st + 1);         /* top */
     return 0;
   }
@@ -5238,7 +5248,36 @@ static int locale_lang(void)
 #define SINGLE_PORT_NAME "WARP HUB single"
 static struct MsgPort *single_port;
 static int single_public;              /* single_port is in the system list */
+static APTR old_winptr;                /* pr_WindowPtr before WARP HUB set it to -1 */
+static int winptr_set;
 static int multi_on;
+
+/* The first start (0.31): the drawers for games and programs chosen by the
+ * player, not assumed - not every Amiga has Work:. Asked when the drawer of
+ * the games is not set or not there now; the programs drawer with it. A
+ * cancelled requester leaves it empty: asked again at the next start, and an
+ * install asks for its drawer as before. Not in the test starts. */
+static void first_drawers(void)
+{
+  char dir[256];
+  int changed = 0;
+  if (test_key[0] || test_dir[0] || test_gamesdir[0] || test_card[0]) return;
+  if (prefs.gamesdir[0] && drawer_there(prefs.gamesdir)) return;
+  if (ask_drawer(TX(T_CHOOSE_GAMESDIR), prefs.gamesdir, dir, sizeof(dir))) {
+    strncpy(prefs.gamesdir, dir, sizeof(prefs.gamesdir) - 1);
+    prefs.gamesdir[sizeof(prefs.gamesdir) - 1] = 0;
+    changed = 1;
+  }
+  if (!prefs.appsdir[0] || !drawer_there(prefs.appsdir)) {
+    if (ask_drawer(TX(T_CHOOSE_APPSDIR), prefs.appsdir[0] ? prefs.appsdir : prefs.gamesdir,
+                   dir, sizeof(dir))) {
+      strncpy(prefs.appsdir, dir, sizeof(prefs.appsdir) - 1);
+      prefs.appsdir[sizeof(prefs.appsdir) - 1] = 0;
+      changed = 1;
+    }
+  }
+  if (changed) hub_prefs_save(&prefs, PREFS_FILE);
+}
 
 /* 1 = this is the only WARP HUB (or the check is off), 0 = another one runs and was told to come forward */
 static int single_take(void)
@@ -5382,6 +5421,15 @@ int main(void)
   }
   SetGadgetAttrs((struct Gadget *)g_lang, win, NULL, CHOOSER_Selected, lang, TAG_DONE);
   lock_add();
+  /* no "Please insert volume Work:" requesters: drawers of the prefs, of the
+   * installed games or of the ASL start may be on a volume this Amiga has not
+   * got (0.31, a player without Work:) - a missing drawer just counts as missing */
+  {
+    struct Process *me = (struct Process *)FindTask(NULL);
+    old_winptr = me->pr_WindowPtr;
+    me->pr_WindowPtr = (APTR)-1;
+    winptr_set = 1;
+  }
   /* "remember" chosen: logged in to the private source at the start */
   if (prefs.priv[0] && strlen(prefs.priv_cert) == 64 && prefs.priv_pass[0]) {
     strcpy(sess_pass, prefs.priv_pass);
@@ -5397,6 +5445,7 @@ int main(void)
     snprintf(a, sizeof(a), TX(T_FOUND), n, test_gamesdir);
     set_status(a);
   }
+  first_drawers();
   note_self();
   rescan_games(1);
   /* the first start (no FILTER yet): Installed when the player has a game or
@@ -5572,6 +5621,7 @@ int main(void)
   }
 
 out:
+  if (winptr_set) ((struct Process *)FindTask(NULL))->pr_WindowPtr = old_winptr;
   /* the language (and the rest) once more at the end: it is also saved at
    * every change, this keeps it even if that write did not go through */
   if (win_obj != NULL) {

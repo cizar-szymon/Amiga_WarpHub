@@ -1599,3 +1599,30 @@ the right message; to the game server - "Sent: report 29", shown on /warphub. Th
   - the user pressed OK and the tile is in My Games;
   - after the window closed, UDP and TCP 6833 do not answer.
   - Not tested: the windows of the PC program clicked by the user, the update from the real RP4.
+
+## 0.31: open padlock, drawers chosen at the first start (13.12.2026, user's decision)
+
+Not released yet (number raised, built, tested; no commit).
+
+- **Padlock:** logged in = the padlock **open** (the right leg of the shackle ends above the body)
+  and green as before; logged out = closed. A player (Arczi) saw no green padlock: green is drawn
+  only at the end of the whole refresh (`private_result` after the pictures), his screenshot was in
+  the middle of it. Colours on his screen were fine. The "(logged in)" title text was dropped by
+  the user: only the shape.
+- **No `Work:` assumed:** a player without a `Work:` volume got "Please insert volume Work" (the
+  ASL drawer requester started at `Work:` when no drawer was set).
+  - The main process has `pr_WindowPtr = -1` while the window is open (restored at the end): a
+    drawer on a missing volume just counts as missing, no system requester.
+  - The ASL requesters start in the drawer of the prefs only when it is there, else in `SYS:`.
+  - **First start** (`first_drawers`): when the games drawer is not set or not there, WARP HUB asks
+    for it ("Drawer of your installed games") and then for the programs drawer, saves them in
+    `WarpHub.prefs`. Cancel leaves them as they were (asked again at the next start; an install
+    asks for its drawer as before). Not in the test starts (`TESTINSTALL`, `TESTTO`, ...).
+- **Tested on Amiga 1** (A1200 + Warp 1260, `RAM:WarpHub-test/WarpHub MULTI`, beside the user's 0.30):
+  - without prefs: the games drawer requester at once, starting in `SYS:`; Esc -> the programs
+    drawer requester; Esc -> the catalog loads as usual;
+  - prefs of the user with `GAMESDIR Brak9:Games` (a volume that does not exist): no "insert volume"
+    requester, the games drawer requester came; after Esc login to RP4 ("full packages: 28");
+  - the padlock of 0.31 open and green, of 0.30 closed and green (screenshot, zoomed);
+  - the test drawer deleted afterwards (it had a copy of the prefs with the password).
+  - Not tested: choosing a drawer with the mouse (AmiAgent has none), the start from the icon.

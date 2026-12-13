@@ -1,11 +1,21 @@
 WARP HUB - Versionen
 ====================
 
-Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.30")
+Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.31")
 und in der Shell: Version SYS:WarpApps/WarpHub. Beschreibe, was
 passiert ist, mit der Versionsnummer:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.31 (13.12.2026, Beta)
+-----------------------
+- Beim ersten Start fragt WARP HUB nach der Schublade fuer die Spiele und
+  fuer die Programme (auf jeder Platte) und merkt sie sich. Die Auswahl der
+  Schublade beginnt in SYS:.
+- Eine Schublade auf einer Platte, die gerade nicht da ist, gilt als
+  fehlend: keine Bitte des Systems, die Platte einzulegen.
+- Das Schloss in der Titelleiste: angemeldet offen und gruen, sonst
+  geschlossen.
 
 0.30 (08.12.2026, Beta)
 -----------------------

@@ -98,6 +98,9 @@ Spieldaten und ROMs verteilt WARP HUB nicht - die Startanleitung sagt, woher
 du sie bekommst und wohin sie gehoeren.
 
 INSTALLIERTE SPIELE
+Beim ersten Start fragt WARP HUB, in welchen Schubladen die Spiele und
+die Programme liegen (jede Platte); die Knoepfe Spiele-Schublade /
+Programm-Schublade aendern sie.
 Bei jedem Start sieht WARP HUB in die Spiele- und Programm-Schublade und
 erkennt die installierten Spiele (auch von Hand installierte) an der Version
 ihres Programms. Die Schublade muss so heissen wie im Paket (z. B. Settlers).

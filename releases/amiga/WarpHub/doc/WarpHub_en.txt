@@ -92,6 +92,9 @@ WARP HUB does not distribute game data or ROMs - "How to start" says where to
 get them and where to put them.
 
 INSTALLED GAMES
+At the first start WARP HUB asks in which drawers you keep the games and
+the programs (any disk); the buttons Games drawer / Programs drawer change
+them.
 At every start WARP HUB looks into the games and programs drawers and
 recognises the installed games (also ones installed by hand) by the version of
 their program. The game's drawer must have the name of the package (e.g.

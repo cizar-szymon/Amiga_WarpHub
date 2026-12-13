@@ -1,10 +1,20 @@
 WARP HUB - wydania
 ==================
 
-Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.30") i w
+Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.31") i w
 Shellu: Version SYS:WarpApps/WarpHub. Opisz, co sie stalo, i podaj
 numer wydania: https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.31 (13.12.2026, wydanie beta)
+-------------------------------
+- Przy pierwszym uruchomieniu WARP HUB pyta o szuflade na gry i na
+  programy (na dowolnym dysku) i zapamietuje je. Okno wyboru szuflady
+  zaczyna od SYS:.
+- Szuflada na dysku, ktorego teraz nie ma, liczy sie jako brakujaca: bez
+  systemowej prosby o wlozenie dysku.
+- Klodka na pasku tytulu: po zalogowaniu otwarta i zielona, bez
+  zalogowania zamknieta.
 
 0.30 (08.12.2026, wydanie beta)
 -------------------------------

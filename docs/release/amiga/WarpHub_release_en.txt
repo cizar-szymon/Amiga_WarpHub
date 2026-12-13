@@ -1,11 +1,21 @@
 WARP HUB - releases
 ===================
 
-Reporting bugs: the release number is in the screen title ("WARP HUB 0.30")
+Reporting bugs: the release number is in the screen title ("WARP HUB 0.31")
 and in the Shell: Version SYS:WarpApps/WarpHub. Describe what
 happened and give the release number:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
 
+
+0.31 (13.12.2026, beta release)
+-------------------------------
+- At the first start WARP HUB asks for the drawer of the games and of
+  the programs (on any disk) and keeps them. The drawer requester starts
+  in SYS:.
+- A drawer on a disk that is not there now counts as missing: no system
+  request to insert the disk.
+- The padlock in the title bar: open and green when logged in, closed
+  when not.
 
 0.30 (08.12.2026, beta release)
 -------------------------------
