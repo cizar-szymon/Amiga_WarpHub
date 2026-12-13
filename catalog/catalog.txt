@@ -1706,3 +1706,48 @@ FILE 1507 3e71545c6485af3c8ea8e759e97a02e8c6d92c26e5aa0439a5aa0edfd418cf9a N ZOD
 FILE 2422340 e9cda430e85e90a71e33529b96d4e58cdbbfb60dc8628bd4057fca3b66f6bf16 N ZOD/zod_040
 FILE 2405200 e62d6633d6bad1939013f6ced6644339aa4b61e05f047c0840b6f4dd88c4892f N ZOD/zod_060
 END
+GAME mortalkombat3
+NAME en Mortal Kombat 3
+DESC en Mortal Kombat 3 (Midway, 1995), ported from the PC version. The installer reads the game's data and music from your own PC CD (a .cue image or the disc in a drive).
+DESC pl Mortal Kombat 3 (Midway, 1995), port wersji PC. Instalator wczytuje dane gry i muzykę z Twojej płyty PC (obraz .cue albo płyta w napędzie).
+DESC de Mortal Kombat 3 (Midway, 1995), portiert von der PC-Version. Das Installationsprogramm liest die Spieldaten und die Musik von deiner eigenen PC-CD (ein .cue-Abbild oder die CD im Laufwerk).
+TAGS warp,warp1260,warp1240,warp1260x,warp7060
+REQ en 68040 / 68060
+REQ en AmigaOS 3.x, RTG, AGA or ECS
+REQ en About 450 MB of disk space (140 MB with IMA4 music)
+REQ en Data: Mortal Kombat 3 PC CD (USA, Windows 95)
+REQ pl 68040 / 68060
+REQ pl AmigaOS 3.x, RTG, AGA albo ECS
+REQ pl Około 450 MB na dysku (140 MB z muzyką IMA4)
+REQ pl Dane: płyta Mortal Kombat 3 PC (USA, Windows 95)
+REQ de 68040 / 68060
+REQ de AmigaOS 3.x, RTG, AGA oder ECS
+REQ de Etwa 450 MB Plattenplatz (140 MB mit IMA4-Musik)
+REQ de Daten: Mortal Kombat 3 PC-CD (USA, Windows 95)
+REPO arczi84/MortalKombat3-Amiga
+BRANCH main
+VERSION 1.0
+ZIP MortalKombat3-1.0.zip 1250806
+SIZE 4261623
+IMAGE 14406 0cbe7a879d52258ed02e5c402a8dd36ca74df393d8f6b82c8a4023b1610a29f0 images/mortalkombat3.png
+FILE 1881 2e8fc507eb5a316126d1bbcb51105fbc4b8c6d0d6cb22850841b176fa3e94c0f K MortalKombat3.info
+FILE 18214 711dfb99dd542360cccdc2b93d744ca104ebda776f5d29892d690269e76aaf74 N MortalKombat3/ChangeLog.txt
+FILE 7984 ec83b391c89cd2b8eb79b020268667d07182bcd35268febf7e177d031eb878c7 N MortalKombat3/Install-MK3
+FILE 4912 5dbafaf797e138d58272d50705cb60fabee62a2b51360ce53d84c2dcbbebdeef K MortalKombat3/Install-MK3.info
+FILE 90032 bb146fe276dc967c7cd248552fe0d6230393a88cd5b2179822909823d66005c1 N MortalKombat3/Konfig
+FILE 12682 1ec77aaff767c8a953bf0f5651dd8dfd37a8e87b5ea79c959d4e89fb90c5cf9d K MortalKombat3/Konfig.info
+FILE 13768 0d36b1c86fa3c0109032e8f94cc76304c54b7ba08fba4f99d8c8ca6e699c004b N MortalKombat3/Konfig.logo
+FILE 7985 2b5a3cca6ac8fed2d9f24fbd3144c45563a41d378cf92ecc480660149c1317a0 K MortalKombat3/MK3.ini
+FILE 4038476 c31e7dbd5800ac988d12ba51eed4fd82a45b4560d004fff8943b6c6f35b574ce N MortalKombat3/MortalKombat3
+FILE 14415 68ead1ae30f0ab35e1889642d35f605dfbccd2a32945f442f641e8c653bfd41c K MortalKombat3/MortalKombat3.info
+FILE 590 4a0b5b53ddbe37f8e261fb4561f1feb51660e78741749e64d4b3909518bee7fc N MortalKombat3/PC/README.txt
+FILE 185 3291b12667b6173d8c7b58fe08f3e79c7c4f79f22783b40e764ae3b5189c7807 N MortalKombat3/PC/Receive-MK3Log.bat
+FILE 3175 99e6f3d260931f9dc633cb49cae27f28386b23b336f7e290463bae11bbf63049 N MortalKombat3/PC/Receive-MK3Log.ps1
+FILE 269 179b5f4f102c82ab1dff73db7ead82f08cad170e8b772a46e91e18e246d2b8d4 K MortalKombat3/Presets/FULL.ini
+FILE 270 b08b22fee444a2a830968064afbaa0776de889952b61ddd409b004cc0617f0b5 K MortalKombat3/Presets/High.ini
+FILE 269 55b965cd9a2654298a51a05544773fdc81902173e229f636e682190bbfaff95d K MortalKombat3/Presets/Low.ini
+FILE 269 94a08ea650b61790806f7df6034a33d8496378199d5fc2b5a9bfeffe523211f0 K MortalKombat3/Presets/Medium.ini
+FILE 1997 6a44b445abc359fa0d67dd4656a9f8e6c6f64a0667aec763c3b7f03697c93200 N MortalKombat3/ReadMe.txt
+FILE 1918 af01a3ae066bf4c43efc9ccf4daf0d4937cd3498ea4c794e7a0174bc09e7a1e8 N MortalKombat3/doc/Install.txt
+FILE 42332 e67586dd6a67e243bca5bf706a37d2e94e64038bfb1dea4f8217053d7f0dcec0 N MortalKombat3/mk3-extract
+END
