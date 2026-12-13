@@ -17,3 +17,4 @@ REQ de AmigaOS 3.x, RTG, AGA oder ECS
 REQ de Etwa 450 MB Plattenplatz (140 MB mit IMA4-Musik)
 REQ de Daten: Mortal Kombat 3 PC-CD (USA, Windows 95)
 REPO arczi84/MortalKombat3-Amiga
+ORDER 1000
