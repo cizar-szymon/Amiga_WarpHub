@@ -9,16 +9,19 @@ REQ en tested on 060 / 50 MHz
 REQ en 1 MB
 REQ en AmigaOS 3.1+
 REQ en No data needed
+REQ en Joystick, CD32 pad or USB keyboard
 REQ pl 68020 lub lepszy
 REQ pl testowane na 060 / 50 MHz
 REQ pl 1 MB
 REQ pl AmigaOS 3.1+
 REQ pl Bez dodatkowych danych
+REQ pl Joystick, pad CD32 albo klawiatura USB
 REQ de 68020 oder besser
 REQ de getestet mit 060 / 50 MHz
 REQ de 1 MB
 REQ de AmigaOS 3.1+
 REQ de Keine Daten nötig
+REQ de Joystick, CD32-Pad oder USB-Tastatur
 REPO cizar-szymon/Amiga_Game_Wizard_of_Wor
 ORDER 80
 LOCAL Wizard of Wor/wizardofwor-master

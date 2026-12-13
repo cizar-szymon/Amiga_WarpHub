@@ -7,12 +7,15 @@ TAGS warp
 REQ en 68060, Fast RAM
 REQ en AmigaOS 3.2, RTG, mmu.library
 REQ en Data: your own ROM (Urban Strike, USA/Europe)
+REQ en Joystick, CD32 pad or USB keyboard
 REQ pl 68060, Fast RAM
 REQ pl AmigaOS 3.2, RTG, mmu.library
 REQ pl Dane: własny ROM (Urban Strike, USA/Europe)
+REQ pl Joystick, pad CD32 albo klawiatura USB
 REQ de 68060, Fast RAM
 REQ de AmigaOS 3.2, RTG, mmu.library
 REQ de Daten: eigenes ROM (Urban Strike, USA/Europe)
+REQ de Joystick, CD32-Pad oder USB-Tastatur
 REPO cizar-szymon/Amiga_Game_UrbanStrike
 ORDER 75
 LOCAL UrbanStrike

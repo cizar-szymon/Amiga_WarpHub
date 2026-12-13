@@ -8,14 +8,17 @@ REQ en 68020 or better
 REQ en tested on 060 / 50 MHz
 REQ en AmigaOS 3.1+
 REQ en No data needed
+REQ en Joystick, CD32 pad or USB keyboard
 REQ pl 68020 lub lepszy
 REQ pl testowane na 060 / 50 MHz
 REQ pl AmigaOS 3.1+
 REQ pl Bez dodatkowych danych
+REQ pl Joystick, pad CD32 albo klawiatura USB
 REQ de 68020 oder besser
 REQ de getestet mit 060 / 50 MHz
 REQ de AmigaOS 3.1+
 REQ de Keine Daten nötig
+REQ de Joystick, CD32-Pad oder USB-Tastatur
 REPO cizar-szymon/Amiga_Game_Miner-2049er
 ORDER 40
 LOCAL Miner 2049er

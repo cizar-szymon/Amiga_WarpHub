@@ -7,12 +7,15 @@ TAGS other
 REQ en 68060
 REQ en 100 MHz recommended
 REQ en AmigaOS 3.1+, RTG
+REQ en Joystick, CD32 pad or USB keyboard
 REQ pl 68060
 REQ pl 100 MHz (zalecane)
 REQ pl AmigaOS 3.1+, RTG
+REQ pl Joystick, pad CD32 albo klawiatura USB
 REQ de 68060
 REQ de 100 MHz empfohlen
 REQ de AmigaOS 3.1+, RTG
+REQ de Joystick, CD32-Pad oder USB-Tastatur
 REPO cizar-szymon/Amiga_Game_VASTAR
 ORDER 60
 LOCAL Wastar

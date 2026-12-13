@@ -6,10 +6,13 @@ DESC de Das Prügelspiel von Sega / Ancient (1992) vom Mega Drive: der Originalc
 TAGS warp
 REQ en 68060, Fast RAM
 REQ en AmigaOS 3.2, RTG, mmu.library
+REQ en Joystick, CD32 pad or USB keyboard
 REQ pl 68060, Fast RAM
 REQ pl AmigaOS 3.2, RTG, mmu.library
+REQ pl Joystick, pad CD32 albo klawiatura USB
 REQ de 68060, Fast RAM
 REQ de AmigaOS 3.2, RTG, mmu.library
+REQ de Joystick, CD32-Pad oder USB-Tastatur
 REPO cizar-szymon/Amiga_Game_StreetsOfRage2
 ORDER 79
 LOCAL Streets of Rage 2

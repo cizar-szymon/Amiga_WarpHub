@@ -6,10 +6,13 @@ DESC de Das Technos-Arcadespiel von 1986: zu Fuß auf den Planeten, im Flug dazw
 TAGS warp,other
 REQ en 4 MB Fast RAM
 REQ en AmigaOS 3.1+, RTG
+REQ en Joystick, CD32 pad or USB keyboard
 REQ pl 4 MB Fast RAM
 REQ pl AmigaOS 3.1+, RTG
+REQ pl Joystick, pad CD32 albo klawiatura USB
 REQ de 4 MB Fast RAM
 REQ de AmigaOS 3.1+, RTG
+REQ de Joystick, CD32-Pad oder USB-Tastatur
 REPO cizar-szymon/Amiga_game_Xain-d_Sleena
 ORDER 70
 LOCAL Xain'd Sleena

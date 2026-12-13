@@ -6,10 +6,13 @@ DESC de Das Run-and-Gun-Spiel von Konami (1994) vom Mega Drive: der Originalcode
 TAGS warp
 REQ en 68060, Fast RAM (about 20 MB free)
 REQ en AmigaOS 3.2, RTG (60 Hz screen recommended), mmu.library
+REQ en Joystick, CD32 pad or USB keyboard
 REQ pl 68060, Fast RAM (ok. 20 MB wolnej)
 REQ pl AmigaOS 3.2, RTG (zalecany ekran 60 Hz), mmu.library
+REQ pl Joystick, pad CD32 albo klawiatura USB
 REQ de 68060, Fast RAM (etwa 20 MB frei)
 REQ de AmigaOS 3.2, RTG (60-Hz-Bildschirm empfohlen), mmu.library
+REQ de Joystick, CD32-Pad oder USB-Tastatur
 REPO cizar-szymon/Amiga_Game_ContraHardCorps
 ORDER 77
 LOCAL Contra
