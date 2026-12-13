@@ -1,0 +1,19 @@
+# WARP HUB: Mortal Kombat 3 (format: tools/game_files.py)
+NAME en Mortal Kombat 3
+DESC en Mortal Kombat 3 (Midway, 1995), ported from the PC version. The installer reads the game's data and music from your own PC CD (a .cue image or the disc in a drive).
+DESC pl Mortal Kombat 3 (Midway, 1995), port wersji PC. Instalator wczytuje dane gry i muzykę z Twojej płyty PC (obraz .cue albo płyta w napędzie).
+DESC de Mortal Kombat 3 (Midway, 1995), portiert von der PC-Version. Das Installationsprogramm liest die Spieldaten und die Musik von deiner eigenen PC-CD (ein .cue-Abbild oder die CD im Laufwerk).
+TAGS warp
+REQ en 68040 / 68060
+REQ en AmigaOS 3.x, RTG, AGA or ECS
+REQ en About 450 MB of disk space (140 MB with IMA4 music)
+REQ en Data: Mortal Kombat 3 PC CD (USA, Windows 95)
+REQ pl 68040 / 68060
+REQ pl AmigaOS 3.x, RTG, AGA albo ECS
+REQ pl Około 450 MB na dysku (140 MB z muzyką IMA4)
+REQ pl Dane: płyta Mortal Kombat 3 PC (USA, Windows 95)
+REQ de 68040 / 68060
+REQ de AmigaOS 3.x, RTG, AGA oder ECS
+REQ de Etwa 450 MB Plattenplatz (140 MB mit IMA4-Musik)
+REQ de Daten: Mortal Kombat 3 PC-CD (USA, Windows 95)
+REPO arczi84/MortalKombat3-Amiga
