@@ -1,0 +1,26 @@
+# WARP HUB: Alien vs Predator (Atari Jaguar) (format: tools/game_files.py)
+NAME en Alien vs Predator (Jaguar)
+DESC en Alien vs Predator (Rebellion / Atari, 1994) from the Atari Jaguar: the cartridge's game code runs straight on the 68060, the Jaguar's chips (GPU, blitter, Object Processor, sound) are rewritten for the Amiga. The whole game as marine, alien or predator, full-screen 16-bit RTG, sound and music through Paula or AHI, a new HUD (H switches to the original one). A settings window chooses the speed (original 12.5 pictures/s, faster, full: about 17), the sound and the keys and CD32 pad buttons. USB keyboard (Z fire, X doors, C second attack; only a keyboard connected through USB), joystick or CD32 pad. Needs your cartridge ROM and the Jerry wave tables (not included, see Install.txt). Beta.
+DESC pl Alien vs Predator (Rebellion / Atari, 1994) z Atari Jaguar: kod gry z kartridża działa wprost na 68060, układy Jaguara (GPU, blitter, Object Processor, dźwięk) są przepisane dla Amigi. Cała gra jako marine, Obcy albo Predator, pełny ekran RTG 16 bitów, dźwięk i muzyka przez Paulę albo AHI, nowy HUD (H przełącza na oryginalny). Okno ustawień wybiera tempo (oryginalne 12,5 obrazu/s, szybsze, pełne: około 17), dźwięk oraz klawisze i przyciski pada CD32. Klawiatura USB (Z strzał, X drzwi, C drugi atak; tylko klawiatura podłączona przez USB), joystick albo pad CD32. Potrzebny własny ROM kartridża i tablice fal układu Jerry (nie dołączone, opis w Install.txt). Wersja testowa.
+DESC de Alien vs Predator (Rebellion / Atari, 1994) vom Atari Jaguar: der Spielcode des Moduls läuft direkt auf dem 68060, die Chips des Jaguar (GPU, Blitter, Object Processor, Ton) sind für den Amiga neu geschrieben. Das ganze Spiel als Marine, Alien oder Predator, Vollbild RTG 16 Bit, Ton und Musik über Paula oder AHI, ein neues HUD (H schaltet auf das originale). Ein Einstellungsfenster wählt das Tempo (original 12,5 Bilder/s, schneller, voll: etwa 17), den Ton sowie Tasten und CD32-Pad-Knöpfe. USB-Tastatur (Z schießen, X Türen, C zweiter Angriff; nur eine über USB angeschlossene Tastatur), Joystick oder CD32-Pad. Benötigt das eigene ROM des Moduls und die Wellentabellen des Jerry-Chips (nicht enthalten, siehe Install.txt). Beta.
+TAGS warp
+REQ en 68060, Warp card
+REQ en AmigaOS 3.2, RTG (Picasso96), 16-bit screen of about 320x240
+REQ en mmu.library 46 or newer
+REQ en Cartridge ROM Alien vs Predator (World), not included
+REQ en USB keyboard, joystick or CD32 pad
+REQ pl 68060, karta Warp
+REQ pl AmigaOS 3.2, RTG (Picasso96), ekran 16-bitowy około 320x240
+REQ pl mmu.library 46 lub nowsza
+REQ pl ROM kartridża Alien vs Predator (World), nie dołączony
+REQ pl Klawiatura USB, joystick albo pad CD32
+REQ de 68060, Warp-Karte
+REQ de AmigaOS 3.2, RTG (Picasso96), 16-Bit-Bildschirm mit etwa 320x240
+REQ de mmu.library 46 oder neuer
+REQ de ROM des Moduls Alien vs Predator (World), nicht enthalten
+REQ de USB-Tastatur, Joystick oder CD32-Pad
+REPO cizar-szymon/Amiga_Game_AlienVsPredator_Jaguar_060
+ORDER 125
+LOCAL AlienVsPredator_Jaguar
+FULLNAME AvPJaguar
+IMAGE-SOURCE AlienVsPredator_Jaguar/private/kafelek.jpeg
