@@ -1706,6 +1706,57 @@ FILE 1507 3e71545c6485af3c8ea8e759e97a02e8c6d92c26e5aa0439a5aa0edfd418cf9a N ZOD
 FILE 2422340 e9cda430e85e90a71e33529b96d4e58cdbbfb60dc8628bd4057fca3b66f6bf16 N ZOD/zod_040
 FILE 2405200 e62d6633d6bad1939013f6ced6644339aa4b61e05f047c0840b6f4dd88c4892f N ZOD/zod_060
 END
+GAME avpjaguar
+NAME en Alien vs Predator (Jaguar)
+DESC en Alien vs Predator (Rebellion / Atari, 1994) from the Atari Jaguar: the cartridge's game code runs straight on the 68060, the Jaguar's chips (GPU, blitter, Object Processor, sound) are rewritten for the Amiga. The whole game as marine, alien or predator, full-screen 16-bit RTG, sound and music through Paula or AHI, a new HUD (H switches to the original one). A settings window chooses the speed (original 12.5 pictures/s, faster, full: about 17), the sound and the keys and CD32 pad buttons. USB keyboard (Z fire, X doors, C second attack; only a keyboard connected through USB), joystick or CD32 pad. Needs your cartridge ROM and the Jerry wave tables (not included, see Install.txt). Beta.
+DESC pl Alien vs Predator (Rebellion / Atari, 1994) z Atari Jaguar: kod gry z kartridża działa wprost na 68060, układy Jaguara (GPU, blitter, Object Processor, dźwięk) są przepisane dla Amigi. Cała gra jako marine, Obcy albo Predator, pełny ekran RTG 16 bitów, dźwięk i muzyka przez Paulę albo AHI, nowy HUD (H przełącza na oryginalny). Okno ustawień wybiera tempo (oryginalne 12,5 obrazu/s, szybsze, pełne: około 17), dźwięk oraz klawisze i przyciski pada CD32. Klawiatura USB (Z strzał, X drzwi, C drugi atak; tylko klawiatura podłączona przez USB), joystick albo pad CD32. Potrzebny własny ROM kartridża i tablice fal układu Jerry (nie dołączone, opis w Install.txt). Wersja testowa.
+DESC de Alien vs Predator (Rebellion / Atari, 1994) vom Atari Jaguar: der Spielcode des Moduls läuft direkt auf dem 68060, die Chips des Jaguar (GPU, Blitter, Object Processor, Ton) sind für den Amiga neu geschrieben. Das ganze Spiel als Marine, Alien oder Predator, Vollbild RTG 16 Bit, Ton und Musik über Paula oder AHI, ein neues HUD (H schaltet auf das originale). Ein Einstellungsfenster wählt das Tempo (original 12,5 Bilder/s, schneller, voll: etwa 17), den Ton sowie Tasten und CD32-Pad-Knöpfe. USB-Tastatur (Z schießen, X Türen, C zweiter Angriff; nur eine über USB angeschlossene Tastatur), Joystick oder CD32-Pad. Benötigt das eigene ROM des Moduls und die Wellentabellen des Jerry-Chips (nicht enthalten, siehe Install.txt). Beta.
+TAGS warp,warp1260,warp1240,warp1260x,warp7060
+REQ en 68060, Warp card
+REQ en AmigaOS 3.2, RTG (Picasso96), 16-bit screen of about 320x240
+REQ en mmu.library 46 or newer
+REQ en Cartridge ROM Alien vs Predator (World), not included
+REQ en USB keyboard, joystick or CD32 pad
+REQ pl 68060, karta Warp
+REQ pl AmigaOS 3.2, RTG (Picasso96), ekran 16-bitowy około 320x240
+REQ pl mmu.library 46 lub nowsza
+REQ pl ROM kartridża Alien vs Predator (World), nie dołączony
+REQ pl Klawiatura USB, joystick albo pad CD32
+REQ de 68060, Warp-Karte
+REQ de AmigaOS 3.2, RTG (Picasso96), 16-Bit-Bildschirm mit etwa 320x240
+REQ de mmu.library 46 oder neuer
+REQ de ROM des Moduls Alien vs Predator (World), nicht enthalten
+REQ de USB-Tastatur, Joystick oder CD32-Pad
+REPO cizar-szymon/Amiga_Game_AlienVsPredator_Jaguar_060
+BRANCH main
+VERSION 0.09
+ZIP AvPJaguar-0.09.zip 447196
+SIZE 952635
+IMAGE 27670 1822c22c0e6197b42a160480f6dd7c70b039e18bf938390c399ecc9c791ce291 images/avpjaguar.png
+README AvPJaguar/rom/ReadMe.txt
+FILE 640280 c2318086aac1bf1edc4e3d789141c1eaca93863e5295364b9c53a5cb7c74b8dc N AvPJaguar/AvPGame
+FILE 40112 d3fcf8e055aeb675e88990cfb6960b34fd65cbcf121471d091dd2ff8a6b06ed0 N AvPJaguar/AvPJaguar
+FILE 6836 731113b21767d8ff2bb5d725895e2595b23008dcd435b6d8d240f91871a48563 K AvPJaguar/AvPJaguar.info
+FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N AvPJaguar/WarpReport
+FILE 2514 d7b18aa998ab4e9fc405d38800b8bd3aa1c77dd912e01c847192ce160a87ba98 N AvPJaguar/doc.info
+FILE 4188 9539b4bf0f9b90feefda33d26f328ed59e2a7ece4b8806066f2bbe539cf1cf62 N AvPJaguar/doc/AvPJaguar.txt
+FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N AvPJaguar/doc/AvPJaguar.txt.info
+FILE 4395 6d1f98f500cf23586f28cc9c1abf840f3152a5c1b5f54f0cadd76d6c1235c5fd N AvPJaguar/doc/AvPJaguar_en.txt
+FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N AvPJaguar/doc/AvPJaguar_en.txt.info
+FILE 102276 0911bda3d08a3f22a359bc42036dcc1598f3538fa91f83d60e12b35c98a4f70b N AvPJaguar/doc/AvP_pad_en.iff
+FILE 3354 0c36a8c180591227a22f688265dbeb1fbb2be9bd3cb0c64a4a1e3906c108054a N AvPJaguar/doc/AvP_pad_en.iff.info
+FILE 95320 c69de5d1631fcfe4d75f6732e582756e7dff79e3dbc70ae8bc7ae11583c48371 N AvPJaguar/doc/AvP_pad_pl.iff
+FILE 3308 6596e79960c09303d6b26ed8f54cf35fad8324d71897060bc8b93d7f2ab7621d N AvPJaguar/doc/AvP_pad_pl.iff.info
+FILE 1108 c39cdeec3925aeecbd5479c178a79916e2f2512a1c2aa0dd32aa39042b6be830 N AvPJaguar/doc/AvP_release.txt
+FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N AvPJaguar/doc/AvP_release.txt.info
+FILE 1254 414f5e59b7ed8eb6f1e068462190ca19b4a0c969c538ac10e9c9d82e53966459 N AvPJaguar/doc/AvP_release_de.txt
+FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N AvPJaguar/doc/AvP_release_de.txt.info
+FILE 1235 b38ae9bec7b4bf8c43c492e696cf88cd88e7a5332046fb59800dc63070b56adc N AvPJaguar/doc/AvP_release_en.txt
+FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N AvPJaguar/doc/AvP_release_en.txt.info
+FILE 2314 ecc2e45ddc308775902130970eb0aad4dbdc88a4f29a77b4cf95d251855ae5ab N AvPJaguar/doc/Install.txt
+FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N AvPJaguar/doc/Install.txt.info
+FILE 485 ccd16c6b0378e807c846c54d27f745a9b3e155d59be9d1581c3483d50b833459 N AvPJaguar/rom/ReadMe.txt
+END
 GAME mortalkombat3
 NAME en Mortal Kombat 3
 DESC en Mortal Kombat 3 (Midway, 1995), ported from the PC version. The installer reads the game's data and music from your own PC CD (a .cue image or the disc in a drive).
