@@ -1729,16 +1729,16 @@ REQ de ROM des Moduls Alien vs Predator (World), nicht enthalten
 REQ de USB-Tastatur, Joystick oder CD32-Pad
 REPO cizar-szymon/Amiga_Game_AlienVsPredator_Jaguar_060
 BRANCH main
-VERSION 0.13
-ZIP AvPJaguar-0.13.zip 451652
-SIZE 960695
+VERSION 0.14
+ZIP AvPJaguar-0.14.zip 452380
+SIZE 961991
 IMAGE 27670 1822c22c0e6197b42a160480f6dd7c70b039e18bf938390c399ecc9c791ce291 images/avpjaguar.png
 NOTES en AvPJaguar/doc/AvPJaguar_release_en.txt
 NOTES pl AvPJaguar/doc/AvPJaguar_release.txt
 NOTES de AvPJaguar/doc/AvPJaguar_release_de.txt
 README AvPJaguar/rom/ReadMe.txt
-FILE 641488 4d953ff8a87a0e9c434610d278b085751b4144a71440ccac3f75a2f3856c6ea2 N AvPJaguar/AvPGame
-FILE 40808 2a587771ffdd8531750e9fb412814f117b12dffa6a78e5815d5cb5e8c5d19ebe N AvPJaguar/AvPJaguar
+FILE 642032 1e3fbb1128c5c0be25ec323d85678e7d2776bf9cb8ed7055d0f7d79a1dbc5544 N AvPJaguar/AvPGame
+FILE 40852 6cf340dbff286bb3e22807eafb927d4557f535cad9e48b237d8ab42be144b987 N AvPJaguar/AvPJaguar
 FILE 6836 731113b21767d8ff2bb5d725895e2595b23008dcd435b6d8d240f91871a48563 K AvPJaguar/AvPJaguar.info
 FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N AvPJaguar/WarpReport
 FILE 2514 d7b18aa998ab4e9fc405d38800b8bd3aa1c77dd912e01c847192ce160a87ba98 N AvPJaguar/doc.info
@@ -1746,11 +1746,11 @@ FILE 4432 116ee2a85e834f7ef9d976788ca3020932c6049bcd69129fdbdb6b392e72c7c4 N AvP
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N AvPJaguar/doc/AvPJaguar.txt.info
 FILE 4631 8fbce2e32b133181ca7a6024600a428e4997275e868e31ee5be27aecf2ea29c0 N AvPJaguar/doc/AvPJaguar_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N AvPJaguar/doc/AvPJaguar_en.txt.info
-FILE 1894 ed5fceb8ff3f42e40941555317044234292a0e43e22570e13f2e93e60951472c N AvPJaguar/doc/AvPJaguar_release.txt
+FILE 2105 869839133a049da348b98ce8a7d33155d201e8bbc580886f9a278d0980a06e4b N AvPJaguar/doc/AvPJaguar_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N AvPJaguar/doc/AvPJaguar_release.txt.info
-FILE 2115 5bb51bf4120d32ed67d3873dbf0c2a709bc1164e4772ca5babef1149319fa2b8 N AvPJaguar/doc/AvPJaguar_release_de.txt
+FILE 2367 4063f291152823557342a601cc67952cfec7b276ff3c437fa2979a308f5ef6c7 N AvPJaguar/doc/AvPJaguar_release_de.txt
 FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N AvPJaguar/doc/AvPJaguar_release_de.txt.info
-FILE 2085 da0fada9f771ea5e9ed4728be979e213429711006c1e6d2284268f3221d0302f N AvPJaguar/doc/AvPJaguar_release_en.txt
+FILE 2330 b9fbaf9dd6966f5373f8c700ff0d0e7b2f71dcf5840fb22933a13024807923d0 N AvPJaguar/doc/AvPJaguar_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N AvPJaguar/doc/AvPJaguar_release_en.txt.info
 FILE 102276 0911bda3d08a3f22a359bc42036dcc1598f3538fa91f83d60e12b35c98a4f70b N AvPJaguar/doc/AvP_pad_en.iff
 FILE 3354 0c36a8c180591227a22f688265dbeb1fbb2be9bd3cb0c64a4a1e3906c108054a N AvPJaguar/doc/AvP_pad_en.iff.info
