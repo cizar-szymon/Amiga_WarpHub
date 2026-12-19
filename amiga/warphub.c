@@ -88,7 +88,7 @@
 
 extern struct WBStartup *_WBenchMsg;
 
-#define WARPHUB_VERSION "0.31"   /* tools/make_release.py reads it */
+#define WARPHUB_VERSION "0.32"   /* tools/make_release.py reads it */
 const char version_tag[] = "$VER: WarpHub " WARPHUB_VERSION " (19.11.2026)";
 static int single_take(void);          /* one WARP HUB in the system (near main) */
 static void single_release(void);
@@ -133,7 +133,7 @@ enum {
   T_CLEAN_TITLE, T_CLEAN_OLD_HEAD, T_CLEAN_BUG_HEAD, T_CLEAN_SAVES, T_CLEAN_B_OLD, T_CLEAN_B_BUGS,
   T_CLEAN_SURE_OLD, T_CLEAN_SURE_BUGS, T_CLEAN_DELETED, T_CLEAN_FAILED,
   T_FILES_WIN, T_FILES_HEAD, T_FILES_NONE, T_FILES_PLAN, T_F_WAIT, T_F_CHECK, T_F_DONE, T_F_FAIL,
-  T_FAV_HINT, T_FAV_ON, T_FAV_OFF, T_NEEDS_PPC, T_NEEDS_ARM,
+  T_FAV_HINT, T_FAV_ON, T_FAV_OFF, T_NEEDS_PPC, T_NEEDS_ARM, T_NEEDS_060,
   T_CLK_WIN, T_CLK_NOW, T_CLK_HAND, T_CLK_DATE, T_CLK_TIME, T_CLK_SET, T_CLK_INET, T_CLK_ZONE,
   T_CLK_DST, T_CLK_GET, T_CLK_DONE, T_CLK_BATT, T_CLK_NOBATT, T_CLK_WEAK, T_CLK_BAD, T_CLK_ASK,
   T_CLK_HANDSRC, T_CLK_FAIL, T_CLK_ERR, T_CLK_HINT1, T_CLK_HINT2, T_CLK_SUMMER,
@@ -203,6 +203,7 @@ static const char *const texts[3][T_COUNT] = {
     "Right-click a tile to add it to your favorites.", "Favorites: %s added.",
     "Favorites: %s removed.", "Does not run on this Amiga (%s): needs PowerPC.",
     "Does not run on this Amiga (%s): needs a Warp with ARM (1260X, 7060).",
+    "Does not run on this Amiga (%s): needs a 68060 processor.",
     "Clock", "Clock of this Amiga: %s", "By hand", "Date (DD.MM.YYYY)", "Time (HH:MM:SS)", "Set",
     "From the internet", "Time zone", "Summer time automatically (EU)", "Get from the internet",
     "Clock set to %s (%s).", "The battery clock is set too.",
@@ -353,6 +354,7 @@ static const char *const texts[3][T_COUNT] = {
     "Kliknij kafelek prawym przyciskiem, aby dodac go do ulubionych.", "Ulubione: dodano %s.",
     "Ulubione: usunieto %s.", "Nie dziala na tej Amidze (%s): potrzebny PowerPC.",
     "Nie dziala na tej Amidze (%s): potrzebna karta Warp z ARM (1260X, 7060).",
+    "Nie dziala na tej Amidze (%s): potrzebny procesor 68060.",
     "Zegar", "Zegar tej Amigi: %s", "Recznie", "Data (DD.MM.RRRR)", "Godzina (GG:MM:SS)", "Ustaw",
     "Z internetu", "Strefa czasowa", "Czas letni automatycznie (UE)", "Pobierz z internetu",
     "Zegar ustawiony na %s (%s).", "Zegar z bateria tez jest ustawiony.",
@@ -505,6 +507,7 @@ static const char *const texts[3][T_COUNT] = {
     "Favoriten: %s hinzugef\xfc" "gt.", "Favoriten: %s entfernt.",
     "L\xe4" "uft nicht auf diesem Amiga (%s): braucht PowerPC.",
     "L\xe4" "uft nicht auf diesem Amiga (%s): braucht eine Warp mit ARM (1260X, 7060).",
+    "L\xe4" "uft nicht auf diesem Amiga (%s): braucht einen 68060-Prozessor.",
     "Uhr", "Uhr dieses Amiga: %s", "Von Hand", "Datum (TT.MM.JJJJ)", "Zeit (HH:MM:SS)", "Setzen",
     "Aus dem Internet", "Zeitzone", "Sommerzeit automatisch (EU)", "Aus dem Internet holen",
     "Uhr gestellt auf %s (%s).", "Die Batterie-Uhr ist auch gestellt.",
@@ -633,9 +636,11 @@ static char mine_keys[HUB_MY_MAX][8];
 static int filter = F_AVAILABLE;
 static int filter_known;           /* FILTER read from the settings */
 static HubCard card;               /* the Warp card of this Amiga */
+static char cpu_name[8] = "68000"; /* the processor of this Amiga (cpu060 games) */
+static int cpu_060;                /* 1: a 68060 (AttnFlags), or TESTCPU=68060 */
 static int view[128], nview;       /* the games shown (indices into the catalog) */
 /* tests from the Shell: install without requesters after the first refresh */
-static char test_key[32], test_dir[256], test_gamesdir[256], test_card[32];
+static char test_key[32], test_dir[256], test_gamesdir[256], test_card[32], test_cpu[8];
 #define TX(i) (texts[lang == HUB_PL ? 1 : lang == HUB_DE ? 2 : 0][i])
 
 /* --- state --------------------------------------------------------------- */
@@ -880,18 +885,17 @@ static void text_at(struct RastPort *rp, int x, int y, int maxw, const char *s, 
   Text(rp, (STRPTR)s, n);
 }
 
-/* the game cannot run on the Warp card of this Amiga: the text that says
- * why (T_NEEDS_PPC / T_NEEDS_ARM), 0 when it can or it is not known. Without
- * a Warp card (or cswarp.library) nothing is dimmed: the Amiga may have
- * anything (PowerPC, an emulator). A Warp card has no PowerPC; ARM only on
- * Warp 1260X and 7060. warp (also the old card groups) runs on every Warp. */
+/* the game cannot run on this Amiga: the text that says why (T_NEEDS_060 /
+ * T_NEEDS_PPC / T_NEEDS_ARM), 0 when it can or it is not known. cpu060 (0.32):
+ * the game needs a 68060 - dimmed on any other processor (AttnFlags), with or
+ * without a Warp card. Otherwise without a Warp card (or cswarp.library)
+ * nothing is dimmed: the Amiga may have anything (PowerPC, an emulator). A
+ * Warp card has no PowerPC; ARM only on Warp 1260X and 7060. warp runs on
+ * every Warp. */
 static int not_here(HubGame *g)
 {
-  if (!card.warp || hub_game_has_tag(g, "warp") || hub_game_has_tag(g, "warp1260") ||
-      hub_game_has_tag(g, "warp1240") || hub_game_has_tag(g, "warp1260x") ||
-      hub_game_has_tag(g, "warp7060")) {
-    return 0;
-  }
+  if (hub_game_has_tag(g, "cpu060") && !cpu_060) return T_NEEDS_060;
+  if (!card.warp || hub_game_has_tag(g, "warp")) return 0;
   if (hub_game_has_tag(g, "warp_arm")) return card.arm == 0 ? T_NEEDS_ARM : 0;
   if (hub_game_has_tag(g, "ppc")) return T_NEEDS_PPC;
   return 0;
@@ -1402,7 +1406,7 @@ static void draw_page(struct RastPort *rp, struct IBox *box)
   p.pen = pens[P_DIM];
   page_line(&p, a, (int)strlen(a));
   if (not_here(g)) {
-    snprintf(a, sizeof(a), TX(not_here(g)), card.name);
+    snprintf(a, sizeof(a), TX(not_here(g)), not_here(g) == T_NEEDS_060 ? cpu_name : card.name);
     p.pen = pens[P_ACCENT];
     wrap(rp, a, box->Width - 16, page_line, &p);
   }
@@ -5208,9 +5212,9 @@ static void read_options(void)
     }
     CurrentDir(old);
   } else {
-    LONG args[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
+    LONG args[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
     struct RDArgs *rd = ReadArgs((CONST_STRPTR)"CATALOG/K,LANG/K,TESTINSTALL/K,TESTTO/K,"
-                                 "TESTGAMESDIR/K,TIMES/S,TESTCARD/K,FULLCHECK/S,MULTI/S", args, NULL);
+                                 "TESTGAMESDIR/K,TIMES/S,TESTCARD/K,FULLCHECK/S,MULTI/S,TESTCPU/K", args, NULL);
     if (rd != NULL) {
       if (args[0]) strncpy(prefs.catalog, (char *)args[0], sizeof(prefs.catalog) - 1);
       if (args[1]) strncpy(prefs.language, (char *)args[1], sizeof(prefs.language) - 1);
@@ -5221,6 +5225,7 @@ static void read_options(void)
       if (args[6]) strncpy(test_card, (char *)args[6], sizeof(test_card) - 1);
       if (args[7]) work.full_check = 1;
       if (args[8]) multi_on = 1;
+      if (args[9]) strncpy(test_cpu, (char *)args[9], sizeof(test_cpu) - 1);
       FreeArgs(rd);
     }
   }
@@ -5261,7 +5266,7 @@ static void first_drawers(void)
 {
   char dir[256];
   int changed = 0;
-  if (test_key[0] || test_dir[0] || test_gamesdir[0] || test_card[0]) return;
+  if (test_key[0] || test_dir[0] || test_gamesdir[0] || test_card[0] || test_cpu[0]) return;
   if (prefs.gamesdir[0] && drawer_there(prefs.gamesdir)) return;
   if (ask_drawer(TX(T_CHOOSE_GAMESDIR), prefs.gamesdir, dir, sizeof(dir))) {
     strncpy(prefs.gamesdir, dir, sizeof(prefs.gamesdir) - 1);
@@ -5283,7 +5288,7 @@ static void first_drawers(void)
 static int single_take(void)
 {
   struct MsgPort *other;
-  if (multi_on || test_key[0] || test_dir[0] || test_gamesdir[0] || test_card[0]) return 1;
+  if (multi_on || test_key[0] || test_dir[0] || test_gamesdir[0] || test_card[0] || test_cpu[0]) return 1;
   single_port = CreateMsgPort();
   if (single_port == NULL) return 1;   /* no port: start anyway, as before */
   single_port->mp_Node.ln_Name = (char *)SINGLE_PORT_NAME;
@@ -5369,6 +5374,16 @@ int main(void)
     return RETURN_WARN;
   }
   hub_card_read(&card);
+  {
+    UWORD f = (*(struct ExecBase **)4)->AttnFlags;
+    strcpy(cpu_name, (f & 0x80) ? "68060" : (f & AFF_68040) ? "68040" : (f & AFF_68030) ? "68030" :
+                     (f & AFF_68020) ? "68020" : "68000");
+    if (test_cpu[0]) {                /* tests: TESTCPU=68040 dims the cpu060 games */
+      strncpy(cpu_name, test_cpu, sizeof(cpu_name) - 1);
+      cpu_name[sizeof(cpu_name) - 1] = 0;
+    }
+    cpu_060 = strcmp(cpu_name, "68060") == 0;
+  }
   if (test_card[0]) {                 /* tests: another card, or none */
     memset(&card, 0, sizeof(card));
     card.arm = -1;
@@ -5398,8 +5413,8 @@ int main(void)
   }
   get_pens();
   times_log("WARP HUB %s, start", WARPHUB_VERSION);
-  times_log("card: %s (warp %d, type %d, arm %d)", card.warp ? card.name : "no Warp card",
-            card.warp, card.type, card.arm);
+  times_log("card: %s (warp %d, type %d, arm %d), cpu %s", card.warp ? card.name : "no Warp card",
+            card.warp, card.type, card.arm, cpu_name);
   finish_left_tiles();
   hub_mine_load(&mygames, MY_FILE);
   load_cached_catalog();

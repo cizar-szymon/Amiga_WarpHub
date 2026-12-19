@@ -9,11 +9,9 @@ UTF-8 text, one item per line, "#" starts a comment:
     DESC <lang> <text>        one line per language
     TAGS <tag>,<tag>...       warp (runs natively on the Warp cards, 68040 /
                               68060), warp_arm (uses the ARM of Warp 1260X /
-                              7060), ppc (PowerPC), other, apps (a program);
-                              they may overlap. The old card groups
-                              warp1260, warp1240, warp1260x, warp7060 are
-                              read as warp (catalog.txt still gets them, see
-                              catalog_tags)
+                              7060), ppc (PowerPC), other, apps (a program),
+                              cpu060 (needs a 68060: WARP HUB 0.32+ dims it
+                              on other processors); they may overlap
     REQ <lang> <text>         one line of the requirements (several lines)
     REPO <owner>/<repo>       the GitHub repo with releases/amiga
     BRANCH <branch>           when the release is not on the default branch
@@ -40,30 +38,21 @@ import re
 
 KEY_OK = re.compile(r'^[a-z0-9][a-z0-9_-]{0,30}$')
 LANGS = ('en', 'pl', 'de')
-TAGS = ('warp', 'warp_arm', 'ppc', 'other', 'apps')
-# the groups of the card buttons of WARP HUB 0.15 and older: a game file with
-# them is read as warp, catalog.txt gets them again next to warp
-LEGACY_WARP = ('warp1260', 'warp1240', 'warp1260x', 'warp7060')
+TAGS = ('warp', 'warp_arm', 'ppc', 'other', 'apps', 'cpu060')
+
+
+# the card groups of WARP HUB 0.15 and older, gone since 0.32: left out
+OLD_CARD_GROUPS = ('warp1260', 'warp1240', 'warp1260x', 'warp7060')
 
 
 def norm_tags(tags):
-    """The tags of a game file: the old card groups become warp, no doubles."""
+    """The tags of a game file without doubles; the old card groups are left out."""
     out = []
     for t in tags:
-        if t in LEGACY_WARP:
-            t = 'warp'
+        if t in OLD_CARD_GROUPS:
+            continue
         if t not in out:
             out.append(t)
-    return out
-
-
-def catalog_tags(tags):
-    """The tags for catalog.txt: warp also as the old card groups, so the
-    card buttons of WARP HUB 0.15 and older still find the game (an unknown
-    tag is only a group without a button there)."""
-    out = list(tags)
-    if 'warp' in out:
-        out += [t for t in LEGACY_WARP if t not in out]
     return out
 
 

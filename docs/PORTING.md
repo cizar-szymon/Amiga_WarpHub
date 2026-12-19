@@ -1626,3 +1626,24 @@ Not released yet (number raised, built, tested; no commit).
   - the padlock of 0.31 open and green, of 0.30 closed and green (screenshot, zoomed);
   - the test drawer deleted afterwards (it had a copy of the prefs with the password).
   - Not tested: choosing a drawer with the mouse (AmiAgent has none), the start from the icon.
+
+## 0.32: the tag cpu060 - games that need a 68060 (19.12.2026, user's decision)
+
+- **Why:** the Mega Drive ports (and others) need a 68060, but `TAGS warp` means "runs on every Warp", and
+  `make_catalog.py` wrote the old card groups (`warp1260,warp1240,warp1260x,warp7060`) next to `warp`, so
+  Gunstar Heroes was listed under Warp 1240 (68040).
+- **Tag `cpu060`** in the game file (`TAGS warp,cpu060`; editor: box "68060", also in the RP4 editor).
+  `not_here()`: a `cpu060` game is dimmed when the processor is not a 68060 (`AttnFlags`, with or without a
+  Warp card), the page says "Nie dziala na tej Amidze (68040): potrzebny procesor 68060." (EN / DE too).
+  Test option `TESTCPU=68040` (like `TESTCARD`); the `TIMES` log gives `cpu 68060`.
+- **The old card groups are gone** (user's decision): `catalog_tags` removed, `catalog.txt` gets the tags of
+  the game file as they are; `norm_tags` leaves `warp1260/1240/1260x/7060` out (no longer read as `warp`);
+  Diablo's file had only them -> `TAGS warp,cpu060`. The card buttons of WARP HUB 0.15 and older find no
+  game any more (accepted). RP4: `private_editor.py` without `catalog_tags`, editor with `cpu060`.
+- `cpu060` given to (REQ says 68060): avpjaguar, battletech, contrahardcorps, diablo, earthwormjim,
+  gunstarheroes, rangerx, robocopvsterminator, streetsofrage2, syndwars, urbanstrike, vastar.
+- Tests: `python -m unittest discover -s tools/tests` 53 OK. **Amiga 1** (A1200 + Warp 1260, 1280x1024,
+  `RAM:WarpHub-test/WarpHub MULTI TIMES` beside the user's 0.31, test catalog with `cpu060` for Gunstar Heroes,
+  Urban Strike, Vastar): `TESTCPU=68040` - the Gunstar tile dimmed, its page "Nie dziala na tej Amidze
+  (68040): potrzebny procesor 68060."; without TESTCPU (a real 68060) - not dimmed, no text.
+  Not tested: a real 68040 (Warp 1240), Amiga 2.

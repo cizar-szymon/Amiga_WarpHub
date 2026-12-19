@@ -20,9 +20,8 @@ const TAGS = [
   ['ppc', 'PPC', 'PowerPC'],
   ['other', 'INNE', 'przycisk Inne'],
   ['apps', 'PROGRAMY', 'program, nie gra'],
+  ['cpu060', '68060', 'wymaga procesora 68060 (WARP HUB 0.32+ przygasza ją na 68040)'],
 ];
-/* the card groups before WARP HUB 0.16: read as warp */
-const LEGACY_WARP = ['warp1260', 'warp1240', 'warp1260x', 'warp7060'];
 const KEY_OK = /^[a-z0-9][a-z0-9_-]{0,30}$/;
 const REPO_OK = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 const W = 224, H = 140;
@@ -100,7 +99,6 @@ function parse(key, text) {
       else g[word.toLowerCase()][lang] = value;
     } else if (word === 'TAGS') {
       for (let t of rest.split(/[,\s]+/).filter(Boolean)) {
-        if (LEGACY_WARP.includes(t)) t = 'warp';
         if (!g.tags.includes(t)) g.tags.push(t);
       }
     } else if (word === 'REPO') {

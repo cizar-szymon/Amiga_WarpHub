@@ -1,9 +1,16 @@
 WARP HUB - wydania
 ==================
 
-Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.31") i w
+Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.32") i w
 Shellu: Version SYS:WarpApps/WarpHub. Opisz, co sie stalo, i podaj
 numer wydania: https://github.com/cizar-szymon/Amiga_WarpHub/issues
+
+
+0.32 (19.12.2026, wydanie beta)
+-------------------------------
+- Gra, ktora potrzebuje procesora 68060, jest przygaszona na Amidze
+  z innym procesorem (np. Warp 1240 z 68040). Na stronie gry: "Nie dziala
+  na tej Amidze (68040): potrzebny procesor 68060."
 
 
 0.31 (13.12.2026, wydanie beta)

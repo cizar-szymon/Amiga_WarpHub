@@ -197,11 +197,12 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(M.flag_of('Game/Game.slave', 'Game', files), 'N')
         self.assertEqual(M.flag_of('Game/doc/Install.txt', 'Game', files), 'N')
 
-    def test_tags_with_old_card_groups(self):
+    def test_tags_as_in_the_game_file(self):
         g, _ = self.build(repo_with(GAME_FILES))
-        g['tags'] = ['warp', 'other']
+        g['tags'] = ['warp', 'cpu060']
         lines = M.write_catalog([g]).splitlines()
-        self.assertIn('TAGS warp,other,warp1260,warp1240,warp1260x,warp7060', lines)
+        self.assertIn('TAGS warp,cpu060', lines)
+        self.assertFalse([l for l in lines if 'warp1240' in l])
 
 
 

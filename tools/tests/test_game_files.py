@@ -51,17 +51,13 @@ class GameFiles(unittest.TestCase):
         with self.assertRaises(ValueError):
             G.parse('x', 'NAME en X\nCOLOUR red\n')
 
-    def test_old_card_groups_read_as_warp(self):
-        g = G.parse('x', 'NAME en X\nTAGS apps,warp1260,warp1240,warp1260x,warp7060,ppc\n')
-        self.assertEqual(g['tags'], ['apps', 'warp', 'ppc'])
-        g = G.parse('x', 'NAME en X\nTAGS warp,warp_arm,warp7060\n')
-        self.assertEqual(g['tags'], ['warp', 'warp_arm'])
+    def test_tags(self):
+        g = G.parse('x', 'NAME en X\nTAGS warp,cpu060,warp,apps\n')
+        self.assertEqual(g['tags'], ['warp', 'cpu060', 'apps'])
 
-    def test_catalog_tags_keep_old_buttons(self):
-        self.assertEqual(G.catalog_tags(['apps', 'warp', 'warp_arm']),
-                         ['apps', 'warp', 'warp_arm', 'warp1260', 'warp1240', 'warp1260x', 'warp7060'])
-        self.assertEqual(G.catalog_tags(['warp_arm', 'ppc']), ['warp_arm', 'ppc'])
-        self.assertEqual(G.catalog_tags([]), [])
+    def test_old_card_groups_left_out(self):
+        g = G.parse('x', 'NAME en X\nTAGS apps,warp1260,warp1240,warp1260x,warp7060,ppc\n')
+        self.assertEqual(g['tags'], ['apps', 'ppc'])
 
     def test_catalog_files_use_new_tags(self):
         here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

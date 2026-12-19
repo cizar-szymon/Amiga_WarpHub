@@ -1,10 +1,17 @@
 WARP HUB - releases
 ===================
 
-Reporting bugs: the release number is in the screen title ("WARP HUB 0.31")
+Reporting bugs: the release number is in the screen title ("WARP HUB 0.32")
 and in the Shell: Version SYS:WarpApps/WarpHub. Describe what
 happened and give the release number:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
+
+
+0.32 (19.12.2026, beta release)
+-------------------------------
+- A game that needs a 68060 is dimmed on an Amiga with another processor
+  (e.g. Warp 1240 with a 68040). Its page says: "Does not run on this
+  Amiga (68040): needs a 68060 processor."
 
 
 0.31 (13.12.2026, beta release)

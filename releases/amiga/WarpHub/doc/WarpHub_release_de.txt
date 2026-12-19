@@ -1,10 +1,17 @@
 WARP HUB - Versionen
 ====================
 
-Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.31")
+Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.32")
 und in der Shell: Version SYS:WarpApps/WarpHub. Beschreibe, was
 passiert ist, mit der Versionsnummer:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
+
+
+0.32 (19.12.2026, Beta)
+-----------------------
+- Ein Spiel, das einen 68060 braucht, ist auf einem Amiga mit anderem
+  Prozessor (z. B. Warp 1240 mit 68040) abgeblendet. Auf seiner Seite:
+  "Laeuft nicht auf diesem Amiga (68040): braucht einen 68060-Prozessor."
 
 
 0.31 (13.12.2026, Beta)
