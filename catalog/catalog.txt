@@ -20,16 +20,16 @@ REQ de AmiSSL 5 (WarpSSL)
 REQ de TCP/IP, Internet
 REPO cizar-szymon/Amiga_WarpHub
 BRANCH main
-VERSION 0.31
+VERSION 0.32
 FLAT
-ZIP WarpHub-0.31.zip 183269
-SIZE 233045
+ZIP WarpHub-0.32.zip 183767
+SIZE 233489
 IMAGE 2485 e4c6fcc78037abd22d90858afbae99e98f8ac59fe96be8cd324f5c6d7de4cf86 images/warphub.png
 NOTES en WarpHub/doc/WarpHub_release_en.txt
 NOTES pl WarpHub/doc/WarpHub_release.txt
 NOTES de WarpHub/doc/WarpHub_release_de.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 X WarpHub.info
-FILE 189872 3ca9cc39d348b32471d6e4592742c76ce9ace3b33ee80fa43604f1392b8c5b3a N WarpHub/WarpHub
+FILE 190316 229711f5e78cee004ff646074053dde0af8d1b0db32f231bb8a15a21f74ed1ed N WarpHub/WarpHub
 FILE 20868 78757682c96862a197025cc8d18595a983bb9aa49e5834f7e7ef96d871dd4697 N WarpHub/WarpHub-mygame.png
 FILE 18985 a10aaed148c1e8d5e8970bebe3fb5e3e3d8f38d125ee0eaec9ca3cef2946b25f N WarpHub/WarpHub-mysoft.png
 FILE 3320 ec8027ba82761c6c5ee4058c742bea0f7b7a44f393d1a2beb5ca325df12211f8 K WarpHub/WarpHub.info
@@ -40,11 +40,11 @@ FILE 6699 08e29f1877027d4474e28f45843b985b0349458e42f89b0ace9ebc77183a20e8 X War
 FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb X WarpHub/doc/WarpHub_de.txt.info
 FILE 6259 36a79660a0d3f5ad28e5c8a840c02b982fe3d724cb1b43463fa6dde9a4c28705 X WarpHub/doc/WarpHub_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 X WarpHub/doc/WarpHub_en.txt.info
-FILE 12138 7b34695f183d82e5384e6fd97e6e05aa9acc47cefbf1dee721ec1911157dc3b1 X WarpHub/doc/WarpHub_release.txt
+FILE 12398 fc8ca450b8ea43c6262e53e1ff0ec976228781c7c9c9a430a83bfd499d9b4947 X WarpHub/doc/WarpHub_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e X WarpHub/doc/WarpHub_release.txt.info
-FILE 13186 763cb9e9676acd19da02820f15a3b858edbe1f5f7a16d38abcbf56211d962d5f X WarpHub/doc/WarpHub_release_de.txt
+FILE 13451 3522db9aa6c6e8609f3b69a971e700c9e8a68d9ed4758ca181e4ffb5727722a0 X WarpHub/doc/WarpHub_release_de.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e X WarpHub/doc/WarpHub_release_de.txt.info
-FILE 12729 82aff9d9d36be707a520934c97695bd2968982e0b573e63594d0b596a7129894 X WarpHub/doc/WarpHub_release_en.txt
+FILE 12981 0b43844ce1a62afb4208a9c6fb96d5ba238b6d822a76e582797b590c9ae74c6b X WarpHub/doc/WarpHub_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 X WarpHub/doc/WarpHub_release_en.txt.info
 END
 GAME warpnetmonitor
@@ -52,7 +52,7 @@ NAME en WARP NetMonitor
 DESC en How fast and steady the internet line of the Amiga is: download and upload charts (GitHub, Cloudflare, Hetzner, the WARP HUB private source), ping to the router and the internet, a plain-words result. In the style of WarpDashboard.
 DESC pl Jak szybkie i stabilne jest lacze Amigi: wykresy pobierania i wysylania (GitHub, Cloudflare, Hetzner, prywatne zrodlo WARP HUB), ping do routera i internetu, wynik prostymi slowami. W stylu WarpDashboard.
 DESC de Wie schnell und stabil die Internetleitung des Amiga ist: Download- und Upload-Diagramme (GitHub, Cloudflare, Hetzner, die private Quelle von WARP HUB), Ping zum Router und ins Internet, ein Ergebnis in klaren Worten. Im Stil von WarpDashboard.
-TAGS apps,warp,warp1260,warp1240,warp1260x,warp7060
+TAGS apps,warp
 REQ en Warp card (68040 / 68060)
 REQ en AmigaOS 3.2, RTG 15/16-bit or more
 REQ en AmiSSL 5 (WarpSSL)
@@ -138,7 +138,7 @@ NAME de Die Siedler
 DESC en Freeserf port of The Settlers: build an economy, roads and an army. Game against the computer and over the LAN.
 DESC pl Port Freeserf gry The Settlers: budowa gospodarki, dróg i armii. Gra z komputerem i przez sieć lokalną.
 DESC de Freeserf-Portierung von Die Siedler: Wirtschaft, Straßen und Armee aufbauen. Spiel gegen den Computer und im Netzwerk.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp
 REQ en 68040 / 68060
 REQ en 100 MHz recommended
 REQ en 32 MB Fast RAM
@@ -198,7 +198,7 @@ NAME en OpenDUNE
 DESC en Dune II, the strategy classic, on the OpenDUNE engine. 800x600 on RTG, LAN game for three players.
 DESC pl Dune II, klasyka strategii, na silniku OpenDUNE. 800x600 na RTG, gra w sieci lokalnej dla trzech graczy.
 DESC de Dune II, der Strategieklassiker, mit der OpenDUNE-Engine. 800x600 auf RTG, Netzwerkspiel für drei Spieler.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp
 REQ en 68040 / 68060
 REQ en 100 MHz recommended
 REQ en 32 MB Fast RAM
@@ -252,7 +252,7 @@ NAME en Diablo (DevilutionX)
 DESC en Diablo and Hellfire on the DevilutionX engine, made for Warp cards.
 DESC pl Diablo i Hellfire na silniku DevilutionX, przygotowane dla kart Warp.
 DESC de Diablo und Hellfire mit der DevilutionX-Engine, für Warp-Karten gemacht.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp,cpu060
 REQ en WARP accelerator MC68060 + RTG
 REQ en 100 MHz recommended
 REQ en AmigaOS 3.2
@@ -532,7 +532,7 @@ NAME en C&C: Tiberian Dawn
 DESC en Tiberian Dawn, the first Command & Conquer, on the Vanilla Conquer engine. 640x400 on RTG, game movies with sound, bug reports from the game.
 DESC pl Tiberian Dawn, pierwszy Command & Conquer, na silniku Vanilla Conquer. 640x400 na RTG, filmy z dzwiekiem, zgloszenia bledow z gry.
 DESC de Tiberian Dawn, das erste Command & Conquer, mit der Vanilla-Conquer-Engine. 640x400 auf RTG, Filme mit Ton, Fehlermeldungen aus dem Spiel.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp
 REQ en 68040 / 68060
 REQ en 100 MHz recommended
 REQ en 32 MB Fast RAM
@@ -580,7 +580,7 @@ NAME en C&C: Red Alert
 DESC en Red Alert on the Vanilla Conquer engine. 640x400 on RTG, Allied and Soviet campaigns, game movies with sound, bug reports from the game.
 DESC pl Red Alert na silniku Vanilla Conquer. 640x400 na RTG, kampanie Aliantow i Sowietow, filmy z dzwiekiem, zgloszenia bledow z gry.
 DESC de Red Alert mit der Vanilla-Conquer-Engine. 640x400 auf RTG, Kampagnen der Allierten und Sowjets, Filme mit Ton, Fehlermeldungen aus dem Spiel.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp
 REQ en 68040 / 68060
 REQ en 100 MHz recommended
 REQ en 32 MB Fast RAM
@@ -629,7 +629,7 @@ NAME en AmiWargus
 DESC en Warcraft II: Tides of Darkness on the Stratagus engine with the Wargus scripts. 640x480, 800x600 or 960x540 on RTG, 8-bit picture, campaigns and skirmishes, English or Polish menus.
 DESC pl Warcraft II: Tides of Darkness na silniku Stratagus ze skryptami Wargus. 640x480, 800x600 albo 960x540 na RTG, obraz 8-bitowy, kampanie i potyczki, menu po angielsku albo po polsku.
 DESC de Warcraft II: Tides of Darkness mit der Stratagus-Engine und den Wargus-Skripten. 640x480, 800x600 oder 960x540 auf RTG, 8-Bit-Bild, Kampagnen und Gefechte, Menues auf Englisch oder Polnisch.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp
 REQ en WARP HUB 0.20 or newer
 REQ en 68040 / 68060
 REQ en 100 MHz recommended
@@ -804,7 +804,7 @@ NAME en Syndicate Wars
 DESC en Syndicate Wars on the SyndWarsFX engine: cyborg agents in a 3D city.
 DESC pl Syndicate Wars na silniku SyndWarsFX: cyborgi-agenci w trójwymiarowym mieście.
 DESC de Syndicate Wars mit der SyndWarsFX-Engine: Cyborg-Agenten in einer 3D-Stadt.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp,cpu060
 REQ en 68060
 REQ en 100 MHz recommended
 REQ en 64 MB Fast RAM
@@ -943,7 +943,7 @@ NAME en Vastar
 DESC en The 1983 Orca arcade shooter, emulated from the original ROMs.
 DESC pl Strzelanka z automatu Orca z 1983 roku, emulowana z oryginalnych ROM-ów.
 DESC de Der Arcade-Shooter von Orca aus dem Jahr 1983, emuliert aus den Original-ROMs.
-TAGS other
+TAGS other,cpu060
 REQ en 68060
 REQ en 100 MHz recommended
 REQ en AmigaOS 3.1+, RTG
@@ -982,7 +982,7 @@ NAME en Xain'd Sleena
 DESC en The 1986 Technos arcade game: on foot on the planets, in flight between them.
 DESC pl Gra z automatu Technosu z 1986 roku: na piechotę na planetach, w locie między nimi.
 DESC de Das Technos-Arcadespiel von 1986: zu Fuß auf den Planeten, im Flug dazwischen.
-TAGS warp,other,warp1260,warp1240,warp1260x,warp7060
+TAGS warp,other
 REQ en 4 MB Fast RAM
 REQ en AmigaOS 3.1+, RTG
 REQ en Joystick, CD32 pad or USB keyboard
@@ -1018,7 +1018,7 @@ NAME en Urban Strike
 DESC en The 1994 Electronic Arts helicopter game from the Mega Drive, never released on the Amiga: the original code runs natively on the 68060.
 DESC pl Gra Electronic Arts z 1994 roku z Mega Drive, nigdy niewydana na Amigę: śmigłowiec bojowy, oryginalny kod działa wprost na 68060.
 DESC de Das Hubschrauberspiel von Electronic Arts (1994) vom Mega Drive, nie für den Amiga erschienen: der Originalcode läuft direkt auf dem 68060.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp,cpu060
 REQ en 68060, Fast RAM
 REQ en AmigaOS 3.2, RTG, mmu.library
 REQ en Data: your own ROM (Urban Strike, USA/Europe)
@@ -1249,7 +1249,7 @@ NAME en RoboCop vs Terminator
 DESC en The 1993 Virgin Games action game from the Mega Drive: the original code runs natively on the 68060. Needs the Mega Drive ROM (Europe, not included). Beta.
 DESC pl Gra akcji Virgin Games z 1993 roku z Mega Drive: oryginalny kod działa wprost na 68060. Potrzebny ROM Mega Drive (wersja europejska, nie dołączony). Wersja testowa.
 DESC de Das Actionspiel von Virgin Games (1993) vom Mega Drive: der Originalcode läuft direkt auf dem 68060. Benötigt das Mega-Drive-ROM (Europa, nicht enthalten). Beta.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp,cpu060
 REQ en 68060, Fast RAM
 REQ en AmigaOS 3.2, RTG, mmu.library
 REQ en Joystick, CD32 pad or USB keyboard
@@ -1294,7 +1294,7 @@ NAME en Contra Hard Corps
 DESC en The 1994 Konami run-and-gun from the Mega Drive: the original code runs natively on the 68060, with the line effects of the original, 60 frames per second in step with the screen. Settings window with keyboard, joystick and CD32 pad. Needs the Mega Drive ROM (USA, not included); without the recordings of the game sounds it runs without sound. Beta, tested on an A4000 with a Warp 7060.
 DESC pl Strzelanka Konami z 1994 roku z Mega Drive: oryginalny kod działa wprost na 68060, z efektami linii z oryginału, 60 klatek na sekundę w rytmie ekranu. Okno ustawień: klawiatura, joystick, pad CD32. Potrzebny ROM Mega Drive (wersja USA, nie dołączony); bez nagrań dźwięków gry działa bez dźwięku. Wersja testowa, sprawdzona na A4000 z Warp 7060.
 DESC de Das Run-and-Gun-Spiel von Konami (1994) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, mit den Zeileneffekten des Originals, 60 Bilder pro Sekunde im Takt des Bildschirms. Einstellungsfenster für Tastatur, Joystick und CD32-Pad. Benötigt das Mega-Drive-ROM (USA, nicht enthalten); ohne die Aufnahmen der Spielsounds läuft es ohne Ton. Beta, getestet auf einem A4000 mit Warp 7060.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp,cpu060
 REQ en 68060, Fast RAM (about 20 MB free)
 REQ en AmigaOS 3.2, RTG (60 Hz screen recommended), mmu.library
 REQ en Joystick, CD32 pad or USB keyboard
@@ -1339,7 +1339,7 @@ NAME en Ranger X
 DESC en The 1993 Sega / Gau Entertainment robot action game from the Mega Drive: the original code runs natively on the 68060, 60 frames per second. Settings window with keyboard, joystick and CD32 pad. Needs the Mega Drive ROM (USA, not included). Beta.
 DESC pl Gra akcji Sega / Gau Entertainment z 1993 roku z Mega Drive, w której sterujesz robotem: oryginalny kod działa wprost na 68060, 60 klatek na sekundę. Okno ustawień: klawiatura, joystick, pad CD32. Potrzebny ROM Mega Drive (wersja USA, nie dołączony). Wersja testowa.
 DESC de Das Roboter-Actionspiel von Sega / Gau Entertainment (1993) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, 60 Bilder pro Sekunde. Einstellungsfenster für Tastatur, Joystick und CD32-Pad. Benötigt das Mega-Drive-ROM (USA, nicht enthalten). Beta.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp,cpu060
 REQ en 68060, Fast RAM
 REQ en AmigaOS 3.2, RTG, mmu.library
 REQ en Joystick, CD32 pad or USB keyboard
@@ -1387,7 +1387,7 @@ NAME en BattleTech
 DESC en BattleTech: A Game of Armored Combat (Extreme Entertainment Group / FASA, 1994) from the Mega Drive: the original code runs natively on the 68060, 60 frames per second, with the console's real shadow and highlight. Two players at once (DUAL START): two joysticks, or joystick and keyboard; CD32 pad. Settings window for both players. Needs the Mega Drive ROM (USA, not included); without the recordings of the game sounds it runs without sound. Beta.
 DESC pl BattleTech: A Game of Armored Combat (Extreme Entertainment Group / FASA, 1994) z Mega Drive: oryginalny kod działa wprost na 68060, 60 klatek na sekundę, z prawdziwym cieniem i podświetleniem konsoli. Dwóch graczy naraz (DUAL START): dwa joysticki albo joystick i klawiatura; pad CD32. Okno ustawień dla obu graczy. Potrzebny ROM Mega Drive (wersja USA, nie dołączony); bez nagrań dźwięków gry działa bez dźwięku. Wersja testowa.
 DESC de BattleTech: A Game of Armored Combat (Extreme Entertainment Group / FASA, 1994) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, 60 Bilder pro Sekunde, mit echtem Schatten und Hervorhebung der Konsole. Zwei Spieler gleichzeitig (DUAL START): zwei Joysticks oder Joystick und Tastatur; CD32-Pad. Einstellungsfenster für beide Spieler. Benötigt das Mega-Drive-ROM (USA, nicht enthalten); ohne die Aufnahmen der Spielsounds läuft es ohne Ton. Beta.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp,cpu060
 REQ en 68060, Fast RAM
 REQ en AmigaOS 3.2, RTG, mmu.library
 REQ en Joystick, CD32 pad or USB keyboard
@@ -1435,7 +1435,7 @@ NAME en Streets of Rage 2
 DESC en The 1992 Sega / Ancient fighting game from the Mega Drive: the original code runs natively on the 68060, 60 frames per second. Two players at once: two joysticks, or joystick and keyboard; CD32 pad. Settings window for both players. Needs the Mega Drive ROM (USA, not included); without the recordings of the game sounds it runs without sound. Beta.
 DESC pl Bijatyka Sega / Ancient z 1992 roku z Mega Drive: oryginalny kod działa wprost na 68060, 60 klatek na sekundę. Dwóch graczy naraz: dwa joysticki albo joystick i klawiatura; pad CD32. Okno ustawień dla obu graczy. Potrzebny ROM Mega Drive (wersja USA, nie dołączony); bez nagrań dźwięków gry działa bez dźwięku. Wersja testowa.
 DESC de Das Prügelspiel von Sega / Ancient (1992) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, 60 Bilder pro Sekunde. Zwei Spieler gleichzeitig: zwei Joysticks oder Joystick und Tastatur; CD32-Pad. Einstellungsfenster für beide Spieler. Benötigt das Mega-Drive-ROM (USA, nicht enthalten); ohne die Aufnahmen der Spielsounds läuft es ohne Ton. Beta.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp,cpu060
 REQ en 68060, Fast RAM
 REQ en AmigaOS 3.2, RTG, mmu.library
 REQ en Joystick, CD32 pad or USB keyboard
@@ -1483,7 +1483,7 @@ NAME en Gunstar Heroes
 DESC en Gunstar Heroes (Treasure / Sega, 1993) from the Mega Drive: the original code runs natively on the 68060, 60 frames per second, with the console's raster effects. Two players at once (player 2 joins during a stage): two joysticks, or joystick and keyboard; CD32 pad. Settings window for both players, English or Polish game texts. Needs the Mega Drive ROM (USA, not included); without the recordings of the game sounds it runs without sound. Beta.
 DESC pl Gunstar Heroes (Treasure / Sega, 1993) z Mega Drive: oryginalny kod działa wprost na 68060, 60 klatek na sekundę, z efektami rastrowymi konsoli. Dwóch graczy naraz (gracz 2 dołącza w trakcie etapu): dwa joysticki albo joystick i klawiatura; pad CD32. Okno ustawień dla obu graczy, napisy w grze po angielsku albo po polsku. Potrzebny ROM Mega Drive (wersja USA, nie dołączony); bez nagrań dźwięków gry działa bez dźwięku. Wersja testowa.
 DESC de Gunstar Heroes (Treasure / Sega, 1993) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, 60 Bilder pro Sekunde, mit den Rastereffekten der Konsole. Zwei Spieler gleichzeitig (Spieler 2 steigt während eines Levels ein): zwei Joysticks oder Joystick und Tastatur; CD32-Pad. Einstellungsfenster für beide Spieler, Spieltexte auf Englisch oder Polnisch. Benötigt das Mega-Drive-ROM (USA, nicht enthalten); ohne die Aufnahmen der Spielsounds läuft es ohne Ton. Beta.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp,cpu060
 REQ en 68060, Fast RAM
 REQ en AmigaOS 3.2, RTG, mmu.library
 REQ en Joystick, CD32 pad or USB keyboard
@@ -1495,9 +1495,9 @@ REQ de AmigaOS 3.2, RTG, mmu.library
 REQ de Joystick, CD32-Pad oder USB-Tastatur
 REPO cizar-szymon/Amiga_Game_GunstarHeroes
 BRANCH main
-VERSION 0.02
-ZIP GunstarHeroes-0.02.zip 214695
-SIZE 370521
+VERSION 0.05
+ZIP GunstarHeroes-0.05.zip 337993
+SIZE 590916
 IMAGE 20898 f53f1fd700ccf2e1d6bda1619b0767d750eb44fe9f5d36a6917bd6456c1f1735 images/gunstarheroes.png
 NOTES en GunstarHeroes/doc/GunstarHeroes_release_en.txt
 NOTES pl GunstarHeroes/doc/GunstarHeroes_release.txt
@@ -1505,20 +1505,24 @@ NOTES de GunstarHeroes/doc/GunstarHeroes_release_de.txt
 README GunstarHeroes/rom/ReadMe.txt
 README GunstarHeroes/sounds/ReadMe.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K GunstarHeroes.info
-FILE 33168 03b0f42d4571455cf5db9b0f5171acdae52e474cf6e3a3c4c254c554f3d8fe03 N GunstarHeroes/GunstarHeroes
+FILE 34020 c13e122a6a2539af5606157fc94a657c40d262ed98e1d8c1e307414feeb0cd9b N GunstarHeroes/GunstarHeroes
 FILE 5900 7a6954aaa27473e5fc820434dbe765b1b2625be009f9f2fec1524fdff0f834db K GunstarHeroes/GunstarHeroes.info
-FILE 251840 d915f048146820aa64175ab2d728ab9fa98f46f89bc632cb963271a52081365e N GunstarHeroes/GunstarHeroesNative
+FILE 257112 f95234f159d96806f40fd740b6ba1e479106084689afc96cff7eb973edd65e36 N GunstarHeroes/GunstarHeroesNative
 FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N GunstarHeroes/WarpReport
-FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N GunstarHeroes/doc.info
+FILE 2514 d7b18aa998ab4e9fc405d38800b8bd3aa1c77dd912e01c847192ce160a87ba98 N GunstarHeroes/doc.info
 FILE 18431 189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b N GunstarHeroes/doc/COPYING
-FILE 4478 68a4a3f26f4c2b8b24f1ae031d2db4a5075ff3df7ac637e4a7177c67b0c334ca N GunstarHeroes/doc/GunstarHeroes.txt
+FILE 4840 99ac3461ac57bb222a00912c2b660e685f5faffec725d5c5da7ae6c441881530 N GunstarHeroes/doc/GunstarHeroes.txt
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N GunstarHeroes/doc/GunstarHeroes.txt.info
-FILE 4690 56f1c3a7fd7a989811bd2240021acb58a13d3f15457c58a1d6d0cb19ac0e9439 N GunstarHeroes/doc/GunstarHeroes_en.txt
+FILE 5073 9a0881cdc93fd2a679eb136788b8e749f85d04af38a42dbd04682c932bcadc81 N GunstarHeroes/doc/GunstarHeroes_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N GunstarHeroes/doc/GunstarHeroes_en.txt.info
-FILE 1294 7b5e445aac5d5b307b5d08170c52e6b8511e83ff2314dc1ac2214c79b3ac3f0f N GunstarHeroes/doc/GunstarHeroes_release.txt
+FILE 101522 62175d301ebbff4d3a119c239b526c8926706f7639e3857633101bd357e0cd72 N GunstarHeroes/doc/GunstarHeroes_pad_en.iff
+FILE 3354 0c36a8c180591227a22f688265dbeb1fbb2be9bd3cb0c64a4a1e3906c108054a N GunstarHeroes/doc/GunstarHeroes_pad_en.iff.info
+FILE 102420 ef00e35dd3341773e5c40668db42ab5532187fd9ca3e0954e726bf5d87b10434 N GunstarHeroes/doc/GunstarHeroes_pad_pl.iff
+FILE 3308 6596e79960c09303d6b26ed8f54cf35fad8324d71897060bc8b93d7f2ab7621d N GunstarHeroes/doc/GunstarHeroes_pad_pl.iff.info
+FILE 2196 b15e8346002cb1ecac9caa6f28670f2fee35fe02981bb0e04bf8abee09758d49 N GunstarHeroes/doc/GunstarHeroes_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N GunstarHeroes/doc/GunstarHeroes_release.txt.info
-FILE 1426 2d67e9cfdfda9a9b55cff9e1f5974e1ba81c64a09ade46458d2e4a2c20349698 N GunstarHeroes/doc/GunstarHeroes_release_de.txt
-FILE 1352 c1c22c953d39c6de42472184906d2501b184e795ced55d4a39fdf1106e2bf334 N GunstarHeroes/doc/GunstarHeroes_release_en.txt
+FILE 2499 674504d215ca2ccf17e584f2b7a6441e672ed7c529a4a9807b0d391c1f3a5070 N GunstarHeroes/doc/GunstarHeroes_release_de.txt
+FILE 2299 fadbd31cffceb74470cbd7d5a5eaae0bfca2a61b2e7a71fe972b5a864c7457e2 N GunstarHeroes/doc/GunstarHeroes_release_en.txt
 FILE 1021 ef7f8364d20fe19ef595ce5a99f86361182bdd64048e962b120db1fd8c7a7571 N GunstarHeroes/doc/Install.txt
 FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N GunstarHeroes/doc/Install.txt.info
 FILE 257 14a62b80b4b1ff82937e3f5ac3ad453dc2627b4bdaae39428c4a293aa8634621 N GunstarHeroes/rom/ReadMe.txt
@@ -1529,7 +1533,7 @@ NAME en Earthworm Jim
 DESC en Earthworm Jim (Shiny Entertainment / Playmates, 1994) from the Mega Drive: the original code runs natively on the 68060, the game always at full speed (60 frames per second); in the stages with column scrolling the picture runs at about 40 frames per second. Keyboard, joystick or CD32 pad; settings window in Polish or English. Needs the Mega Drive ROM (USA, not included); without the recordings of the game sounds it runs without sound. Beta.
 DESC pl Earthworm Jim (Shiny Entertainment / Playmates, 1994) z Mega Drive: oryginalny kod działa wprost na 68060, gra zawsze w pełnym tempie (60 klatek na sekundę); w etapach z przewijaniem kolumnami obraz ok. 40 klatek na sekundę. Klawiatura, joystick albo pad CD32; okno ustawień po polsku albo po angielsku. Potrzebny ROM Mega Drive (wersja USA, nie dołączony); bez nagrań dźwięków gry działa bez dźwięku. Wersja testowa.
 DESC de Earthworm Jim (Shiny Entertainment / Playmates, 1994) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, das Spiel immer in vollem Tempo (60 Bilder pro Sekunde); in den Leveln mit spaltenweisem Scrollen etwa 40 Bilder pro Sekunde. Tastatur, Joystick oder CD32-Pad; Einstellungsfenster auf Polnisch oder Englisch. Benötigt das Mega-Drive-ROM (USA, nicht enthalten); ohne die Aufnahmen der Spielsounds läuft es ohne Ton. Beta.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp,cpu060
 REQ en 68060, Fast RAM
 REQ en AmigaOS 3.2, RTG, mmu.library
 REQ en Joystick, CD32 pad or USB keyboard
@@ -1575,7 +1579,7 @@ NAME en Zod Engine (Z)
 DESC en Z, the real-time strategy of the Bitmap Brothers, on the Zod Engine: robots, forts and territories.
 DESC pl Z, strategia czasu rzeczywistego Bitmap Brothers, na silniku Zod Engine: roboty, forty i terytoria.
 DESC de Z, das Echtzeit-Strategiespiel der Bitmap Brothers, mit der Zod Engine: Roboter, Forts und Gebiete.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp
 REQ en 68060 / 68040
 REQ en 100 MHz recommended
 REQ en 32 MB Fast RAM
@@ -1711,7 +1715,7 @@ NAME en Alien vs Predator (Jaguar)
 DESC en Alien vs Predator (Rebellion / Atari, 1994) from the Atari Jaguar: the cartridge's game code runs straight on the 68060, the Jaguar's chips (GPU, blitter, Object Processor, sound) are rewritten for the Amiga. The whole game as marine, alien or predator, full-screen 16-bit RTG, sound and music through Paula or AHI, a new HUD (H switches to the original one). A settings window chooses the speed (original 12.5 pictures/s, faster, full: about 17), the sound and the keys and CD32 pad buttons. USB keyboard (Z fire, X doors, C second attack; only a keyboard connected through USB), joystick or CD32 pad. Needs your cartridge ROM and the Jerry wave tables (not included, see Install.txt). Beta.
 DESC pl Alien vs Predator (Rebellion / Atari, 1994) z Atari Jaguar: kod gry z kartridża działa wprost na 68060, układy Jaguara (GPU, blitter, Object Processor, dźwięk) są przepisane dla Amigi. Cała gra jako marine, Obcy albo Predator, pełny ekran RTG 16 bitów, dźwięk i muzyka przez Paulę albo AHI, nowy HUD (H przełącza na oryginalny). Okno ustawień wybiera tempo (oryginalne 12,5 obrazu/s, szybsze, pełne: około 17), dźwięk oraz klawisze i przyciski pada CD32. Klawiatura USB (Z strzał, X drzwi, C drugi atak; tylko klawiatura podłączona przez USB), joystick albo pad CD32. Potrzebny własny ROM kartridża i tablice fal układu Jerry (nie dołączone, opis w Install.txt). Wersja testowa.
 DESC de Alien vs Predator (Rebellion / Atari, 1994) vom Atari Jaguar: der Spielcode des Moduls läuft direkt auf dem 68060, die Chips des Jaguar (GPU, Blitter, Object Processor, Ton) sind für den Amiga neu geschrieben. Das ganze Spiel als Marine, Alien oder Predator, Vollbild RTG 16 Bit, Ton und Musik über Paula oder AHI, ein neues HUD (H schaltet auf das originale). Ein Einstellungsfenster wählt das Tempo (original 12,5 Bilder/s, schneller, voll: etwa 17), den Ton sowie Tasten und CD32-Pad-Knöpfe. USB-Tastatur (Z schießen, X Türen, C zweiter Angriff; nur eine über USB angeschlossene Tastatur), Joystick oder CD32-Pad. Benötigt das eigene ROM des Moduls und die Wellentabellen des Jerry-Chips (nicht enthalten, siehe Install.txt). Beta.
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp,cpu060
 REQ en 68060, Warp card
 REQ en AmigaOS 3.2, RTG (Picasso96), 16-bit screen of about 320x240
 REQ en mmu.library 46 or newer
@@ -1766,7 +1770,7 @@ NAME en Mortal Kombat 3
 DESC en Mortal Kombat 3 (Midway, 1995), ported from the PC version. The installer reads the game's data and music from your own PC CD (a .cue image or the disc in a drive).
 DESC pl Mortal Kombat 3 (Midway, 1995), port wersji PC. Instalator wczytuje dane gry i muzykę z Twojej płyty PC (obraz .cue albo płyta w napędzie).
 DESC de Mortal Kombat 3 (Midway, 1995), portiert von der PC-Version. Das Installationsprogramm liest die Spieldaten und die Musik von deiner eigenen PC-CD (ein .cue-Abbild oder die CD im Laufwerk).
-TAGS warp,warp1260,warp1240,warp1260x,warp7060
+TAGS warp
 REQ en 68040 / 68060
 REQ en AmigaOS 3.x, RTG, AGA or ECS
 REQ en About 450 MB of disk space (140 MB with IMA4 music)
