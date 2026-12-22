@@ -1,0 +1,22 @@
+# WARP HUB: The Horde (format: tools/game_files.py)
+NAME en The Horde
+DESC en The 1994 Toys for Bob / Crystal Dynamics strategy game from the PC CD: defend your village from the hordlings, build, farm and pay the taxes. A new engine for the 68060 plays it from your CD, with the videos and the CD music.
+DESC pl Gra strategiczna Toys for Bob / Crystal Dynamics z 1994 roku z płyty PC: broń wioski przed hordlingami, buduj, uprawiaj pola i płać podatki. Nowy silnik na 68060 gra z plików Twojej płyty, z filmami i muzyką z CD.
+DESC de Das Strategiespiel von Toys for Bob / Crystal Dynamics (1994) von der PC-CD: verteidige dein Dorf gegen die Hordlinge, baue, ernte und zahle die Steuern. Eine neue Engine für den 68060 spielt es von deiner CD, mit den Videos und der CD-Musik.
+TAGS warp,cpu060
+REQ en 68060, Fast RAM
+REQ en AmigaOS 3.2, RTG (8-bit 640x400), AHI
+REQ en Data: your own PC CD (HORDE.EXE, HORDE.PKG, videos, music tracks)
+REQ en Mouse, joystick, CD32 pad or USB keyboard
+REQ pl 68060, Fast RAM
+REQ pl AmigaOS 3.2, RTG (8 bitów 640x400), AHI
+REQ pl Dane: własna płyta PC (HORDE.EXE, HORDE.PKG, filmy, ścieżki muzyki)
+REQ pl Mysz, joystick, pad CD32 albo klawiatura USB
+REQ de 68060, Fast RAM
+REQ de AmigaOS 3.2, RTG (8 Bit 640x400), AHI
+REQ de Daten: eigene PC-CD (HORDE.EXE, HORDE.PKG, Videos, Musikspuren)
+REQ de Maus, Joystick, CD32-Pad oder USB-Tastatur
+REPO cizar-szymon/Amiga_Game_TheHorde
+ORDER 83
+LOCAL Horde
+IMAGE-SOURCE Horde/private/kafelek.jpeg
