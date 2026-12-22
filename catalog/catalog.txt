@@ -1602,6 +1602,53 @@ FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N Ear
 FILE 247 cd16a1ebacd7e8350a7d829f0061c22b1f88639bce151fbc14690ff7a1f6b44c N EarthwormJim/rom/ReadMe.txt
 FILE 209 dd7b3f3e080bec05cf5e20c8debc13a6d237281ad930696b76166442ad67c3b8 N EarthwormJim/sounds/ReadMe.txt
 END
+GAME horde
+NAME en The Horde
+DESC en The 1994 Toys for Bob / Crystal Dynamics strategy game from the PC CD: defend your village from the hordlings, build, farm and pay the taxes. A new engine for the 68060 plays it from your CD, with the videos and the CD music.
+DESC pl Gra strategiczna Toys for Bob / Crystal Dynamics z 1994 roku z płyty PC: broń wioski przed hordlingami, buduj, uprawiaj pola i płać podatki. Nowy silnik na 68060 gra z plików Twojej płyty, z filmami i muzyką z CD.
+DESC de Das Strategiespiel von Toys for Bob / Crystal Dynamics (1994) von der PC-CD: verteidige dein Dorf gegen die Hordlinge, baue, ernte und zahle die Steuern. Eine neue Engine für den 68060 spielt es von deiner CD, mit den Videos und der CD-Musik.
+TAGS warp,cpu060
+REQ en 68060, Fast RAM
+REQ en AmigaOS 3.2, RTG (8-bit 640x400), AHI
+REQ en Data: your own PC CD (HORDE.EXE, HORDE.PKG, videos, music tracks)
+REQ en Mouse, joystick, CD32 pad or USB keyboard
+REQ pl 68060, Fast RAM
+REQ pl AmigaOS 3.2, RTG (8 bitów 640x400), AHI
+REQ pl Dane: własna płyta PC (HORDE.EXE, HORDE.PKG, filmy, ścieżki muzyki)
+REQ pl Mysz, joystick, pad CD32 albo klawiatura USB
+REQ de 68060, Fast RAM
+REQ de AmigaOS 3.2, RTG (8 Bit 640x400), AHI
+REQ de Daten: eigene PC-CD (HORDE.EXE, HORDE.PKG, Videos, Musikspuren)
+REQ de Maus, Joystick, CD32-Pad oder USB-Tastatur
+REPO cizar-szymon/Amiga_Game_TheHorde
+BRANCH main
+VERSION 0.01
+ZIP Horde-0.01.zip 152453
+SIZE 271258
+IMAGE 24028 955709fa1d9269d259dd7e3b648c07bdb32e3b96dfd98fbdef54c45fc3198cdf images/horde.png
+NOTES en Horde/doc/Horde_release_en.txt
+NOTES pl Horde/doc/Horde_release.txt
+NOTES de Horde/doc/Horde_release_de.txt
+README Horde/data/ReadMe.txt
+README Horde/music/ReadMe.txt
+FILE 230344 df6feb9186fd9015eff14a16e9205f2ec2ad742c8e3124d4f940b9a1374a340f N Horde/Horde
+FILE 7986 bd386327105167337715db73e6aea7b2a778c90021fef1f3082f0ac966d2f365 K Horde/Horde.info
+FILE 257 d9795133871d5535d0e2b0d39455b54813441d43f1248c4bf586494f14f3125e N Horde/data/ReadMe.txt
+FILE 2514 2e2653bcebee1538cbae9a186b68030f75367367cf75e597b79b7a4b8046da2a N Horde/doc.info
+FILE 2791 d1638d9d0b735a0019fa1401d912e1b92214b3fa94be482b1c56ed665cd34a2c N Horde/doc/Horde.txt
+FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N Horde/doc/Horde.txt.info
+FILE 2928 d3a64946466defc486923d1348d1ad99b2199d903ffc4d572e161c6810606a95 N Horde/doc/Horde_en.txt
+FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N Horde/doc/Horde_en.txt.info
+FILE 863 26c09be0fc0fdcecfaa2d7a1b67cd549b02559d26dd7c4115c8a35ae0b11ddc3 N Horde/doc/Horde_release.txt
+FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N Horde/doc/Horde_release.txt.info
+FILE 986 471ba8ae8603feb920838c74e3ca764140fb402298a17ce23f8f96c5d4f7edde N Horde/doc/Horde_release_de.txt
+FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N Horde/doc/Horde_release_de.txt.info
+FILE 946 34c8a6ba1fa883634d4ad17b20871a151da313a45f5e993f067c8312f654e996 N Horde/doc/Horde_release_en.txt
+FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N Horde/doc/Horde_release_en.txt.info
+FILE 1577 95b8d6e8e91f58587c5a4e21a3925d9b7372c1b1caea69e0f7eaa1bd94c1e052 N Horde/doc/Install.txt
+FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N Horde/doc/Install.txt.info
+FILE 306 a375d3f780f63bb909a1b5261eab040121c2b7b4f54189bccba6af4302718d70 N Horde/music/ReadMe.txt
+END
 GAME zod
 NAME en Zod Engine (Z)
 DESC en Z, the real-time strategy of the Bitmap Brothers, on the Zod Engine: robots, forts and territories.
