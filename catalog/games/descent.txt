@@ -1,0 +1,22 @@
+# WARP HUB: Descent (format: tools/game_files.py)
+NAME en Descent
+DESC en The 1995 Parallax / Interplay classic: fly through the mines in all six directions, destroy the reactor and escape. Based on D1X-Rebirth, drawing rewritten for the 68060: about 25 to 32 pictures a second in 320x200. Sound and FM music through Paula, a settings window, CD32 pad.
+DESC pl Klasyk Parallax / Interplay z 1995 roku: lot przez kopalnie we wszystkich kierunkach, zniszczenie reaktora i ucieczka. Na podstawie D1X-Rebirth, rysowanie przepisane dla 68060: około 25-32 obrazy na sekundę w 320x200. Dźwięk i muzyka FM przez Paulę, okno ustawień, pad CD32.
+DESC de Der Klassiker von Parallax / Interplay (1995): Flug durch die Minen in alle Richtungen, den Reaktor zerstören und fliehen. Auf Basis von D1X-Rebirth, das Zeichnen für den 68060 neu geschrieben: etwa 25 bis 32 Bilder pro Sekunde in 320x200. Ton und FM-Musik über Paula, Einstellungsfenster, CD32-Pad.
+TAGS warp,cpu060
+REQ en 68060 with FPU, about 20 MB Fast RAM
+REQ en AmigaOS 3.2, RTG (8-bit)
+REQ en Data: your own PC copy (descent.hog, descent.pig) or the shareware 1.4
+REQ en CD32 pad, USB keyboard or mouse
+REQ pl 68060 z FPU, około 20 MB Fast RAM
+REQ pl AmigaOS 3.2, RTG (8 bitów)
+REQ pl Dane: własna kopia PC (descent.hog, descent.pig) albo shareware 1.4
+REQ pl Pad CD32, klawiatura USB albo mysz
+REQ de 68060 mit FPU, etwa 20 MB Fast RAM
+REQ de AmigaOS 3.2, RTG (8 Bit)
+REQ de Daten: eigene PC-Kopie (descent.hog, descent.pig) oder Shareware 1.4
+REQ de CD32-Pad, USB-Tastatur oder Maus
+REPO cizar-szymon/Amiga_Game_Descent
+ORDER 84
+LOCAL DescentWarp
+IMAGE-SOURCE DescentWarp/private/kafelek.jpeg
