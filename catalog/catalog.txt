@@ -20,16 +20,16 @@ REQ de AmiSSL 5 (WarpSSL)
 REQ de TCP/IP, Internet
 REPO cizar-szymon/Amiga_WarpHub
 BRANCH main
-VERSION 0.32
+VERSION 0.33
 FLAT
-ZIP WarpHub-0.32.zip 183767
-SIZE 233489
+ZIP WarpHub-0.33.zip 183926
+SIZE 233753
 IMAGE 2485 e4c6fcc78037abd22d90858afbae99e98f8ac59fe96be8cd324f5c6d7de4cf86 images/warphub.png
 NOTES en WarpHub/doc/WarpHub_release_en.txt
 NOTES pl WarpHub/doc/WarpHub_release.txt
 NOTES de WarpHub/doc/WarpHub_release_de.txt
 FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 X WarpHub.info
-FILE 190316 229711f5e78cee004ff646074053dde0af8d1b0db32f231bb8a15a21f74ed1ed N WarpHub/WarpHub
+FILE 190580 9bb23c22e3b789ad6aee499c164e8f6b96381464ae9826fe47f385497ec5928f N WarpHub/WarpHub
 FILE 20868 78757682c96862a197025cc8d18595a983bb9aa49e5834f7e7ef96d871dd4697 N WarpHub/WarpHub-mygame.png
 FILE 18985 a10aaed148c1e8d5e8970bebe3fb5e3e3d8f38d125ee0eaec9ca3cef2946b25f N WarpHub/WarpHub-mysoft.png
 FILE 3320 ec8027ba82761c6c5ee4058c742bea0f7b7a44f393d1a2beb5ca325df12211f8 K WarpHub/WarpHub.info
@@ -40,11 +40,11 @@ FILE 6699 08e29f1877027d4474e28f45843b985b0349458e42f89b0ace9ebc77183a20e8 X War
 FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb X WarpHub/doc/WarpHub_de.txt.info
 FILE 6259 36a79660a0d3f5ad28e5c8a840c02b982fe3d724cb1b43463fa6dde9a4c28705 X WarpHub/doc/WarpHub_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 X WarpHub/doc/WarpHub_en.txt.info
-FILE 12398 fc8ca450b8ea43c6262e53e1ff0ec976228781c7c9c9a430a83bfd499d9b4947 X WarpHub/doc/WarpHub_release.txt
+FILE 12573 16c6b2b38f32095f6bd4c8ce1c932bab1daa506add8ee12c7a5351eb56ab55c1 X WarpHub/doc/WarpHub_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e X WarpHub/doc/WarpHub_release.txt.info
-FILE 13451 3522db9aa6c6e8609f3b69a971e700c9e8a68d9ed4758ca181e4ffb5727722a0 X WarpHub/doc/WarpHub_release_de.txt
+FILE 13624 d4a818aaadac00d432752a83e84d9b59fd88dbf72c8ef8077c303544a60133e6 X WarpHub/doc/WarpHub_release_de.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e X WarpHub/doc/WarpHub_release_de.txt.info
-FILE 12981 0b43844ce1a62afb4208a9c6fb96d5ba238b6d822a76e582797b590c9ae74c6b X WarpHub/doc/WarpHub_release_en.txt
+FILE 13149 106c499b97b22eb0ee8137100d4604f9ecce6ddd2a618151ec6cc12ca9f753b7 X WarpHub/doc/WarpHub_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 X WarpHub/doc/WarpHub_release_en.txt.info
 END
 GAME warpnetmonitor
@@ -1622,30 +1622,32 @@ REQ de Daten: eigene PC-CD (HORDE.EXE, HORDE.PKG, Videos, Musikspuren)
 REQ de Maus, Joystick, CD32-Pad oder USB-Tastatur
 REPO cizar-szymon/Amiga_Game_TheHorde
 BRANCH main
-VERSION 0.01
-ZIP Horde-0.01.zip 152453
-SIZE 271258
+VERSION 0.03
+ZIP Horde-0.03.zip 203210
+SIZE 364554
 IMAGE 24028 955709fa1d9269d259dd7e3b648c07bdb32e3b96dfd98fbdef54c45fc3198cdf images/horde.png
 NOTES en Horde/doc/Horde_release_en.txt
 NOTES pl Horde/doc/Horde_release.txt
 NOTES de Horde/doc/Horde_release_de.txt
 README Horde/data/ReadMe.txt
 README Horde/music/ReadMe.txt
-FILE 230344 df6feb9186fd9015eff14a16e9205f2ec2ad742c8e3124d4f940b9a1374a340f N Horde/Horde
-FILE 7986 bd386327105167337715db73e6aea7b2a778c90021fef1f3082f0ac966d2f365 K Horde/Horde.info
+FILE 39876 0ea4ed83af57609175ef759f5fad5bd95c2a4572929f7df36749e9868c48cdba N Horde/Horde
+FILE 7900 933d502245e6e3e5917fae8b7b8a15a9f667939968fefdf9e9e75089bfdf0d05 K Horde/Horde.info
+FILE 251940 ac81e2e1c40d48f2b37f82467a19ba33ff3ea369e69e824487ea8c2aa12c727a N Horde/HordeGame
+FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N Horde/WarpReport
 FILE 257 d9795133871d5535d0e2b0d39455b54813441d43f1248c4bf586494f14f3125e N Horde/data/ReadMe.txt
 FILE 2514 2e2653bcebee1538cbae9a186b68030f75367367cf75e597b79b7a4b8046da2a N Horde/doc.info
-FILE 2791 d1638d9d0b735a0019fa1401d912e1b92214b3fa94be482b1c56ed665cd34a2c N Horde/doc/Horde.txt
+FILE 5297 51ed8de6708ee6088eaa561021004511b4412d8d3ca65ac9a6400a4c58d10a57 N Horde/doc/Horde.txt
 FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N Horde/doc/Horde.txt.info
-FILE 2928 d3a64946466defc486923d1348d1ad99b2199d903ffc4d572e161c6810606a95 N Horde/doc/Horde_en.txt
+FILE 5533 b82d5a3e5c40031017b8df6651188e3c9c9e6c40c2a34ab9df579d686712f5be N Horde/doc/Horde_en.txt
 FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N Horde/doc/Horde_en.txt.info
-FILE 863 26c09be0fc0fdcecfaa2d7a1b67cd549b02559d26dd7c4115c8a35ae0b11ddc3 N Horde/doc/Horde_release.txt
+FILE 1758 7a1cc6b6ac92e0622bffd0cd6281a1e656220c866c9c856fe55c5ab21d326f27 N Horde/doc/Horde_release.txt
 FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N Horde/doc/Horde_release.txt.info
-FILE 986 471ba8ae8603feb920838c74e3ca764140fb402298a17ce23f8f96c5d4f7edde N Horde/doc/Horde_release_de.txt
+FILE 1968 0c722dbb7a1ad244350dea52794c9c1429f179fa7f8545cea65ca9b9152782d9 N Horde/doc/Horde_release_de.txt
 FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N Horde/doc/Horde_release_de.txt.info
-FILE 946 34c8a6ba1fa883634d4ad17b20871a151da313a45f5e993f067c8312f654e996 N Horde/doc/Horde_release_en.txt
+FILE 1860 eb652efa2ba4681a85238be5ea41b7da80c59097e7e5d09d23793f75c5357867 N Horde/doc/Horde_release_en.txt
 FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N Horde/doc/Horde_release_en.txt.info
-FILE 1577 95b8d6e8e91f58587c5a4e21a3925d9b7372c1b1caea69e0f7eaa1bd94c1e052 N Horde/doc/Install.txt
+FILE 1689 adfba7b44f8a703072fdeaf1d4331e9a2bb8888d2fac556b0daf92f7570653dc N Horde/doc/Install.txt
 FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N Horde/doc/Install.txt.info
 FILE 306 a375d3f780f63bb909a1b5261eab040121c2b7b4f54189bccba6af4302718d70 N Horde/music/ReadMe.txt
 END
