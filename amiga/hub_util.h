@@ -30,7 +30,7 @@ void hub_to_latin(const char *utf8, char *out, int outlen);
  *   DST AUTO|OFF               EU summer time in the window Clock
  *   GONE <key> <version> <drawer>   was installed, its program is gone (repair) */
 
-#define HUB_MAX_INSTALLED 32
+#define HUB_MAX_INSTALLED 128   /* 32 was too few: 31 private games + public ones (23.12.2026) */
 
 typedef struct HubInstalled {
   char key[32];

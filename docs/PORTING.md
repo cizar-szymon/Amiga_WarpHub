@@ -1647,3 +1647,17 @@ Not released yet (number raised, built, tested; no commit).
   Urban Strike, Vastar): `TESTCPU=68040` - the Gunstar tile dimmed, its page "Nie dziala na tej Amidze
   (68040): potrzebny procesor 68060."; without TESTCPU (a real 68060) - not dimmed, no text.
   Not tested: a real 68040 (Warp 1240), Amiga 2.
+
+## 0.33: more than 32 installed games (23.12.2026, a tester's report)
+
+A tester installed Comix Zone (all the files there), and WARP HUB still offered "Install" and no "Run".
+`HUB_MAX_INSTALLED` was 32: `hub_prefs_set_installed()` silently kept no 33rd game, and `hub_prefs_load()`
+dropped every INSTALLED line after the 32nd. With 32 private packages and the public games a player who
+installs most of them passes it. Amiga 1 of the user had exactly 32 lines (WARP HUB + 31 games).
+
+- `HUB_MAX_INSTALLED` 128. The save buffer of `hub_prefs_save()` (about 86 KB with 128) and the drawer
+  list of `rescan_games()` (33 KB) are static now: the stack of WARP HUB is 64 KB.
+- Test, Amiga 1, `RAM:WarpHub-test` (a copy of the user's WarpHub.prefs + 10 INSTALLED lines of games not
+  in the catalog = 42 lines; started with MULTI next to nothing else): 0.33 starts, scans, saves -
+  42 lines kept. The same file with 0.32: 32 lines after it saved (the bug reproduced).
+- Not tested: an install of a 33rd real game, the uninstall of one of many.

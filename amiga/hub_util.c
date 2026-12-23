@@ -183,7 +183,8 @@ void hub_prefs_load(HubPrefs *p, const char *file)
 
 int hub_prefs_save(const HubPrefs *p, const char *file)
 {
-  char buf[256 * 5 + 320 + HUB_MAX_INSTALLED * 330 * 2 + 1024 + 64];
+  /* static: about 86 KB with 128 games, more than the stack of 64 KB */
+  static char buf[256 * 5 + 320 + HUB_MAX_INSTALLED * 330 * 2 + 1024 + 64];
   int n = 0, i;
   if (p->language[0]) n += snprintf(buf + n, sizeof(buf) - n, "LANGUAGE %s\n", p->language);
   if (p->catalog[0]) n += snprintf(buf + n, sizeof(buf) - n, "CATALOG %s\n", p->catalog);

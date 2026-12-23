@@ -88,7 +88,7 @@
 
 extern struct WBStartup *_WBenchMsg;
 
-#define WARPHUB_VERSION "0.32"   /* tools/make_release.py reads it */
+#define WARPHUB_VERSION "0.33"   /* tools/make_release.py reads it */
 const char version_tag[] = "$VER: WarpHub " WARPHUB_VERSION " (19.11.2026)";
 static int single_take(void);          /* one WARP HUB in the system (near main) */
 static void single_release(void);
@@ -2254,7 +2254,7 @@ static int games_scanned;
  * WARP HUB was open is no longer shown as installed */
 static void rescan_games(int at_start)
 {
-  char dirs[HUB_MAX_INSTALLED + 2][256];
+  static char dirs[HUB_MAX_INSTALLED + 2][256];   /* 33 KB: not on the stack */
   int ndirs = 0, i, k;
   ULONG t0 = hub_ms();
   if (cat == NULL || (at_start && games_scanned)) return;
