@@ -1651,6 +1651,58 @@ FILE 1689 adfba7b44f8a703072fdeaf1d4331e9a2bb8888d2fac556b0daf92f7570653dc N Hor
 FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N Horde/doc/Install.txt.info
 FILE 306 a375d3f780f63bb909a1b5261eab040121c2b7b4f54189bccba6af4302718d70 N Horde/music/ReadMe.txt
 END
+GAME comixzone
+NAME en Comix Zone
+DESC en Comix Zone (Sega Technical Institute, 1995) from the Mega Drive: the original code runs natively on the 68060, the game at full speed (60 frames per second); in the panels with snow and water some pictures may be skipped. CD32 pad or USB keyboard; settings window in Polish or English. Needs the Mega Drive ROM (USA, not included); without the recordings of the game sounds it runs without sound. Beta.
+DESC pl Comix Zone (Sega Technical Institute, 1995) z Mega Drive: oryginalny kod działa wprost na 68060, gra w pełnym tempie (60 klatek na sekundę); w kadrach ze śniegiem i wodą niektóre obrazy mogą być pominięte. Pad CD32 albo klawiatura USB; okno ustawień po polsku albo po angielsku. Potrzebny ROM Mega Drive (wersja USA, nie dołączony); bez nagrań dźwięków gry działa bez dźwięku. Wersja testowa.
+DESC de Comix Zone (Sega Technical Institute, 1995) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, das Spiel in vollem Tempo (60 Bilder pro Sekunde); in den Panels mit Schnee und Wasser können einzelne Bilder ausgelassen werden. CD32-Pad oder USB-Tastatur; Einstellungsfenster auf Polnisch oder Englisch. Benötigt das Mega-Drive-ROM (USA, nicht enthalten); ohne die Aufnahmen der Spielsounds läuft es ohne Ton. Beta.
+TAGS warp,cpu060
+REQ en 68060, 16 MB free Fast RAM (64 MB with sound)
+REQ en AmigaOS 3.2, RTG, mmu.library
+REQ en CD32 pad or USB keyboard
+REQ pl 68060, 16 MB wolnej pamięci Fast (z dźwiękiem 64 MB)
+REQ pl AmigaOS 3.2, RTG, mmu.library
+REQ pl Pad CD32 albo klawiatura USB
+REQ de 68060, 16 MB freies Fast-RAM (64 MB mit Ton)
+REQ de AmigaOS 3.2, RTG, mmu.library
+REQ de CD32-Pad oder USB-Tastatur
+REPO cizar-szymon/Amiga_Game_ComixZone
+BRANCH main
+VERSION 0.07
+ZIP ComixZone-0.07.zip 345252
+SIZE 608898
+IMAGE 25292 047c5ec8b8d1beeb832ff0d7aaa80f0fe8c56c32c51795f9badb934d2f7d1ce6 images/comixzone.png
+NOTES en ComixZone/doc/ComixZone_release_en.txt
+NOTES pl ComixZone/doc/ComixZone_release.txt
+NOTES de ComixZone/doc/ComixZone_release_de.txt
+README ComixZone/rom/ReadMe.txt
+README ComixZone/sounds/ReadMe.txt
+FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K ComixZone.info
+FILE 31500 724ea64d908553b0ed6b09720a7a5434b4dcef888ca3029ff068441cd8eddbae N ComixZone/ComixZone
+FILE 6364 a81bcb280ff3cc32f321958c0f75b8a80077856ea07c89be2378e69bbad653c2 K ComixZone/ComixZone.info
+FILE 280184 c3a51ade5e4a97c5211238ebd0d1a5b5ae3797d55f26dfaf88332f202e882406 N ComixZone/ComixZoneNative
+FILE 23896 9a71931dcb813bd3e01b86b2924c6f229664cbe5c8deb0befd6c7f12642a73bc N ComixZone/WarpReport
+FILE 2514 d7b18aa998ab4e9fc405d38800b8bd3aa1c77dd912e01c847192ce160a87ba98 N ComixZone/doc.info
+FILE 18431 189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b N ComixZone/doc/COPYING
+FILE 3273 ef166c134bbce0171109b48a9d6909c90644a4a3a97bfdb3a0d8d4fe36c7746e N ComixZone/doc/ComixZone.txt
+FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N ComixZone/doc/ComixZone.txt.info
+FILE 3354 2bb1e7a85f78815911205e9a2b8f9b1d8014ced8650219cda26cd225a34fd244 N ComixZone/doc/ComixZone_en.txt
+FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N ComixZone/doc/ComixZone_en.txt.info
+FILE 100918 b85ac141a86d2b2e3f53a6fe2e3d228bff0b025fe6d092cf6f0f875757b6f9d0 N ComixZone/doc/ComixZone_pad_en.iff
+FILE 3354 0c36a8c180591227a22f688265dbeb1fbb2be9bd3cb0c64a4a1e3906c108054a N ComixZone/doc/ComixZone_pad_en.iff.info
+FILE 101186 62bb2f96d99b6623d9fb9b72a34b304351dc2a8c6a48f8e544d1f465da61b41a N ComixZone/doc/ComixZone_pad_pl.iff
+FILE 3308 6596e79960c09303d6b26ed8f54cf35fad8324d71897060bc8b93d7f2ab7621d N ComixZone/doc/ComixZone_pad_pl.iff.info
+FILE 809 d7e434976b8ae2d2790eea0ad79ab928201034433a6db98581cd62165563b778 N ComixZone/doc/ComixZone_release.txt
+FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N ComixZone/doc/ComixZone_release.txt.info
+FILE 880 05706ba54f28d4c27fc4d8ecb62895666d83cae7185ba31cdd462997f317c6e1 N ComixZone/doc/ComixZone_release_de.txt
+FILE 3218 33b08a92a04f5fae45da194a367fa58ca05d40557cb6f8666ebaafb62d78bf2c N ComixZone/doc/ComixZone_release_de.txt.info
+FILE 855 c9faa4825adaf050c67f3a77b14a13696dcb5ab5b765dce4e42fdad02769638b N ComixZone/doc/ComixZone_release_en.txt
+FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N ComixZone/doc/ComixZone_release_en.txt.info
+FILE 993 f1e18e5bb0807d4a697facfeb124e3ff703b6ce1ad183e508c2c983a01450225 N ComixZone/doc/Install.txt
+FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N ComixZone/doc/Install.txt.info
+FILE 253 7c6b67c00f379ae81297a5b1f6fa86303937f6502cb3581da52f9a769e82877f N ComixZone/rom/ReadMe.txt
+FILE 204 39de3ac34d2599a4cace859ebf1767344de5782ab1f6f36965352fc876f137ae N ComixZone/sounds/ReadMe.txt
+END
 GAME zod
 NAME en Zod Engine (Z)
 DESC en Z, the real-time strategy of the Bitmap Brothers, on the Zod Engine: robots, forts and territories.
