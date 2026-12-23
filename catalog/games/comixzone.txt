@@ -1,0 +1,19 @@
+# WARP HUB: Comix Zone (format: tools/game_files.py)
+NAME en Comix Zone
+DESC en Comix Zone (Sega Technical Institute, 1995) from the Mega Drive: the original code runs natively on the 68060, the game at full speed (60 frames per second); in the panels with snow and water some pictures may be skipped. CD32 pad or USB keyboard; settings window in Polish or English. Needs the Mega Drive ROM (USA, not included); without the recordings of the game sounds it runs without sound. Beta.
+DESC pl Comix Zone (Sega Technical Institute, 1995) z Mega Drive: oryginalny kod działa wprost na 68060, gra w pełnym tempie (60 klatek na sekundę); w kadrach ze śniegiem i wodą niektóre obrazy mogą być pominięte. Pad CD32 albo klawiatura USB; okno ustawień po polsku albo po angielsku. Potrzebny ROM Mega Drive (wersja USA, nie dołączony); bez nagrań dźwięków gry działa bez dźwięku. Wersja testowa.
+DESC de Comix Zone (Sega Technical Institute, 1995) vom Mega Drive: der Originalcode läuft direkt auf dem 68060, das Spiel in vollem Tempo (60 Bilder pro Sekunde); in den Panels mit Schnee und Wasser können einzelne Bilder ausgelassen werden. CD32-Pad oder USB-Tastatur; Einstellungsfenster auf Polnisch oder Englisch. Benötigt das Mega-Drive-ROM (USA, nicht enthalten); ohne die Aufnahmen der Spielsounds läuft es ohne Ton. Beta.
+TAGS warp,cpu060
+REQ en 68060, 16 MB free Fast RAM (64 MB with sound)
+REQ en AmigaOS 3.2, RTG, mmu.library
+REQ en CD32 pad or USB keyboard
+REQ pl 68060, 16 MB wolnej pamięci Fast (z dźwiękiem 64 MB)
+REQ pl AmigaOS 3.2, RTG, mmu.library
+REQ pl Pad CD32 albo klawiatura USB
+REQ de 68060, 16 MB freies Fast-RAM (64 MB mit Ton)
+REQ de AmigaOS 3.2, RTG, mmu.library
+REQ de CD32-Pad oder USB-Tastatur
+REPO cizar-szymon/Amiga_Game_ComixZone
+ORDER 84
+LOCAL ComixZone
+IMAGE-SOURCE ComixZone/private/Kafelek.jpeg
