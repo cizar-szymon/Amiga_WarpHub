@@ -1,0 +1,28 @@
+# WARP HUB: The Neverhood in ScummVM (format: tools/game_files.py)
+NAME en The Neverhood
+DESC en The point-and-click adventure made of clay (The Neverhood, Inc., 1996) in ScummVM 2026.4.0 built for the 68060. Klaymen wakes up in a strange world and uncovers its story in puzzles and animated movies. 640x480 in 256 colours, movies at their full speed, fast scene changes. The game is in English. A start window sets the Hall of Records and Willie's hints. The game data is not included: you need your own English PC copy.
+DESC pl Przygodowa gra "wskaż i kliknij" z plasteliny (The Neverhood, Inc., 1996) w ScummVM 2026.4.0 zbudowanym dla 68060. Klaymen budzi się w dziwnym świecie i odkrywa jego historię w zagadkach i animowanych filmach. 640x480 w 256 kolorach, filmy w pełnym tempie, szybka zmiana plansz. Gra jest po angielsku. W oknie startowym ustawia się długi korytarz (Hall of Records) i podpowiedzi Williego. Danych gry nie ma w paczce: potrzebna jest własna angielska wersja PC.
+DESC de Das Point-and-Click-Abenteuer aus Knete (The Neverhood, Inc., 1996) in ScummVM 2026.4.0, gebaut für den 68060. Klaymen erwacht in einer seltsamen Welt und entdeckt ihre Geschichte in Rätseln und animierten Filmen. 640x480 in 256 Farben, Filme in vollem Tempo, schnelle Szenenwechsel. Das Spiel ist auf Englisch. Ein Startfenster stellt die Hall of Records und Willies Hinweise ein. Die Spieldaten sind nicht enthalten: Eine eigene englische PC-Version ist nötig.
+TAGS warp,cpu060
+REQ en 68060, Warp card
+REQ en AmigaOS 3.2, RTG (Picasso96)
+REQ en AHI for the sound
+REQ en About 670 MB on the disk
+REQ en Mouse, keyboard by USB
+REQ en Own copy of the game: seven .blb files
+REQ pl 68060, karta Warp
+REQ pl AmigaOS 3.2, RTG (Picasso96)
+REQ pl AHI do dźwięku
+REQ pl Około 670 MB na dysku
+REQ pl Mysz, klawiatura przez USB
+REQ pl Własna kopia gry: siedem plików .blb
+REQ de 68060, Warp-Karte
+REQ de AmigaOS 3.2, RTG (Picasso96)
+REQ de AHI für den Ton
+REQ de Etwa 670 MB auf der Festplatte
+REQ de Maus, USB-Tastatur
+REQ de Eigene Kopie des Spiels: sieben .blb-Dateien
+REPO cizar-szymon/Amiga_Game_Neverhood
+ORDER 75
+LOCAL ScummVM
+FULLNAME Neverhood
