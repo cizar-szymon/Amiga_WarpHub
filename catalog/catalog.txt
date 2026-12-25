@@ -1013,6 +1013,64 @@ FILE 8752 1a1ac413b3568c672c83ebdfa25459db551fee4ed5575169b147dfbaea489312 N Xai
 FILE 8959 6ee682d1b08ba3701c359a258d672e3e689f14dbcbcd521020cdcda54c6cf1e1 N XainSleena/doc/XainSleena_release_en.txt
 FILE 896 40e1af037c7f44adbb8542dac246210a92ed8b705348ab30c4e8c8dc861beea4 N XainSleena/rom/ReadMe.txt
 END
+GAME neverhood
+NAME en The Neverhood
+DESC en The point-and-click adventure made of clay (The Neverhood, Inc., 1996) in ScummVM 2026.4.0 built for the 68060. Klaymen wakes up in a strange world and uncovers its story in puzzles and animated movies. 640x480 in 256 colours, movies at their full speed, fast scene changes. The game is in English. A start window sets the Hall of Records and Willie's hints. The game data is not included: you need your own English PC copy.
+DESC pl Przygodowa gra "wskaż i kliknij" z plasteliny (The Neverhood, Inc., 1996) w ScummVM 2026.4.0 zbudowanym dla 68060. Klaymen budzi się w dziwnym świecie i odkrywa jego historię w zagadkach i animowanych filmach. 640x480 w 256 kolorach, filmy w pełnym tempie, szybka zmiana plansz. Gra jest po angielsku. W oknie startowym ustawia się długi korytarz (Hall of Records) i podpowiedzi Williego. Danych gry nie ma w paczce: potrzebna jest własna angielska wersja PC.
+DESC de Das Point-and-Click-Abenteuer aus Knete (The Neverhood, Inc., 1996) in ScummVM 2026.4.0, gebaut für den 68060. Klaymen erwacht in einer seltsamen Welt und entdeckt ihre Geschichte in Rätseln und animierten Filmen. 640x480 in 256 Farben, Filme in vollem Tempo, schnelle Szenenwechsel. Das Spiel ist auf Englisch. Ein Startfenster stellt die Hall of Records und Willies Hinweise ein. Die Spieldaten sind nicht enthalten: Eine eigene englische PC-Version ist nötig.
+TAGS warp,cpu060
+REQ en 68060, Warp card
+REQ en AmigaOS 3.2, RTG (Picasso96)
+REQ en AHI for the sound
+REQ en About 670 MB on the disk
+REQ en Mouse, keyboard by USB
+REQ en Own copy of the game: seven .blb files
+REQ pl 68060, karta Warp
+REQ pl AmigaOS 3.2, RTG (Picasso96)
+REQ pl AHI do dźwięku
+REQ pl Około 670 MB na dysku
+REQ pl Mysz, klawiatura przez USB
+REQ pl Własna kopia gry: siedem plików .blb
+REQ de 68060, Warp-Karte
+REQ de AmigaOS 3.2, RTG (Picasso96)
+REQ de AHI für den Ton
+REQ de Etwa 670 MB auf der Festplatte
+REQ de Maus, USB-Tastatur
+REQ de Eigene Kopie des Spiels: sieben .blb-Dateien
+REPO cizar-szymon/Amiga_Game_Neverhood
+BRANCH main
+VERSION 0.01
+ZIP Neverhood-0.01.zip 22187299
+SIZE 55208964
+IMAGE 22748 a49a02809e5d7a63fbad8c2e82f8842b9ecab3a91daf2bedfba3c70b9cde3fbc images/neverhood.png
+NOTES en Neverhood/doc/Neverhood_release_en.txt
+NOTES pl Neverhood/doc/Neverhood_release.txt
+README Neverhood/game/ReadMe.txt
+README Neverhood/saves/ReadMe.txt
+FILE 6862 ea64fde17ae4daeac0823985da76ba69e9dd13132b8a7c1eb13c57cd533b5b74 K Neverhood.info
+FILE 23624 9d6e51ce2028cd5f884fb2013b0d63884632bb0ceaaa49079775b6edd2dd1e21 N Neverhood/Neverhood
+FILE 12362 76f8db152954eeba1042e0a5889ddaadbe32a296af33e01b71471f8937396199 K Neverhood/Neverhood.info
+FILE 55005224 e3d30a8d2ef9dca9239dd2a7edc0f66e28afbc8d2968eafd08c3fcc7a72dff1f N Neverhood/ScummVM
+FILE 23804 b86cb788237ace2988f7a8b7b02fddd213f29e2cac4e19764e6e3b29342894c6 N Neverhood/data/neverhood.dat
+FILE 2514 40a9f307f7de340bd324734098f4edb73e61c0dd1f1fc355554de827049f812b N Neverhood/doc.info
+FILE 44415 996a83af18ef9ec83cd38a8cb821fc1e586d3356d7165ba5110db81ce90c0502 N Neverhood/doc/AUTHORS
+FILE 35823 230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809 N Neverhood/doc/COPYING
+FILE 16268 80cdbe7873bc775975f2e8f4cd2ff6079b9e32639278ef65e627cac5ac4fc407 N Neverhood/doc/COPYRIGHT
+FILE 877 d203dec7162079becc82df10659247d98dbd64b2ae6a2557e70a1cfdb55432d6 N Neverhood/doc/Install.txt
+FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N Neverhood/doc/Install.txt.info
+FILE 1291 161ab0f81d4572df8ac8c257a3ada67d578e9b040e0f767a145f904011934bd7 N Neverhood/doc/Neverhood.txt
+FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N Neverhood/doc/Neverhood.txt.info
+FILE 1294 92395401154f831fd595de0a73e0940d93bdeb2283bfaa84fba32504849e55c6 N Neverhood/doc/Neverhood_en.txt
+FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N Neverhood/doc/Neverhood_en.txt.info
+FILE 423 4d5cd18c5e78d29baabffedeffcf0ae1ae191224e72b6b44110eb0661ad3c711 N Neverhood/doc/Neverhood_release.txt
+FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N Neverhood/doc/Neverhood_release.txt.info
+FILE 462 c4def3186bc59c03ce7c7456e53c439c29b0acdf500c6e12fa19fb32d978db31 N Neverhood/doc/Neverhood_release_en.txt
+FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N Neverhood/doc/Neverhood_release_en.txt.info
+FILE 279 d0f2a098137b003106f7a4472cf305adb6a5211c023fd2fcc30fb612bc329214 N Neverhood/game/ReadMe.txt
+FILE 80 a1775f64ed761ccde1df444c16c110ce97531f6c065c6dca7f9c7dd11c34fb69 N Neverhood/saves/ReadMe.txt
+FILE 332 7db2e1fbb2177e35467fb35864dda1a01e734c8f96aa6e749449b9a10c5e6ac1 K Neverhood/scummvm.ini
+FILE 16488 39b823b709213006b00246e2d0c5c49f5475dc2257434fb2e860b442892e2fe1 N Neverhood/themes/scummclassic.zip
+END
 GAME urbanstrike
 NAME en Urban Strike
 DESC en The 1994 Electronic Arts helicopter game from the Mega Drive, never released on the Amiga: the original code runs natively on the 68060.
