@@ -1661,3 +1661,24 @@ installs most of them passes it. Amiga 1 of the user had exactly 32 lines (WARP 
   in the catalog = 42 lines; started with MULTI next to nothing else): 0.33 starts, scans, saves -
   42 lines kept. The same file with 0.32: 32 lines after it saved (the bug reproduced).
 - Not tested: an install of a 33rd real game, the uninstall of one of many.
+
+## 0.34: two files of one drawer with the same contents and similar long names (26.12.2026, a tester's report)
+
+A tester's install of the full AmiWargus with 0.33: "Not installed: Cannot put .../button-grayscale-normal.png in
+place (error 205)". `upd_name()` made the short temporary name (names over 26 characters) of the first 16
+characters and 8 digits of the SHA-256: `button-grayscale-grayed.png` and `-normal.png` have the same contents
+and the same start, so both came into one `.upd` and the second Rename found nothing. 6 such files in the
+private catalog, none in the public one. A second "Install" fetched the missing 6.
+
+- `upd_name()`: 7 characters, `~`, FNV-1a of the whole name (8), SHA-256 (8), `.upd` = 28 characters. 0 collisions in
+  both catalogs (FILE and FILE2).
+- `take_old_upd()`: a `.upd` of a stopped install of 0.23 - 0.33 is renamed to the new name (then checked by SHA-256).
+- `make_private.py`: of two names in the ZIP that differ only in case only the last is taken, with a WARNING
+  (`ReadMe.txt` / `readme.txt`: two catalog entries of one file, a failed install).
+- Test, WinUAE, a 100 MB **FFS** hardfile, the real `hub_install.c` with the network replaced by a file read:
+  286 files of AmiWargus (all long names and `graphics/ui`): 0.33 - error 205 on the file of the report, 6 missing,
+  the second try fetched 6; 0.34 - 286 of 286 the first time, no `.upd` left, uninstall removed all. After a failed
+  0.33 install 0.34 fetched the 6; after a stopped 0.33 download it took 146 files and fetched 140, nothing left.
+  Another full package: 1124 files (all up to 300 KB) without an error. PC tests: 54 OK.
+- Not tested: the window of 0.34 and a download over the network on an Amiga (Amiga 1 busy, Amiga 2 off; the WinUAE
+  system has ReAction 41, WARP HUB needs 44).

@@ -88,7 +88,7 @@
 
 extern struct WBStartup *_WBenchMsg;
 
-#define WARPHUB_VERSION "0.33"   /* tools/make_release.py reads it */
+#define WARPHUB_VERSION "0.34"   /* tools/make_release.py reads it */
 const char version_tag[] = "$VER: WarpHub " WARPHUB_VERSION " (19.11.2026)";
 static int single_take(void);          /* one WARP HUB in the system (near main) */
 static void single_release(void);

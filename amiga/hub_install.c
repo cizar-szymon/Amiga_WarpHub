@@ -52,8 +52,12 @@ static int full_name(char *out, int outlen, const char *dest, const char *path,
 }
 
 /* The name a file is downloaded to before it is put in place: <file>.upd, but
- * when that is longer than 30 characters (FFS) a short one: the first 16
- * characters, "~", 8 of the SHA-256 and ".upd". FFS cuts a longer name to 30
+ * when that is longer than 30 characters (FFS) a short one: the first 7
+ * characters, "~", 8 hex digits of a hash of the whole name, 8 of the SHA-256
+ * and ".upd" (28). The hash of the name: two files of one drawer with the same
+ * contents and the same start of the name (AmiWargus button-grayscale-grayed.png
+ * and -normal.png) got one .upd before, the second rename failed (error 205,
+ * 26.12.2026). FFS cuts a longer name to 30
  * characters without an error, so the .upd of a name of 30 characters was the
  * file itself: put in place deleted it as the old one and the rename failed
  * (error 205, AmiWargus Act_IV_-_Return_to_Azeroth.png, 29.11.2026). */
@@ -63,14 +67,39 @@ static int upd_name(char *out, int outlen, const char *dest, const char *path,
 {
   char rel[NAME_LEN];
   const char *base = strrchr(path, '/');
+  const char *s;
+  ULONG h = 2166136261UL;                    /* FNV-1a */
   int dirlen;
   base = base != NULL ? base + 1 : path;
   if ((int)strlen(base) + 4 <= FFS_NAME) return full_name(out, outlen, dest, path, ".upd");
   dirlen = (int)(base - path);
-  if (dirlen + 16 + 1 + 8 + 4 >= (int)sizeof(rel)) return 0;
+  if (dirlen + 7 + 1 + 8 + 8 + 4 >= (int)sizeof(rel)) return 0;
+  for (s = base; *s; s++) h = ((h ^ (unsigned char)*s) * 16777619UL) & 0xffffffffUL;
+  memcpy(rel, path, dirlen);
+  snprintf(rel + dirlen, sizeof(rel) - dirlen, "%.7s~%08lx%.8s", base, (unsigned long)h, f->sha);
+  return full_name(out, outlen, dest, rel, ".upd");
+}
+
+/* WARP HUB 0.23 - 0.33 used the first 16 characters, "~" and 8 of the SHA-256: a
+ * file of a stopped install under that name becomes the .upd of now (it is
+ * checked by SHA-256 as any other), else it would stay for ever */
+static void take_old_upd(const char *upd, const char *dest, const char *path, const HubFile *f)
+{
+  char rel[NAME_LEN], old[NAME_LEN];
+  const char *base = strrchr(path, '/');
+  int dirlen;
+  BPTR lock;
+  base = base != NULL ? base + 1 : path;
+  if ((int)strlen(base) + 4 <= FFS_NAME) return;
+  dirlen = (int)(base - path);
+  if (dirlen + 16 + 1 + 8 + 4 >= (int)sizeof(rel)) return;
   memcpy(rel, path, dirlen);
   snprintf(rel + dirlen, sizeof(rel) - dirlen, "%.16s~%.8s", base, f->sha);
-  return full_name(out, outlen, dest, rel, ".upd");
+  if (!full_name(old, sizeof(old), dest, rel, ".upd")) return;
+  lock = Lock((CONST_STRPTR)old, ACCESS_READ);
+  if (lock == 0) return;
+  UnLock(lock);
+  if (!Rename((CONST_STRPTR)old, (CONST_STRPTR)upd)) DeleteFile((CONST_STRPTR)old);
 }
 
 const char *hub_local_path(const HubGame *g, const char *path)
@@ -352,6 +381,7 @@ static int fetch_one(HubConn *c, HubGame *g, const char *dest, HubFile *file,
     snprintf(err, errlen, "Path too long: %s", file->path);
     return 0;
   }
+  take_old_upd(name, dest, hub_local_path(g, file->path), file);
   {
     /* an earlier try that stopped (network, Stop) left this file whole and
      * right: taken as it is - an install of 80 MB goes on where it stopped */

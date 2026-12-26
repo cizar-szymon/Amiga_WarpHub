@@ -29,16 +29,10 @@ import paths  # noqa: E402
 GAMES = paths.GAMES
 OUT = os.path.join(HERE, 'releases', 'amiga')
 ROOT = 'WarpHub'
-# the icons of the doc drawer and of the texts (MultiView), from OpenDUNE
-ICONS = os.path.join(GAMES, 'OpenDUNE', 'releases', 'amiga', 'OpenDUNE')
-TEXTS = [  # (file in docs/release/amiga, icon of OpenDUNE's doc drawer to use)
-    ('WarpHub.txt', 'doc/OpenDUNE.txt.info'),
-    ('WarpHub_en.txt', 'doc/OpenDUNE_en.txt.info'),
-    ('WarpHub_de.txt', 'doc/Install.txt.info'),
-    ('WarpHub_release.txt', 'doc/OpenDUNE_release.txt.info'),
-    ('WarpHub_release_en.txt', 'doc/OpenDUNE_release_en.txt.info'),
-    ('WarpHub_release_de.txt', 'doc/OpenDUNE_release.txt.info'),
-]
+# the icons of the doc drawer and of the texts (MultiView)
+ICONS = os.path.join(HERE, 'docs', 'release', 'icons')
+TEXTS = ['WarpHub.txt', 'WarpHub_en.txt', 'WarpHub_de.txt',
+         'WarpHub_release.txt', 'WarpHub_release_en.txt', 'WarpHub_release_de.txt']
 EXECUTABLES = {'WarpHub'}
 
 
@@ -88,13 +82,13 @@ def main():
     for tile in ('WarpHub-mygame.png', 'WarpHub-mysoft.png'):
         shutil.copyfile(os.path.join(HERE, 'amiga', 'icon', tile), os.path.join(tree, tile))
     shutil.copyfile(os.path.join(ICONS, 'doc.info'), os.path.join(tree, 'doc.info'))
-    for name, icon in TEXTS:
+    for name in TEXTS:
         # Amiga line ends (LF), whatever git on Windows checked out (CRLF)
         with open(os.path.join(HERE, 'docs', 'release', 'amiga', name), 'rb') as f:
             text = f.read().replace(b'\r\n', b'\n')
         with open(os.path.join(tree, 'doc', name), 'wb') as f:
             f.write(text)
-        shutil.copyfile(os.path.join(ICONS, icon), os.path.join(tree, 'doc', name + '.info'))
+        shutil.copyfile(os.path.join(ICONS, name + '.info'), os.path.join(tree, 'doc', name + '.info'))
     shutil.copyfile(os.path.join(GAMES, 'WARP-drawer.info'), os.path.join(OUT, ROOT + '.info'))
 
     for old in os.listdir(OUT):

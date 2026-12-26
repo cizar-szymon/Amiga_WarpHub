@@ -72,6 +72,15 @@ def unpack(zip_path, dest, extra, log, progress=None):
     out = {}
     with zipfile.ZipFile(zip_path) as z:
         infos = [zi for zi in z.infolist() if not zi.is_dir()]
+        # AmigaDOS (and Windows) names are case-blind: of ReadMe.txt and readme.txt
+        # of one drawer only the last is taken, as UnZip leaves it - else two catalog
+        # entries of one file and a failed install (26.12.2026)
+        last = {zi.filename.lower(): zi for zi in infos}
+        for zi in infos:
+            if last[zi.filename.lower()] is not zi:
+                log('  WARNING %s is the same name as %s on the Amiga - left out'
+                    % (zi.filename, last[zi.filename.lower()].filename))
+        infos = [zi for zi in infos if last[zi.filename.lower()] is zi]
         total, done = sum(zi.file_size for zi in infos), 0
         for zi in infos:
             rel = zi.filename

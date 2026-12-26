@@ -1,9 +1,15 @@
 WARP HUB - wydania
 ==================
 
-Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.33") i w
+Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.34") i w
 Shellu: Version SYS:WarpApps/WarpHub. Opisz, co sie stalo, i podaj
 numer wydania: https://github.com/cizar-szymon/Amiga_WarpHub/issues
+
+
+0.34 (26.12.2026, wydanie beta)
+-------------------------------
+- Gra z wieloma plikami o dlugich, podobnych nazwach i tej samej
+  zawartosci (np. AmiWargus) instaluje sie w calosci za pierwszym razem.
 
 
 0.33 (23.12.2026, wydanie beta)

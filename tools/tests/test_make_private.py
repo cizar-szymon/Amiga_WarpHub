@@ -36,5 +36,22 @@ class MakePrivate(unittest.TestCase):
             self.assertEqual(os.listdir(os.path.join(www, 'images')), ['kept.png'])
 
 
+class CaseBlindNames(unittest.TestCase):
+    def test_two_names_differing_in_case(self):
+        import tempfile
+        import zipfile
+        with tempfile.TemporaryDirectory() as d:
+            zp = os.path.join(d, 'a.zip')
+            with zipfile.ZipFile(zp, 'w') as z:
+                z.writestr('Gra/game/ReadMe.txt', 'put the data here')
+                z.writestr('Gra/game/data.bin', 'x')
+                z.writestr('Gra/game/readme.txt', 'of the game')
+            log = []
+            out = P.unpack(zp, os.path.join(d, 'out'), {}, log.append)
+            self.assertEqual(sorted(out), ['Gra/game/data.bin', 'Gra/game/readme.txt'])
+            self.assertEqual(out['Gra/game/readme.txt'][0], len('of the game'))
+            self.assertEqual(len(log), 1)
+
+
 if __name__ == '__main__':
     unittest.main()

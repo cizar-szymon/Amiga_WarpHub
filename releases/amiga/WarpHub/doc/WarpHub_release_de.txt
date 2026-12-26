@@ -1,10 +1,16 @@
 WARP HUB - Versionen
 ====================
 
-Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.33")
+Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.34")
 und in der Shell: Version SYS:WarpApps/WarpHub. Beschreibe, was
 passiert ist, mit der Versionsnummer:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
+
+
+0.34 (26.12.2026, Beta)
+-----------------------
+- Ein Spiel mit vielen Dateien mit langen, aehnlichen Namen und gleichem
+  Inhalt (z. B. AmiWargus) wird beim ersten Mal vollstaendig installiert.
 
 
 0.33 (23.12.2026, Beta)
