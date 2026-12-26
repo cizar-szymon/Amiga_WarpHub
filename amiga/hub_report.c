@@ -36,6 +36,7 @@ enum { F_RELAY = 5 };
 #define STEP_TICKS (20 * 5)            /* 20 s for a step, in waits of 200 ms */
 
 static long fd = -1;
+static volatile int in_use;            /* the window or the network process sends */
 
 /* 1 when the socket can be read / written within 200 ms; -1 on Ctrl-C */
 static int wait_fd(int write)
@@ -203,13 +204,29 @@ int hub_report_send(const char *server, const char *version, const char *email,
   clean(e, sizeof(e), email, 0);
   clean(t, sizeof(t), text, 1);
   clean(m, sizeof(m), machine, 0);
+  /* one at a time: the base and the socket are of the process that sends */
+  for (;;) {
+    int mine;
+    Forbid();
+    mine = !in_use;
+    in_use = 1;
+    Permit();
+    if (mine) break;
+    if (SetSignal(0, 0) & SIGBREAKF_CTRL_C) {
+      snprintf(result, rlen, "Stopped.");
+      return 0;
+    }
+    Delay(10);
+  }
   ReportSocketBase = OpenLibrary((CONST_STRPTR)"bsdsocket.library", 4);
   if (ReportSocketBase == NULL) {
+    in_use = 0;
     snprintf(result, rlen, "No TCP/IP stack (bsdsocket.library).");
     return 0;
   }
   ok = do_send(host, port, v, e, t, m, result, rlen);
   CloseLibrary(ReportSocketBase);
   ReportSocketBase = NULL;
+  in_use = 0;
   return ok;
 }

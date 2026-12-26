@@ -1682,3 +1682,24 @@ private catalog, none in the public one. A second "Install" fetched the missing 
   Another full package: 1124 files (all up to 300 KB) without an error. PC tests: 54 OK.
 - Not tested: the window of 0.34 and a download over the network on an Amiga (Amiga 1 busy, Amiga 2 off; the WinUAE
   system has ReAction 41, WARP HUB needs 44).
+
+## 0.35: errors to the author by themselves (26.12.2026)
+
+A failed install or uninstall, and a refresh that fails on the server side ("HTTP ..." or a wrong SHA-256), goes to
+the game server as a report (kind HUB, text "[AUTO] ..."); the server is not changed.
+
+- **Consent:** asked once, at the first failed install / uninstall (`AUTOREPORT YES|NO` in `WarpHub.prefs`), later the
+  checkbox in "Write to the author". That window also remembers the e-mail (`EMAIL`). Not reported: a stopped job, a
+  wrong password, a code that does not cover the game. A failed refresh never asks, it only reports after a YES.
+- **`hub_autorep.c`:** the queue `WarpHub-cache/report-1.txt` ... 8, sent after the error and after every good
+  refresh; `reports-sent.txt` keeps the sums of 100 sent ones: the same error (WARP HUB, game, version, text) once.
+- **`hub_worker_report()`:** sent by the network process between the jobs, the window is not busy; a job that starts
+  stops the report with Ctrl-C (it waits for the next time). `hub_report_send()` lets one process in at a time.
+- `REPORTSERVER host:port` in the settings: another server (tests).
+- libnix: `snprintf("%.23s", "0")` prints nothing - the version "0" (not known) goes as "unknown version".
+- Test, WinUAE, the real network process against the server code on the PC: sent, not twice, a queue of 8, server off
+  (waits, sent later), an install during a hanging report began after 20 ms, quit at once.
+- Test, **Amiga 1**, `RAM:WarpHub-test`: an install of Vastar into a blocked drawer (error 203) - the question, the report
+  no. 80 on the server, the number on the status line; the same error again: no question, no second report. The window
+  with the checkbox opens. 0.34 on the same Amiga had updated itself over the network.
+- Not tested: a click on the checkbox, a report after a failed uninstall and refresh, a 68040.

@@ -63,11 +63,19 @@ typedef struct HubWork {
    * public catalog, 2 the private one, 3 the pictures and texts - and results */
   volatile int stage;
   int pub_same, priv_same, missing;
+  /* the errors that wait (hub_autorep), sent between the jobs: the window is not busy */
+  volatile int rep_wanted, rep_active;
+  char rep_server[64], rep_version[24], rep_email[96];
+  volatile int rep_sent;     /* how many went; the window sets it back to 0 */
+  char rep_number[40];       /* the number of the last one */
 } HubWork;
 
 /* Starts the process; signal: the bit the window waits on. 0 on failure. */
 int hub_worker_start(HubWork *w, int signal);
 void hub_worker_go(HubWork *w);
+/* The errors that wait go to the author, when no job runs; a job that comes stops it
+ * (the rest waits for the next time). The rep_ fields are set before. */
+void hub_worker_report(HubWork *w);
 /* Stops the job in progress (as Ctrl-C). */
 void hub_worker_break(void);
 /* Ends the process and waits for it. */

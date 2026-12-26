@@ -28,6 +28,9 @@ void hub_to_latin(const char *utf8, char *out, int outlen);
  *   FILTER <group>             the group button chosen last
  *   TIMEZONE +60               the zone of the window Clock (minutes east of UTC)
  *   DST AUTO|OFF               EU summer time in the window Clock
+ *   AUTOREPORT YES|NO          errors to the author by themselves (missing: ask)
+ *   EMAIL <e-mail>             of the window "Write to the author"
+ *   REPORTSERVER <host:port>   another report server (tests)
  *   GONE <key> <version> <drawer>   was installed, its program is gone (repair) */
 
 #define HUB_MAX_INSTALLED 128   /* 32 was too few: 31 private games + public ones (23.12.2026) */
@@ -53,6 +56,9 @@ typedef struct HubPrefs {
   int tz_set;                /* TIMEZONE was there */
   LONG tz_min;               /* minutes east of UTC (+60 = UTC+1) */
   int dst_off;               /* DST OFF: no EU summer time */
+  int autoreport;            /* errors to the author: 0 not asked yet, 1 YES, -1 NO */
+  char email[96];            /* the e-mail of "Write to the author" */
+  char repserver[64];        /* REPORTSERVER host:port, another report server (tests) */
   HubInstalled gone[HUB_MAX_INSTALLED];   /* installed before, the program is not found now */
   int ngone;
 } HubPrefs;

@@ -1,9 +1,18 @@
 WARP HUB - wydania
 ==================
 
-Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.34") i w
+Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.35") i w
 Shellu: Version SYS:WarpApps/WarpHub. Opisz, co sie stalo, i podaj
 numer wydania: https://github.com/cizar-szymon/Amiga_WarpHub/issues
+
+
+0.35 (26.12.2026, wydanie beta)
+-------------------------------
+- Bledy instalacji ida do autora automatycznie, jesli sie na to zgodzisz:
+  WARP HUB pyta o to raz, przy pierwszym bledzie. Bez internetu zgloszenie
+  czeka i idzie pozniej; ten sam blad idzie tylko raz. Hasla nie sa wysylane.
+  Zmiana zdania: pole w oknie "Napisz do autora" (koperta).
+- Okno "Napisz do autora" pamieta Twoj e-mail.
 
 
 0.34 (26.12.2026, wydanie beta)

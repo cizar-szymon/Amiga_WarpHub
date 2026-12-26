@@ -170,6 +170,12 @@ void hub_prefs_load(HubPrefs *p, const char *file)
       p->tz_set = 1;
     } else if (strncmp(line, "DST ", 4) == 0) {
       p->dst_off = strncmp(line + 4, "OFF", 3) == 0;
+    } else if (strncmp(line, "AUTOREPORT ", 11) == 0) {
+      p->autoreport = strncmp(line + 11, "YES", 3) == 0 ? 1 : -1;
+    } else if (strncmp(line, "EMAIL ", 6) == 0) {
+      strncpy(p->email, line + 6, sizeof(p->email) - 1);
+    } else if (strncmp(line, "REPORTSERVER ", 13) == 0) {
+      strncpy(p->repserver, line + 13, sizeof(p->repserver) - 1);
     } else if (sscanf(line, "FILTER %15s", a) == 1) {
       strcpy(p->filter, a);
     } else if (sscanf(line, "GONE %31s %23s %255[^\n]", a, b, c) == 3) {
@@ -184,7 +190,7 @@ void hub_prefs_load(HubPrefs *p, const char *file)
 int hub_prefs_save(const HubPrefs *p, const char *file)
 {
   /* static: about 86 KB with 128 games, more than the stack of 64 KB */
-  static char buf[256 * 5 + 320 + HUB_MAX_INSTALLED * 330 * 2 + 1024 + 64];
+  static char buf[256 * 5 + 320 + 256 + HUB_MAX_INSTALLED * 330 * 2 + 1024 + 64];
   int n = 0, i;
   if (p->language[0]) n += snprintf(buf + n, sizeof(buf) - n, "LANGUAGE %s\n", p->language);
   if (p->catalog[0]) n += snprintf(buf + n, sizeof(buf) - n, "CATALOG %s\n", p->catalog);
@@ -199,6 +205,9 @@ int hub_prefs_save(const HubPrefs *p, const char *file)
     n += snprintf(buf + n, sizeof(buf) - n, "TIMEZONE %+ld\nDST %s\n", (long)p->tz_min,
                   p->dst_off ? "OFF" : "AUTO");
   }
+  if (p->autoreport) n += snprintf(buf + n, sizeof(buf) - n, "AUTOREPORT %s\n", p->autoreport > 0 ? "YES" : "NO");
+  if (p->email[0]) n += snprintf(buf + n, sizeof(buf) - n, "EMAIL %s\n", p->email);
+  if (p->repserver[0]) n += snprintf(buf + n, sizeof(buf) - n, "REPORTSERVER %s\n", p->repserver);
   for (i = 0; i < p->ninst && n < (int)sizeof(buf); i++) {
     n += snprintf(buf + n, sizeof(buf) - n, "INSTALLED %s %s %s\n", p->inst[i].key,
                   p->inst[i].version, p->inst[i].dir);

@@ -57,6 +57,11 @@ THE WINDOW
   1000 letters (a bug, an idea, a question). Send sends it to the game
   server of the author with the version of WARP HUB, the processor, the
   system and the Warp card; Exit closes the window.
+- Errors to the author by themselves: at the first failed install WARP HUB
+  asks if you agree. The report has the error, the game, the drawer, the kind
+  and free space of the disk, the version of WARP HUB, the processor, the
+  system, the card and the e-mail of "Write to the author", when you wrote
+  it; never passwords. The box in that window changes it.
 - The gallery: picture, name and state (installed, new version, available).
   Choose with the mouse or the arrow keys.
 - Below: the description of the game, its requirements and its history of

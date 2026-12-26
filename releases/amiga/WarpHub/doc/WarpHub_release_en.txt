@@ -1,10 +1,19 @@
 WARP HUB - releases
 ===================
 
-Reporting bugs: the release number is in the screen title ("WARP HUB 0.34")
+Reporting bugs: the release number is in the screen title ("WARP HUB 0.35")
 and in the Shell: Version SYS:WarpApps/WarpHub. Describe what
 happened and give the release number:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
+
+
+0.35 (26.12.2026, beta release)
+-------------------------------
+- Errors of installs go to the author by themselves, if you agree: WARP HUB
+  asks once, at the first error. Without the internet the report waits and
+  goes later; the same error goes only once. Passwords are never sent.
+  To change it: the box in the window "Write to the author" (the envelope).
+- The window "Write to the author" remembers your e-mail.
 
 
 0.34 (26.12.2026, beta release)

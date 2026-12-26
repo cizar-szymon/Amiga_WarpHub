@@ -61,6 +61,12 @@ DAS FENSTER
   eine Nachricht bis 1000 Zeichen (Fehler, Idee, Frage). Senden schickt sie
   an den Spieleserver des Autors mit der Version von WARP HUB, dem
   Prozessor, dem System und der Warp-Karte; Beenden schliesst das Fenster.
+- Fehler automatisch an den Autor: bei der ersten missglueckten Installation
+  fragt WARP HUB, ob du zustimmst. Die Meldung hat den Fehler, das Spiel, die
+  Schublade, Art und freien Platz der Platte, die Version von WARP HUB, den
+  Prozessor, das System, die Karte und die E-Mail aus "An den Autor
+  schreiben", wenn sie dort steht; nie Passwoerter. Das Feld in jenem Fenster
+  aendert es.
 - Die Galerie: Bild, Name und Zustand (installiert, neue Version, verfuegbar).
   Auswahl mit der Maus oder den Pfeiltasten.
 - Darunter: Beschreibung, Anforderungen und Versionsgeschichte.

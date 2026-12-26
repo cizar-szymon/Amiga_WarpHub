@@ -1,10 +1,19 @@
 WARP HUB - Versionen
 ====================
 
-Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.34")
+Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.35")
 und in der Shell: Version SYS:WarpApps/WarpHub. Beschreibe, was
 passiert ist, mit der Versionsnummer:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
+
+
+0.35 (26.12.2026, Beta)
+-----------------------
+- Installationsfehler gehen automatisch an den Autor, wenn du zustimmst:
+  WARP HUB fragt einmal, beim ersten Fehler. Ohne Internet wartet die Meldung
+  und geht spaeter; derselbe Fehler geht nur einmal. Passwoerter werden nie
+  gesendet. Aendern: das Feld im Fenster "An den Autor schreiben" (Umschlag).
+- Das Fenster "An den Autor schreiben" merkt sich deine E-Mail.
 
 
 0.34 (26.12.2026, Beta)

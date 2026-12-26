@@ -15,6 +15,7 @@
 #include "hub_time.h"
 #include "hub_util.h"
 #include "hub_worker.h"
+#include "hub_autorep.h"
 
 #ifndef BUILD_UNIX
 #define BUILD_UNIX 1795046400UL
@@ -824,6 +825,28 @@ static int net_open(HubWork *w)
   return 1;
 }
 
+/* the queue of hub_autorep; hub_worker_go stops it with Ctrl-C (rep_active) */
+static void report_queue(HubWork *w)
+{
+  char last[120];
+  int n;
+  w->rep_wanted = 0;
+  SetSignal(0, SIGBREAKF_CTRL_C);
+  Forbid();
+  w->rep_active = !w->busy;
+  Permit();
+  if (!w->rep_active) return;            /* a job came: its signal is there */
+  n = hub_autorep_send(w->cache, w->rep_server, w->rep_version, w->rep_email, last, sizeof(last));
+  Forbid();
+  w->rep_active = 0;
+  Permit();
+  if (n > 0) {
+    snprintf(w->rep_number, sizeof(w->rep_number), "%.39s", last);
+    w->rep_sent = n;
+    tell_window();
+  }
+}
+
 static void net_main(void)
 {
   HubWork *w = work;
@@ -838,6 +861,10 @@ static void net_main(void)
   while (job_signal >= 0) {
     Wait(1UL << job_signal);
     if (w->job == HUB_JOB_QUIT) break;
+    if (!w->busy) {                      /* no job: the errors that wait */
+      if (w->rep_wanted) report_queue(w);
+      continue;
+    }
     if (w->job == HUB_JOB_NONE) continue;
     SetSignal(0, SIGBREAKF_CTRL_C);      /* a Stop of the last job */
     hub_break = 0;
@@ -873,6 +900,7 @@ static void net_main(void)
     w->job = HUB_JOB_NONE;
     w->busy = 0;
     tell_window();
+    if (w->rep_wanted) Signal(FindTask(NULL), 1UL << job_signal);
   }
   hub_conn_free(conn);
   conn = NULL;
@@ -905,9 +933,19 @@ int hub_worker_start(HubWork *w, int signal)
 void hub_worker_go(HubWork *w)
 {
   if (net_task == NULL || w->busy) return;
-  w->busy = 1;
   w->finished = 0;
+  Forbid();
+  w->busy = 1;
+  if (w->rep_active) Signal((struct Task *)net_task, SIGBREAKF_CTRL_C);   /* a report gives way */
   Signal((struct Task *)net_task, 1UL << job_signal);
+  Permit();
+}
+
+void hub_worker_report(HubWork *w)
+{
+  if (net_task == NULL) return;
+  w->rep_wanted = 1;
+  if (!w->busy) Signal((struct Task *)net_task, 1UL << job_signal);
 }
 
 void hub_worker_break(void)

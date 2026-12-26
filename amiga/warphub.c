@@ -83,12 +83,13 @@
 #include "hub_clock.h"
 #include "hub_time.h"
 #include "hub_report.h"
+#include "hub_autorep.h"
 #include "hub_mygames.h"
 #include "hub_recv.h"
 
 extern struct WBStartup *_WBenchMsg;
 
-#define WARPHUB_VERSION "0.34"   /* tools/make_release.py reads it */
+#define WARPHUB_VERSION "0.35"   /* tools/make_release.py reads it */
 const char version_tag[] = "$VER: WarpHub " WARPHUB_VERSION " (19.11.2026)";
 static int single_take(void);          /* one WARP HUB in the system (near main) */
 static void single_release(void);
@@ -150,6 +151,7 @@ enum {
   T_RX_WAIT, T_RX_ADDR, T_RX_STACK, T_RX_PORT, T_RX_BLOCKED, T_RX_BUSY, T_RX_TILE, T_RX_GAME, T_RX_NODIR, T_RX_BROKEN, T_RX_WRITE,
   T_PC_BTN, T_PC_ASK, T_PC_BTNS, T_PC_LOGIN, T_PC_BUSY, T_PC_GETTING, T_PC_READY, T_PC_FAIL, T_PC_SERVING,
   T_PC_SERVED, T_MY_SAVING,
+  T_AUTO_ASK, T_AUTO_BTNS, T_AUTO_NOTE, T_AUTO_SENT, T_AUTO_BOX,
   T_COUNT
 };
 
@@ -303,7 +305,13 @@ static const char *const texts[3][T_COUNT] = {
     "The program for the PC was not downloaded: %s",
     "The PC is downloading %s: %lu%%",
     "The program is on the PC. In it: address %s, code %s.",
-    "Saving My Games: tile %d of %d (%s)"
+    "Saving My Games: tile %d of %d (%s)",
+    "Send errors to the author by themselves?\n\nWhen an install or an update fails, WARP HUB sends the error, the game, the\n"
+    "drawer, the kind and free space of the disk, the version of WARP HUB, the processor, the system\n"
+    "and the card, with your e-mail when you wrote it in \"Write to the author\".\n"
+    "Passwords are never sent. You can change it in that window (the envelope).",
+    "Yes|No", "The error is sent to the author.", "The error was sent to the author (number %s).",
+    "Send errors of installs to the author by themselves"
   },
   { /* pl */
     "Odswiez", "Zainstaluj", "Aktualizuj", "Sprawdz pliki", "Przerwij", "Zainstalowana %s",
@@ -454,7 +462,13 @@ static const char *const texts[3][T_COUNT] = {
     "Nie pobrano programu na PC: %s",
     "PC pobiera %s: %lu%%",
     "Program jest na PC. Wpisz w nim: adres %s, kod %s.",
-    "Zapisuje Wlasne: kafelek %d z %d (%s)"
+    "Zapisuje Wlasne: kafelek %d z %d (%s)",
+    "Wysylac bledy do autora automatycznie?\n\nGdy instalacja albo aktualizacja sie nie uda, WARP HUB wysle blad, nazwe gry,\n"
+    "szuflade, rodzaj dysku i wolne miejsce, wersje WARP HUB, procesor, system i karte,\n"
+    "a takze Twoj e-mail, jesli wpisano go w oknie \"Napisz do autora\".\n"
+    "Hasla nigdy nie sa wysylane. Mozna to zmienic w tamtym oknie (koperta).",
+    "Tak|Nie", "Blad zostanie wyslany do autora.", "Blad wyslany do autora (numer %s).",
+    "Wysylaj bledy instalacji do autora automatycznie"
   },
   { /* de */
     "Aktualisieren", "Installieren", "Update", "Dateien pr\xfc" "fen", "Abbrechen",
@@ -608,7 +622,14 @@ static const char *const texts[3][T_COUNT] = {
     "Das Programm f\xfc" "r den PC wurde nicht geladen: %s",
     "Der PC l\xe4" "dt %s: %lu%%",
     "Das Programm ist auf dem PC. Dort eintragen: Adresse %s, Code %s.",
-    "Speichere Eigene: Kachel %d von %d (%s)"
+    "Speichere Eigene: Kachel %d von %d (%s)",
+    "Fehler automatisch an den Autor senden?\n\nWenn eine Installation oder ein Update nicht klappt, sendet WARP HUB den Fehler,\n"
+    "das Spiel, die Schublade, Art und freien Platz der Platte, die Version von WARP HUB, den\n"
+    "Prozessor, das System und die Karte, dazu deine E-Mail, wenn sie in\n"
+    "\"An den Autor schreiben\" steht. Passw\xf6" "rter werden nie gesendet.\n"
+    "Das l\xe4" "sst sich in jenem Fenster (Umschlag) \xe4" "ndern.",
+    "Ja|Nein", "Der Fehler wird an den Autor gesendet.", "Der Fehler wurde an den Autor gesendet (Nummer %s).",
+    "Installationsfehler automatisch an den Autor senden"
   }
 };
 
@@ -2011,6 +2032,68 @@ static int ask(const char *body, const char *buttons)
   return EasyRequest(win, &es, NULL, (ULONG)body);
 }
 
+/* --- errors to the author by themselves (0.35, hub_autorep) ----------------- */
+
+static void report_machine(char *out, int len);
+
+/* the errors that wait go now (the network process, the window is not busy) */
+static void autorep_go(void)
+{
+  if (prefs.autoreport <= 0 || !hub_autorep_waiting(work.cache)) return;
+  strncpy(work.rep_server, prefs.repserver[0] ? prefs.repserver : HUB_REPORT_SERVER, sizeof(work.rep_server) - 1);
+  snprintf(work.rep_version, sizeof(work.rep_version), "WarpHub-%s", WARPHUB_VERSION);
+  strncpy(work.rep_email, prefs.email, sizeof(work.rep_email) - 1);
+  hub_worker_report(&work);
+}
+
+/* what: "Install", "Uninstall", "Refresh"; g and dir may be NULL */
+static void autorep_error(const char *what, const HubGame *g, const char *dir, const char *old_version,
+                          const char *error)
+{
+  char text[HUB_REPORT_TEXT + 1], same[500], disk[64] = "", machine[160];
+  int n, i, need = 0, got = 0;
+  if (prefs.autoreport <= 0) return;
+  if (old_version != NULL && strcmp(old_version, "0") == 0) old_version = "unknown version";
+  snprintf(same, sizeof(same), "%s %s %s %s %s", WARPHUB_VERSION, what, g != NULL ? g->key : "-",
+           g != NULL ? g->version : "-", error);
+  n = snprintf(text, sizeof(text), "[AUTO] %s", what);
+  if (g != NULL) {
+    n += snprintf(text + n, sizeof(text) - n, ": %.31s %.23s (%s)%s%.23s", g->key, g->version,
+                  g->priv ? "private source" : "GitHub", old_version != NULL && old_version[0] ? ", installed before: " : "",
+                  old_version != NULL ? old_version : "");
+  }
+  n += snprintf(text + n, sizeof(text) - n, "\nError: %.400s", error);
+  if (dir != NULL && dir[0]) {
+    hub_autorep_disk(dir, disk, sizeof(disk));
+    n += snprintf(text + n, sizeof(text) - n, "\nDrawer: %.200s (%s)", dir, disk[0] ? disk : "not there");
+  }
+  if (g != NULL && strcmp(what, "Install") == 0) {
+    for (i = 0; i < g->nfiles; i++) {
+      if (g->files[i].state == HUB_F_NONE) continue;
+      need++;
+      if (g->files[i].state == HUB_F_DONE) got++;
+    }
+    n += snprintf(text + n, sizeof(text) - n, "\nFiles: %d of %d downloaded", got, need);
+  }
+  snprintf(text + n, sizeof(text) - n, "\nNetwork: %.100s", work.net_info);
+  report_machine(machine, sizeof(machine));
+  if (hub_autorep_add(work.cache, same, text, machine)) autorep_go();
+}
+
+/* an error of the server, not only no connection */
+static int serious(const char *msg)
+{
+  return strstr(msg, "HTTP ") != NULL || strstr(msg, "SHA-256") != NULL;
+}
+
+/* asked once, at the first failed install */
+static void autorep_ask(void)
+{
+  if (prefs.autoreport != 0) return;
+  prefs.autoreport = ask(TX(T_AUTO_ASK), TX(T_AUTO_BTNS)) == 1 ? 1 : -1;
+  hub_prefs_save(&prefs, PREFS_FILE);
+}
+
 /* string.gadget, checkbox.gadget, label.image of the small windows: the API
  * they use is there from version 40 (WinUAE OS 3.2 has string.gadget 41.16;
  * with 44 the window never opened, without a word) */
@@ -3115,6 +3198,8 @@ static void start_uninstall(void)
     snprintf(body, sizeof(body), TX(T_UNINSTALL_FAILED), err);
     set_status(body);
     ask(body, TX(T_OK));
+    autorep_ask();
+    autorep_error("Uninstall", g, dir, g->version, err);
     refresh_all();
     return;
   }
@@ -3931,6 +4016,11 @@ static void worker_news(void)
     }
     return;
   }
+  if (work.rep_sent) {                     /* errors went to the author */
+    snprintf(a, sizeof(a), TX(T_AUTO_SENT), work.rep_number);
+    work.rep_sent = 0;
+    if (!work.finished) set_status(a);
+  }
   if (work.finished == HUB_JOB_REFRESH) {
     static int first_refresh = 1;
     int by_user = refresh_by_user;
@@ -3978,7 +4068,13 @@ static void worker_news(void)
       }
       busy_result();
       private_result();
+      if (serious(work.msg)) autorep_error("Refresh", NULL, NULL, NULL, work.msg);
+      if (work.priv_status == HUB_PRIV_ERROR && serious(work.priv_msg)) {
+        autorep_error("Refresh (private source)", NULL, NULL, NULL, work.priv_msg);
+      }
+      autorep_go();                          /* what waited for the network */
     } else {
+      if (serious(work.msg)) autorep_error("Refresh", NULL, NULL, NULL, work.msg);
       times_log("refresh %lu ms: failed (%s)", (unsigned long)(hub_ms() - t_refresh), work.msg);
       snprintf(a, sizeof(a), TX(T_CACHE_ONLY), work.msg);
       if (cat == NULL) snprintf(a, sizeof(a), TX(T_NO_NET), work.msg);
@@ -4077,10 +4173,19 @@ static void worker_news(void)
         if (!test_dir[0]) ask(a, TX(T_OK));
         refresh_after_not_in_code = 1;
       } else {
+        int login = strncmp(work.msg, "Log in", 6) == 0 || work.priv_status == HUB_PRIV_BAD_PASSWORD ||
+                    work.priv_status == HUB_PRIV_BLOCKED;
         snprintf(a, sizeof(a), TX(T_FAILED), work.msg);
         set_status(a);
         set_progress(0, 0);
-        if (!test_dir[0]) ask(a, TX(T_OK));
+        if (!test_dir[0]) {
+          char r[700];
+          snprintf(r, sizeof(r), "%s%s%s", a, prefs.autoreport > 0 && !login ? "\n\n" : "",
+                   prefs.autoreport > 0 && !login ? TX(T_AUTO_NOTE) : "");
+          ask(r, TX(T_OK));
+          if (!login) autorep_ask();
+        }
+        if (!login) autorep_error("Install", g, work.dir, work.old_version, work.msg);
       }
     }
     refresh_all();
@@ -4584,7 +4689,11 @@ static int report_send(Object *gw, struct Window *w2, Object *s_email, Object *s
   snprintf(ver, sizeof(ver), "WarpHub-%s", WARPHUB_VERSION);
   set_status(TX(T_REP_SENDING));
   SetAttrs(gw, WA_BusyPointer, TRUE, TAG_DONE);
-  ok = hub_report_send(HUB_REPORT_SERVER, ver, report_email, msg, machine, answer, sizeof(answer));
+  if (strcmp(prefs.email, report_email) != 0) {     /* kept: the next message, the errors */
+    strcpy(prefs.email, report_email);
+    hub_prefs_save(&prefs, PREFS_FILE);
+  }
+  ok = hub_report_send(prefs.repserver[0] ? prefs.repserver : HUB_REPORT_SERVER, ver, report_email, msg, machine, answer, sizeof(answer));
   SetAttrs(gw, WA_BusyPointer, FALSE, TAG_DONE);
   snprintf(body, sizeof(body), TX(ok ? T_REP_DONE : T_REP_FAIL), answer);
   set_status(body);
@@ -4594,7 +4703,7 @@ static int report_send(Object *gw, struct Window *w2, Object *s_email, Object *s
 
 static void show_report(void)
 {
-  Object *gw, *lay, *s_email, *s_text = NULL;
+  Object *gw, *lay, *s_email, *s_text = NULL, *c_auto = NULL;
   struct Window *w2;
   ULONG sig = 0, result;
   UWORD code;
@@ -4602,7 +4711,9 @@ static void show_report(void)
   StringBase = OpenLibrary((CONST_STRPTR)"gadgets/string.gadget", SMALL_CLASS_VER);
   LabelBase = OpenLibrary((CONST_STRPTR)"images/label.image", SMALL_CLASS_VER);
   TextFieldBase = OpenLibrary((CONST_STRPTR)"gadgets/texteditor.gadget", 0);
+  CheckBoxBase = OpenLibrary((CONST_STRPTR)"gadgets/checkbox.gadget", SMALL_CLASS_VER);
   editor = TextFieldBase != NULL;
+  if (!report_email[0]) strcpy(report_email, prefs.email);
   if (StringBase == NULL || LabelBase == NULL || win == NULL) {
     if (win != NULL) no_class(0);
     goto out;
@@ -4619,6 +4730,11 @@ static void show_report(void)
         GA_ID, 2, GA_RelVerify, TRUE, GA_TabCycle, TRUE,
         STRINGA_MaxChars, HUB_REPORT_TEXT, STRINGA_TextVal, (ULONG)"",
         STRINGA_MinVisible, 50,
+        TAG_END);
+  }
+  if (CheckBoxBase != NULL) {
+    c_auto = NewObject(CHECKBOX_GetClass(), NULL,
+        GA_ID, 3, GA_Text, (ULONG)TX(T_AUTO_BOX), GA_Selected, prefs.autoreport > 0,
         TAG_END);
   }
   gw = NewObject(WINDOW_GetClass(), NULL,
@@ -4644,6 +4760,8 @@ static void show_report(void)
         CHILD_Label, (ULONG)NewObject(LABEL_GetClass(), NULL, LABEL_Text, (ULONG)TX(T_REP_TEXT), TAG_END),
         CHILD_MinHeight, editor ? 100 : 0,
         CHILD_WeightedHeight, editor ? 100 : 0,
+        c_auto != NULL ? LAYOUT_AddChild : TAG_IGNORE, (ULONG)c_auto,
+        c_auto != NULL ? CHILD_WeightedHeight : TAG_IGNORE, 0,
         LAYOUT_AddChild, (ULONG)(NewObject(LAYOUT_GetClass(), NULL,
           LAYOUT_Orientation, LAYOUT_ORIENT_HORIZ, LAYOUT_EvenSize, TRUE,
           LAYOUT_AddChild, (ULONG)NewObject(BUTTON_GetClass(), NULL,
@@ -4680,9 +4798,19 @@ static void show_report(void)
       }
     }
   }
+  if (c_auto != NULL && w2 != NULL) {
+    ULONG v = 0;
+    GetAttr(GA_Selected, c_auto, &v);
+    if ((v != 0) != (prefs.autoreport > 0)) {
+      prefs.autoreport = v ? 1 : -1;
+      hub_prefs_save(&prefs, PREFS_FILE);
+    }
+  }
   DisposeObject(gw);       /* closes its window */
   SetAttrs(win_obj, WA_BusyPointer, FALSE, TAG_DONE);
 out:
+  if (CheckBoxBase != NULL) CloseLibrary(CheckBoxBase);
+  CheckBoxBase = NULL;
   if (TextFieldBase != NULL) CloseLibrary(TextFieldBase);
   if (LabelBase != NULL) CloseLibrary(LabelBase);
   if (StringBase != NULL) CloseLibrary(StringBase);
