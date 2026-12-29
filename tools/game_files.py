@@ -24,6 +24,9 @@ UTF-8 text, one item per line, "#" starts a comment:
                               drawer (WARP HUB in SYS:WarpApps): the files of
                               <Root>/ only; its doc/ and drawer icon are for
                               the window, not installed
+    RUN <file>                the file of the game drawer that "Run" starts (0.37):
+                              two games in one drawer (Diablo, Hellfire); without
+                              it the largest program
     ORDER <number>            place in the gallery (smaller first)
     LOCAL <drawer>            PC only: the project drawer (test catalog)
     FULLNAME <Name>           PC only: with LOCAL, takes private/<Name>-<v>-full.zip (two games in one project)
@@ -85,6 +88,8 @@ def parse(key, text):
             g['approved'] = {'version': parts[0], 'commit': parts[1]}
         elif word == 'FLAT' and not rest:
             g['flat'] = True
+        elif word == 'RUN' and rest and '/' not in rest:
+            g['run'] = rest
         elif word == 'ORDER':
             g['order'] = int(rest)
         elif word == 'LOCAL':
@@ -148,6 +153,8 @@ def write(g):
         out.append('APPROVED %s %s' % (g['approved']['version'], g['approved']['commit']))
     if g.get('flat'):
         out.append('FLAT')
+    if g.get('run'):
+        out.append('RUN ' + g['run'])
     out.append('ORDER %d' % g.get('order', 1000))
     if g.get('local'):
         out.append('LOCAL ' + g['local'])

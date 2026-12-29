@@ -1727,3 +1727,18 @@ every file of the game: AmiWargus (2758 lines) 13.6 s, AmiXcom TFTD 5.8 s, Syndi
   `Work:Games/`, the settings say `WorkSD:Games` (the same drawer under another name).
 - Not tested: a click with the mouse, a 68040. The PC tests: 54 OK, but twice one error that did not come again in 10 runs
   (not caught).
+
+## 0.37: two games in one drawer, each with its tile (Diablo and Hellfire, 29.12.2026)
+
+The user: the tile showed "Diablo Hellfire", "Run" started Diablo (the largest program), and the saved games did not match
+(`.sv` / `.hsv`). Now two entries of one release (same repo, same `DiabloWarp/`):
+
+- `RUN <file>` in `catalog/games/<key>.txt` and in `catalog.txt`: the file of the game drawer that "Run" starts. WARP HUB
+  0.36 and older skip the line and start the largest program. Both editors keep the line.
+- An install or an update marks both as installed; "Uninstall" names the other game in its question and removes both
+  (`shares_drawer()`: the same drawer and a `RUN` line in one of them).
+- On the RP4 the package lies twice (`files/diablo`, `files/hellfire`, 768 MB each): the access codes and older versions
+  work without a change.
+- Test, Amiga 1: of 26 installed games only these two share a drawer; `Run` finds `devilutionx` and `Hellfire`. Started as from
+  their icons one after the other: Hellfire (`hf=1` in `diablo.ini`), then Diablo (`hf=0`).
+- Not tested: clicks on "Run" and "Uninstall" of these tiles, an install of one of them over the network.

@@ -18,6 +18,7 @@ REQ pl 68020 lub lepszy
 REPO cizar-szymon/Amiga_Game_Miner-2049er
 BRANCH amiga
 FLAT
+RUN Hellfire
 APPROVED 0.9 0123456789abcdef0123456789abcdef01234567
 ORDER 40
 LOCAL Miner 2049er
@@ -34,6 +35,7 @@ class GameFiles(unittest.TestCase):
         self.assertEqual(g['branch'], 'amiga')
         self.assertEqual(g['order'], 40)
         self.assertTrue(g['flat'])
+        self.assertEqual(g['run'], 'Hellfire')
         self.assertEqual(g['approved'], {'version': '0.9',
                                          'commit': '0123456789abcdef0123456789abcdef01234567'})
         self.assertEqual(g['image'], {'src': 'Miner 2049er/build/port/lv/levels.png',

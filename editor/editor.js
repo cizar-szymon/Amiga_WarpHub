@@ -113,6 +113,8 @@ function parse(key, text) {
       g.order = parseInt(rest, 10);
     } else if (word === 'FLAT' && !rest) {
       g.flat = true;
+    } else if (word === 'RUN' && rest && !rest.includes('/')) {
+      g.run = rest;
     } else if (word === 'LOCAL' || word === 'FULLNAME' || word === 'IMAGE-SOURCE') {
       g.fixed.push(line);          // PC only (LOCAL, FULLNAME, IMAGE-SOURCE): kept as it is
     } else {
@@ -132,6 +134,7 @@ function write(g) {
   if (g.branch) out.push('BRANCH ' + g.branch);
   if (g.approved) out.push(`APPROVED ${g.approved.version} ${g.approved.commit}`);
   if (g.flat) out.push('FLAT');
+  if (g.run) out.push('RUN ' + g.run);
   out.push('ORDER ' + g.order);
   const local = g.fixed.filter((l) => l.startsWith('LOCAL '));
   const full = g.fixed.filter((l) => l.startsWith('FULLNAME '));
@@ -151,6 +154,7 @@ function fromForm() {
               fixed: current ? current.game.fixed : [] };
   if (formApproved) g.approved = formApproved;
   if (current && current.game.flat) g.flat = true;   // kept as it is
+  if (current && current.game.run) g.run = current.game.run;
   for (const l of LANGS) {
     const n = oneLine($('name_' + l).value);
     if (n && (l === 'en' || n !== oneLine($('name_en').value))) g.name[l] = n;

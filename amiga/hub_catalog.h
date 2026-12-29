@@ -37,6 +37,8 @@ typedef struct HubGame {
                               index + 1 there, 0 for a game of the catalog */
   int flat;                /* FLAT: the files of <Root>/ go straight into the
                               chosen drawer (a program such as WARP HUB) */
+  const char *run;         /* RUN: the file of <Root>/ that "Run" starts (0.37; two
+                              games in one drawer), NULL = the largest program */
   const char *zip;
   ULONG zip_size;
   ULONG size;

@@ -192,6 +192,8 @@ HubCatalog *hub_catalog_parse(char *text, char *err, int errlen)
       g->tags = rest;
     } else if (strcmp(cmd, "FLAT") == 0) {
       g->flat = 1;
+    } else if (strcmp(cmd, "RUN") == 0 && rest != NULL) {
+      if (hub_path_ok(rest) && strchr(rest, '/') == NULL) g->run = rest;
     } else if (strcmp(cmd, "SOURCE") == 0 && rest != NULL) {
       g->local = strcmp(rest, "local") == 0;
       g->priv = strcmp(rest, "private") == 0;

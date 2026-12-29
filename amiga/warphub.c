@@ -89,7 +89,7 @@
 
 extern struct WBStartup *_WBenchMsg;
 
-#define WARPHUB_VERSION "0.36"   /* tools/make_release.py reads it */
+#define WARPHUB_VERSION "0.37"   /* tools/make_release.py reads it */
 const char version_tag[] = "$VER: WarpHub " WARPHUB_VERSION " (19.11.2026)";
 static int single_take(void);          /* one WARP HUB in the system (near main) */
 static void single_release(void);
@@ -129,7 +129,7 @@ enum {
   T_RUN_FAILED, T_PRIV_TITLE, T_SERVER, T_PASSWORD, T_REMEMBER, T_LOGIN, T_LOGOUT,
   T_CANCEL, T_CONNECTING, T_CERT_ASK, T_TRUST, T_PRIV_OK, T_PRIV_BAD, T_PRIV_BLOCKED,
   T_PRIV_ERR, T_FULL, T_LOGGED_OUT, T_BAD_SERVER, T_NOT_TRUSTED, T_BUSY,
-  T_UNINSTALL, T_ASK_UNINSTALL, T_UNINSTALL_BTNS, T_UNINSTALLED, T_UNINSTALLED_LEFT,
+  T_SHARED, T_UNINSTALL, T_ASK_UNINSTALL, T_UNINSTALL_BTNS, T_UNINSTALLED, T_UNINSTALLED_LEFT,
   T_UNINSTALL_FAILED, T_CHECK_PROGRESS, T_LOADING_GAMES, T_STOPPED,
   T_CLEAN_TITLE, T_CLEAN_OLD_HEAD, T_CLEAN_BUG_HEAD, T_CLEAN_SAVES, T_CLEAN_B_OLD, T_CLEAN_B_BUGS,
   T_CLEAN_SURE_OLD, T_CLEAN_SURE_BUGS, T_CLEAN_DELETED, T_CLEAN_FAILED,
@@ -188,6 +188,7 @@ static const char *const texts[3][T_COUNT] = {
     "Private source: %s", "Full package (private source)",
     "Logged out of the private source.", "Server: address:port, e.g. 192.168.1.20:6831",
     "Certificate not accepted - not connected.", "Wait until the current job ends.",
+    "\n\n%s is in the same drawer: it is uninstalled too.",
     "Uninstall",
     "Uninstall %s from %s?\n\nThe files that WARP HUB installed are deleted (program, texts, data).\n"
     "Saved games and reports in the drawer user stay.",
@@ -345,6 +346,7 @@ static const char *const texts[3][T_COUNT] = {
     "Prywatne zrodlo: %s", "Pelna paczka (prywatne zrodlo)",
     "Wylogowano z prywatnego zrodla.", "Serwer: adres:port, np. 192.168.1.20:6831",
     "Certyfikat nie przyjety - bez polaczenia.", "Poczekaj, az skonczy sie obecne zadanie.",
+    "\n\n%s jest w tej samej szufladzie: tez zostanie odinstalowana.",
     "Odinstaluj",
     "Odinstalowac %s z %s?\n\nUsuniete zostana pliki zainstalowane przez WARP HUB (program, teksty, dane).\n"
     "Zapisy gry i zgloszenia bledow w szufladzie user zostaja.",
@@ -503,6 +505,7 @@ static const char *const texts[3][T_COUNT] = {
     "Private Quelle: %s", "Volles Paket (private Quelle)",
     "Von der privaten Quelle abgemeldet.", "Server: Adresse:Port, z.B. 192.168.1.20:6831",
     "Zertifikat nicht angenommen - keine Verbindung.", "Warte, bis die laufende Aufgabe endet.",
+    "\n\n%s ist in derselben Schublade und wird auch deinstalliert.",
     "Deinstallieren",
     "%s aus %s deinstallieren?\n\nDie von WARP HUB installierten Dateien werden gel\xf6" "scht (Programm, Texte, Daten).\n"
     "Spielst\xe4" "nde und Meldungen in der Schublade user bleiben.",
@@ -2429,6 +2432,21 @@ static int game_program(HubGame *g, const char *dir, char *out, int outlen)
 {
   int j, found = 0;
   ULONG best = 0;
+  if (g->run != NULL) {
+    /* RUN: two games in one drawer (Diablo and Hellfire), each tile starts its own */
+    for (j = 0; j < g->nfiles; j++) {
+      const char *slash = strchr(g->files[j].path, '/');
+      BPTR lock;
+      if (g->files[j].flag == 'X' || slash == NULL || strcmp(slash + 1, g->run) != 0) continue;
+      strncpy(out, dir, outlen - 1);
+      out[outlen - 1] = 0;
+      if (!AddPart((STRPTR)out, (CONST_STRPTR)hub_local_path(g, g->files[j].path), outlen)) break;
+      lock = Lock((CONST_STRPTR)out, ACCESS_READ);
+      if (lock == 0) break;
+      UnLock(lock);
+      return 1;
+    }
+  }
   if (game_project(g, dir, out, outlen)) return 1;     /* WHDLoad games: the project icon first */
   for (j = 0; j < g->nfiles; j++) {
     const char *path = g->files[j].path;
@@ -3183,13 +3201,28 @@ static void start_install(void)
   update_buttons();
 }
 
+/* another game of the catalog in the same drawer of the same release (RUN:
+ * Diablo and Hellfire): their files are the same ones. From number i on; -1 none */
+static int shares_drawer(HubGame *g, int i)
+{
+  char a[128], b[128];
+  hub_game_dir(g, a, sizeof(a));
+  for (; a[0] != 0 && i < cat->ngames; i++) {
+    HubGame *x = &cat->games[i];
+    if (x == g || x->mine || x->flat || (x->run == NULL && g->run == NULL)) continue;
+    hub_game_dir(x, b, sizeof(b));
+    if (strcmp(a, b) == 0) return i;
+  }
+  return -1;
+}
+
 /* The Install button of an installed game: remove its files, after a question. */
 static void start_uninstall(void)
 {
   HubGame *g;
   HubInstalled *in;
   char body[800], name[96], dir[256], err[200];
-  int removed = 0, left = 0, ok;
+  int removed = 0, left = 0, ok, i;
   if (work.busy || cat == NULL || selected < 0) return;
   g = &cat->games[selected];
   in = installed(g);
@@ -3198,6 +3231,13 @@ static void start_uninstall(void)
   strncpy(dir, in->dir, sizeof(dir) - 1);
   dir[sizeof(dir) - 1] = 0;
   snprintf(body, sizeof(body), TX(T_ASK_UNINSTALL), name, dir);
+  for (i = shares_drawer(g, 0); i >= 0; i = shares_drawer(g, i + 1)) {
+    char other[96];
+    int n = (int)strlen(body);
+    if (installed(&cat->games[i]) == NULL) continue;
+    latin(hub_text(cat->games[i].name, lang), other, sizeof(other));
+    snprintf(body + n, sizeof(body) - n, TX(T_SHARED), other);
+  }
   if (ask(body, TX(T_UNINSTALL_BTNS)) != 1) return;
   SetAttrs(win_obj, WA_BusyPointer, TRUE, TAG_DONE);
   ok = hub_uninstall(g, dir, &removed, &left, err, sizeof(err));
@@ -3212,6 +3252,10 @@ static void start_uninstall(void)
     return;
   }
   hub_prefs_remove_installed(&prefs, g->key);
+  for (i = shares_drawer(g, 0); i >= 0; i = shares_drawer(g, i + 1)) {
+    HubInstalled *o = installed(&cat->games[i]);
+    if (o != NULL && Stricmp((CONST_STRPTR)o->dir, (CONST_STRPTR)dir) == 0) hub_prefs_remove_installed(&prefs, cat->games[i].key);
+  }
   hub_prefs_save(&prefs, PREFS_FILE);
   need_data_dirty = 1;
   if (left) snprintf(body, sizeof(body), TX(T_UNINSTALLED_LEFT), name, removed, dir);
@@ -4138,6 +4182,9 @@ static void worker_news(void)
       char name[96], v[32];
       int i, n;
       hub_prefs_set_installed(&prefs, g->key, g->version, work.dir);
+      for (i = shares_drawer(g, 0); i >= 0; i = shares_drawer(g, i + 1)) {
+        hub_prefs_set_installed(&prefs, cat->games[i].key, g->version, work.dir);
+      }
       need_data_dirty = 1;
       hub_prefs_save(&prefs, PREFS_FILE);
       latin(hub_text(g->name, lang), name, sizeof(name));
@@ -4163,7 +4210,6 @@ static void worker_news(void)
         refresh_all();
         show_cleanup(g, work.dir);
       }
-      (void)i;
     } else {
       if (strncmp(work.msg, "Stopped", 7) == 0) {
         /* stopped by the user (the Stop button or Ctrl-C): not an error, nothing to confirm */

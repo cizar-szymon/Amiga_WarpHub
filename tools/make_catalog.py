@@ -33,6 +33,7 @@ space, the last field of a line may contain spaces):
     TAGS <tag>,<tag>...           the groups of the filter buttons: warp, warp_arm,
                                   ppc, other, apps; cpu060 = needs a 68060
                                   (dimmed on other processors, WARP HUB 0.32+)
+    RUN <file>                    what "Run" starts (0.37; older ones: the largest program)
     FLAT                          a program straight into the chosen drawer: the
                                   files of <Root>/ go there; the rest (doc/, the
                                   drawer icon) has flag X - for the window only
@@ -434,6 +435,8 @@ def write_catalog(games):
             out.append('SOURCE ' + g['source'])
         if g.get('flat'):
             out.append('FLAT')
+        if g.get('run'):
+            out.append('RUN ' + g['run'])
         out.append('ZIP %s %d' % g['zip'])
         out.append('SIZE %d' % sum(f[1] for f in g['files'] if f[3] != 'X'))
         if g.get('image'):
@@ -483,6 +486,7 @@ def main(argv=None):
             g['image'] = image_of(os.path.dirname(args.out), game['key'])
             g['tags'] = game.get('tags', [])
             g['req'] = game.get('req', {})
+            g['run'] = game.get('run')
             if game.get('flat') and 'files' in g:
                 apply_flat(g)          # a block copied from catalog.txt has its flags already
             for lang, data in g.get('local_notes', {}).items():

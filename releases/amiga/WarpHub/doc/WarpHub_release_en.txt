@@ -1,10 +1,17 @@
 WARP HUB - releases
 ===================
 
-Reporting bugs: the release number is in the screen title ("WARP HUB 0.36")
+Reporting bugs: the release number is in the screen title ("WARP HUB 0.37")
 and in the Shell: Version SYS:WarpApps/WarpHub. Describe what
 happened and give the release number:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
+
+
+0.37 (29.12.2026, beta release)
+-------------------------------
+- Two games in one drawer have their own tiles: "Run" starts Diablo from
+  the tile Diablo and Hellfire from the tile Diablo: Hellfire. "Uninstall"
+  says that it removes both, as they share their files.
 
 
 0.36 (29.12.2026, beta release)

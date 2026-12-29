@@ -1,8 +1,8 @@
-# WARP HUB: Diablo (DevilutionX) (format: tools/game_files.py)
-NAME en Diablo (DevilutionX)
-DESC en Diablo and Hellfire on the DevilutionX engine, made for Warp cards.
-DESC pl Diablo i Hellfire na silniku DevilutionX, przygotowane dla kart Warp.
-DESC de Diablo und Hellfire mit der DevilutionX-Engine, für Warp-Karten gemacht.
+# WARP HUB: Diablo (format: tools/game_files.py)
+NAME en Diablo
+DESC en Diablo on the DevilutionX engine, made for Warp cards.
+DESC pl Diablo na silniku DevilutionX, przygotowane dla kart Warp.
+DESC de Diablo mit der DevilutionX-Engine, für Warp-Karten gemacht.
 TAGS warp,cpu060
 REQ en WARP accelerator MC68060 + RTG
 REQ en 100 MHz recommended
@@ -19,4 +19,4 @@ REQ de Maus, USB-Tastatur
 REPO cizar-szymon/Amiga_Game_Diablo
 ORDER 30
 LOCAL Diablo
-IMAGE-SOURCE Diablo/AmigaPortOrginal/DevilutionX.jpg 200 130 1080 690
+IMAGE-SOURCE Diablo/private/kafelek-diablo.jpeg

@@ -1,0 +1,23 @@
+# WARP HUB: Diablo: Hellfire (format: tools/game_files.py)
+NAME en Diablo: Hellfire
+DESC en Hellfire, the expansion of Diablo, on the DevilutionX engine. In one drawer with Diablo, with its own saved games.
+DESC pl Hellfire, dodatek do Diablo, na silniku DevilutionX. W jednej szufladzie z Diablo, z osobnymi zapisami gry.
+DESC de Hellfire, die Erweiterung zu Diablo, mit der DevilutionX-Engine. In einer Schublade mit Diablo, mit eigenen Spielständen.
+TAGS warp,cpu060
+REQ en WARP accelerator MC68060 + RTG
+REQ en 100 MHz recommended
+REQ en AmigaOS 3.2
+REQ en Mouse, USB keyboard
+REQ pl WARP accelerator MC68060 + RTG
+REQ pl 100 MHz recommended
+REQ pl AmigaOS 3.2
+REQ pl Mysz, klawiatura USB
+REQ de WARP accelerator MC68060 + RTG
+REQ de 100 MHz recommended
+REQ de AmigaOS 3.2
+REQ de Maus, USB-Tastatur
+REPO cizar-szymon/Amiga_Game_Diablo
+RUN Hellfire
+ORDER 30
+LOCAL Diablo
+IMAGE-SOURCE Diablo/AmigaPortOrginal/DevilutionX.jpg 200 130 1080 690

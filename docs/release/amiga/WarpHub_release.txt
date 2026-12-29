@@ -1,9 +1,16 @@
 WARP HUB - wydania
 ==================
 
-Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.36") i w
+Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.37") i w
 Shellu: Version SYS:WarpApps/WarpHub. Opisz, co sie stalo, i podaj
 numer wydania: https://github.com/cizar-szymon/Amiga_WarpHub/issues
+
+
+0.37 (29.12.2026, wydanie beta)
+-------------------------------
+- Dwie gry w jednej szufladzie maja wlasne kafelki: "Uruchom" przy Diablo
+  wlacza Diablo, a przy Diablo: Hellfire - Hellfire. "Odinstaluj" mowi,
+  ze usuwa obie, bo ich pliki sa wspolne.
 
 
 0.36 (29.12.2026, wydanie beta)

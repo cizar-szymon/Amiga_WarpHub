@@ -1,10 +1,17 @@
 WARP HUB - Versionen
 ====================
 
-Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.36")
+Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.37")
 und in der Shell: Version SYS:WarpApps/WarpHub. Beschreibe, was
 passiert ist, mit der Versionsnummer:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
+
+
+0.37 (29.12.2026, Beta)
+-----------------------
+- Zwei Spiele in einer Schublade haben eigene Kacheln: "Starten" startet
+  Diablo bei Diablo und Hellfire bei Diablo: Hellfire. "Deinstallieren"
+  sagt, dass beide geloescht werden, denn sie teilen ihre Dateien.
 
 
 0.36 (29.12.2026, Beta)
