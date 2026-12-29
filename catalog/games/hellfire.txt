@@ -1,8 +1,8 @@
 # WARP HUB: Diablo: Hellfire (format: tools/game_files.py)
 NAME en Diablo: Hellfire
-DESC en Hellfire, the expansion of Diablo, on the DevilutionX engine. In one drawer with Diablo, with its own saved games.
-DESC pl Hellfire, dodatek do Diablo, na silniku DevilutionX. W jednej szufladzie z Diablo, z osobnymi zapisami gry.
-DESC de Hellfire, die Erweiterung zu Diablo, mit der DevilutionX-Engine. In einer Schublade mit Diablo, mit eigenen Spielständen.
+DESC en Hellfire, the expansion of Diablo, on the DevilutionX engine. In one drawer with Diablo.
+DESC pl Hellfire, dodatek do Diablo, na silniku DevilutionX. W jednej szufladzie z Diablo.
+DESC de Hellfire, die Erweiterung zu Diablo, mit der DevilutionX-Engine. In einer Schublade mit Diablo.
 TAGS warp,cpu060
 REQ en WARP accelerator MC68060 + RTG
 REQ en 100 MHz recommended

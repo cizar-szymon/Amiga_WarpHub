@@ -1731,7 +1731,7 @@ every file of the game: AmiWargus (2758 lines) 13.6 s, AmiXcom TFTD 5.8 s, Syndi
 ## 0.37: two games in one drawer, each with its tile (Diablo and Hellfire, 29.12.2026)
 
 The user: the tile showed "Diablo Hellfire", "Run" started Diablo (the largest program), and the saved games did not match
-(`.sv` / `.hsv`). Now two entries of one release (same repo, same `DiabloWarp/`):
+(Diablo 0.51 uses the same `.sv` files for both games: a bug of that port, not of WARP HUB). Now two entries of one release (same repo, same `DiabloWarp/`):
 
 - `RUN <file>` in `catalog/games/<key>.txt` and in `catalog.txt`: the file of the game drawer that "Run" starts. WARP HUB
   0.36 and older skip the line and start the largest program. Both editors keep the line.
