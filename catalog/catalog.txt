@@ -267,9 +267,9 @@ REQ de AmigaOS 3.2
 REQ de Maus, USB-Tastatur
 REPO cizar-szymon/Amiga_Game_Diablo
 BRANCH main
-VERSION 0.51
-ZIP DiabloWarp-0.51.zip 7970826
-SIZE 18297015
+VERSION 0.52
+ZIP DiabloWarp-0.52.zip 7973121
+SIZE 18303411
 IMAGE 22549 66d960b1dd981530b54baa0c0e08791a5b05be15b651e664841f53186f81bc3f images/diablo.png
 NOTES en DiabloWarp/doc/DiabloWarp_release_en.txt
 NOTES pl DiabloWarp/doc/DiabloWarp_release.txt
@@ -488,16 +488,16 @@ FILE 350799 6b0e7dc9ee8d57568e5a5eaa00229e1d553a4928f5a1f44014188136727ef6f2 N D
 FILE 302528 a1b7e09dd6a24c659746ae446fa65ff2a91d5e3970bc9d0da87c99c79c2cd64a N DiabloWarp/assets/zh_CN.gmo
 FILE 245059 8cc3bc8dd802ddaaafa2eff4444f8bacd393360322b73fa2f52f699abcb8a435 N DiabloWarp/assets/zh_TW.gmo
 FILE 326 c04513215c305ce71a3b04fa5d5e8505a8ef1373cc26d21df7a447519df83c50 N DiabloWarp/data/ReadMe.txt
-FILE 5493032 542e6ddc5d1a5bbfa77f4f9b42a7227977ccdbb7b7948f0285233ca788a09f0a N DiabloWarp/devilutionx
+FILE 5498060 1673bc03b8e07e54bc7d48f8aa9c5d639c019a68b70ba7e90f59f02db7be3c05 N DiabloWarp/devilutionx
 FILE 9554 c5c156001aff7bf612149e78a5c6e249d0d8d29ef017e51fb52586599349e4f0 K DiabloWarp/devilutionx.info
 FILE 2514 4d3bbb205578bdd39e2767ea3b732b73c1d1190071240ad321691c9f0fdad0ae N DiabloWarp/doc.info
-FILE 6059 f0a32d7c3523a7dfb8b41cfbc445cebf51aebd426f912efcffa204b7238bc60a N DiabloWarp/doc/DiabloWarp.txt
+FILE 6364 746e63224378e730964fb65a5af75f4e600c51df3b4fd00b3cd4f286b8fa9e0e N DiabloWarp/doc/DiabloWarp.txt
 FILE 3308 e4d512ad0982c8289fb78e6763b7a1f48910069e902e58baa1263c2e5908b1d9 N DiabloWarp/doc/DiabloWarp.txt.info
-FILE 6392 95778f01b99bfc74a817cff417ff14a5597e6eee01a8ecdfb122c2ba2e858170 N DiabloWarp/doc/DiabloWarp_en.txt
+FILE 6729 62ee25891af77e7094eeb98ab277e71c526fec6483e5b6fe04355dd920fc40cb N DiabloWarp/doc/DiabloWarp_en.txt
 FILE 3354 2815761e68e144716848c26fbd06151c83c91ea0a6b10344b8d9a985695c2864 N DiabloWarp/doc/DiabloWarp_en.txt.info
-FILE 2572 c43e66c732f18bf6dae1a76095af8ddd79760e91d25f5a99312b1c39a973f733 N DiabloWarp/doc/DiabloWarp_release.txt
+FILE 2926 cc5e7a6235996101b881f5b432079d478e02a34854c2d3a2da6f333674ca56a9 N DiabloWarp/doc/DiabloWarp_release.txt
 FILE 3308 875986c9aa1aa5335b79fa78af4320091295a04b742279b0b22e957aa3d06a1c N DiabloWarp/doc/DiabloWarp_release.txt.info
-FILE 2684 8442c58b9a5f4d58b8e99b686447930e0c720618abcf46bc83730f0aaf79f15f N DiabloWarp/doc/DiabloWarp_release_en.txt
+FILE 3056 6313cbca515a64998dff20502d3cc1d020f495aee71752dd8d829227b0761019 N DiabloWarp/doc/DiabloWarp_release_en.txt
 FILE 3354 927df1890e9f5929d361d61ed3e49c706b706077cb56051843f041f5ba258d5d N DiabloWarp/doc/DiabloWarp_release_en.txt.info
 FILE 3629 049382c17367e384c622369abbeda0cab1d65658c28611717e18afead341e586 N DiabloWarp/doc/LICENSE.md
 FILE 3218 8fbeac3073d378aeffe9bbec99748601043af5cf78fe8004d97449fb0dbfe141 N DiabloWarp/doc/LICENSE.md.info
@@ -547,10 +547,10 @@ REQ de AmigaOS 3.2
 REQ de Maus, USB-Tastatur
 REPO cizar-szymon/Amiga_Game_Diablo
 BRANCH main
-VERSION 0.51
+VERSION 0.52
 RUN Hellfire
-ZIP DiabloWarp-0.51.zip 7970826
-SIZE 18297015
+ZIP DiabloWarp-0.52.zip 7973121
+SIZE 18303411
 IMAGE 21829 e64fb989acd90586d7ecc31b30385a8bd743d7aa5718b4662e9e427e819a6351 images/hellfire.png
 NOTES en DiabloWarp/doc/DiabloWarp_release_en.txt
 NOTES pl DiabloWarp/doc/DiabloWarp_release.txt
@@ -769,16 +769,16 @@ FILE 350799 6b0e7dc9ee8d57568e5a5eaa00229e1d553a4928f5a1f44014188136727ef6f2 N D
 FILE 302528 a1b7e09dd6a24c659746ae446fa65ff2a91d5e3970bc9d0da87c99c79c2cd64a N DiabloWarp/assets/zh_CN.gmo
 FILE 245059 8cc3bc8dd802ddaaafa2eff4444f8bacd393360322b73fa2f52f699abcb8a435 N DiabloWarp/assets/zh_TW.gmo
 FILE 326 c04513215c305ce71a3b04fa5d5e8505a8ef1373cc26d21df7a447519df83c50 N DiabloWarp/data/ReadMe.txt
-FILE 5493032 542e6ddc5d1a5bbfa77f4f9b42a7227977ccdbb7b7948f0285233ca788a09f0a N DiabloWarp/devilutionx
+FILE 5498060 1673bc03b8e07e54bc7d48f8aa9c5d639c019a68b70ba7e90f59f02db7be3c05 N DiabloWarp/devilutionx
 FILE 9554 c5c156001aff7bf612149e78a5c6e249d0d8d29ef017e51fb52586599349e4f0 K DiabloWarp/devilutionx.info
 FILE 2514 4d3bbb205578bdd39e2767ea3b732b73c1d1190071240ad321691c9f0fdad0ae N DiabloWarp/doc.info
-FILE 6059 f0a32d7c3523a7dfb8b41cfbc445cebf51aebd426f912efcffa204b7238bc60a N DiabloWarp/doc/DiabloWarp.txt
+FILE 6364 746e63224378e730964fb65a5af75f4e600c51df3b4fd00b3cd4f286b8fa9e0e N DiabloWarp/doc/DiabloWarp.txt
 FILE 3308 e4d512ad0982c8289fb78e6763b7a1f48910069e902e58baa1263c2e5908b1d9 N DiabloWarp/doc/DiabloWarp.txt.info
-FILE 6392 95778f01b99bfc74a817cff417ff14a5597e6eee01a8ecdfb122c2ba2e858170 N DiabloWarp/doc/DiabloWarp_en.txt
+FILE 6729 62ee25891af77e7094eeb98ab277e71c526fec6483e5b6fe04355dd920fc40cb N DiabloWarp/doc/DiabloWarp_en.txt
 FILE 3354 2815761e68e144716848c26fbd06151c83c91ea0a6b10344b8d9a985695c2864 N DiabloWarp/doc/DiabloWarp_en.txt.info
-FILE 2572 c43e66c732f18bf6dae1a76095af8ddd79760e91d25f5a99312b1c39a973f733 N DiabloWarp/doc/DiabloWarp_release.txt
+FILE 2926 cc5e7a6235996101b881f5b432079d478e02a34854c2d3a2da6f333674ca56a9 N DiabloWarp/doc/DiabloWarp_release.txt
 FILE 3308 875986c9aa1aa5335b79fa78af4320091295a04b742279b0b22e957aa3d06a1c N DiabloWarp/doc/DiabloWarp_release.txt.info
-FILE 2684 8442c58b9a5f4d58b8e99b686447930e0c720618abcf46bc83730f0aaf79f15f N DiabloWarp/doc/DiabloWarp_release_en.txt
+FILE 3056 6313cbca515a64998dff20502d3cc1d020f495aee71752dd8d829227b0761019 N DiabloWarp/doc/DiabloWarp_release_en.txt
 FILE 3354 927df1890e9f5929d361d61ed3e49c706b706077cb56051843f041f5ba258d5d N DiabloWarp/doc/DiabloWarp_release_en.txt.info
 FILE 3629 049382c17367e384c622369abbeda0cab1d65658c28611717e18afead341e586 N DiabloWarp/doc/LICENSE.md
 FILE 3218 8fbeac3073d378aeffe9bbec99748601043af5cf78fe8004d97449fb0dbfe141 N DiabloWarp/doc/LICENSE.md.info
