@@ -2370,7 +2370,7 @@ NAME en Mortal Kombat 3
 DESC en Mortal Kombat 3 (Midway, 1995), ported from the PC version. The installer reads the game's data and music from your own PC CD (a .cue image or the disc in a drive).
 DESC pl Mortal Kombat 3 (Midway, 1995), port wersji PC. Instalator wczytuje dane gry i muzykę z Twojej płyty PC (obraz .cue albo płyta w napędzie).
 DESC de Mortal Kombat 3 (Midway, 1995), portiert von der PC-Version. Das Installationsprogramm liest die Spieldaten und die Musik von deiner eigenen PC-CD (ein .cue-Abbild oder die CD im Laufwerk).
-TAGS warp
+TAGS other
 REQ en 68040 / 68060
 REQ en AmigaOS 3.x, RTG, AGA or ECS
 REQ en About 450 MB of disk space (140 MB with IMA4 music)
