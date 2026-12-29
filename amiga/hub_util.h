@@ -93,6 +93,8 @@ typedef struct HubStamps {
   HubStamp *e;
   int n, cap;
   int dirty;
+  int *idx;                  /* hash of the name -> entry + 1, 0 = free */
+  int idx_cap;               /* a power of 2, at least twice cap */
 } HubStamps;
 
 void hub_stamps_load(HubStamps *t, const char *file);

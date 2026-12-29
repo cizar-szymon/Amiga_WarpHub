@@ -332,9 +332,33 @@ static int file_stamp(const char *name, ULONG *size, struct DateStamp *ds)
   return ok;
 }
 
+/* The names are found through a hash index: with the slow search from the first
+ * entry the lists of 35 full games took 26 s on a 68060 (0.36: 1.5 s). */
+static ULONG stamp_hash(const char *s)
+{
+  ULONG h = 5381;
+  while (*s) h = (h << 5) + h + (UBYTE)*s++;
+  return h ^ (h >> 15);
+}
+
+static void stamp_index(HubStamps *t, int i)
+{
+  ULONG m = t->idx_cap - 1, p = stamp_hash(t->e[i].name) & m;
+  while (t->idx[p]) p = (p + 1) & m;
+  t->idx[p] = i + 1;
+}
+
 static HubStamp *stamp_find(HubStamps *t, const char *name)
 {
   int i;
+  if (t->idx != NULL) {
+    ULONG m = t->idx_cap - 1, p = stamp_hash(name) & m;
+    while (t->idx[p]) {
+      if (strcmp(t->e[t->idx[p] - 1].name, name) == 0) return &t->e[t->idx[p] - 1];
+      p = (p + 1) & m;
+    }
+    return NULL;
+  }
   for (i = 0; i < t->n; i++) {
     if (strcmp(t->e[i].name, name) == 0) return &t->e[i];
   }
@@ -357,6 +381,11 @@ static HubStamp *stamp_add(HubStamps *t, const char *name)
     hub_free(t->e);
     t->e = ne;
     t->cap = cap;
+    /* the index again, twice as large; without memory: the slow search */
+    hub_free(t->idx);
+    t->idx_cap = cap * 2;
+    t->idx = (int *)hub_calloc(t->idx_cap, sizeof(int));
+    for (i = 0; t->idx != NULL && i < t->n; i++) stamp_index(t, i);
   }
   e = &t->e[t->n];
   e->name = (char *)hub_malloc(strlen(name) + 1);
@@ -364,6 +393,7 @@ static HubStamp *stamp_add(HubStamps *t, const char *name)
   strcpy(e->name, name);
   e->value[0] = 0;
   t->n++;
+  if (t->idx != NULL) stamp_index(t, t->n - 1);
   return e;
 }
 
@@ -419,6 +449,9 @@ void hub_stamps_free(HubStamps *t)
   int i;
   for (i = 0; i < t->n; i++) hub_free(t->e[i].name);
   hub_free(t->e);
+  hub_free(t->idx);
+  t->idx = NULL;
+  t->idx_cap = 0;
   t->e = NULL;
   t->n = t->cap = 0;
   t->dirty = 0;

@@ -89,7 +89,7 @@
 
 extern struct WBStartup *_WBenchMsg;
 
-#define WARPHUB_VERSION "0.35"   /* tools/make_release.py reads it */
+#define WARPHUB_VERSION "0.36"   /* tools/make_release.py reads it */
 const char version_tag[] = "$VER: WarpHub " WARPHUB_VERSION " (19.11.2026)";
 static int single_take(void);          /* one WARP HUB in the system (near main) */
 static void single_release(void);
@@ -1017,9 +1017,11 @@ static int data_missing(HubGame *g, HubInstalled *in)
   return missing;
 }
 
+static void times_log(const char *fmt, ...);
 static void check_need_data(void)
 {
-  int i;
+  int i, looked = 0, without = 0;
+  ULONG t0 = hub_ms();
   need_data_dirty = 0;
   hub_free(need_data);
   need_data = NULL;
@@ -1031,8 +1033,14 @@ static void check_need_data(void)
   for (i = 0; i < cat->ngames; i++) {
     HubGame *g = &cat->games[i];
     HubInstalled *in = installed(g);
-    if (g->priv && in != NULL && version_cmp(in->version, g->version) == 0) need_data[i] = data_missing(g, in);
+    if (g->priv && in != NULL && version_cmp(in->version, g->version) == 0) {
+      need_data[i] = data_missing(g, in);
+      looked++;
+      without += need_data[i];
+    }
   }
+  times_log("lists of the full games: %lu ms, %d games, %d without all files", (unsigned long)(hub_ms() - t0),
+            looked, without);
 }
 
 static int needs_data(HubGame *g)

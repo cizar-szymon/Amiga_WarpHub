@@ -1703,3 +1703,27 @@ the game server as a report (kind HUB, text "[AUTO] ..."); the server is not cha
   no. 80 on the server, the number on the status line; the same error again: no question, no second report. The window
   with the checkbox opens. 0.34 on the same Amiga had updated itself over the network.
 - Not tested: a click on the checkbox, a report after a failed uninstall and refresh, a 68040.
+
+## 0.36: the end of a refresh took 26 s with many full games (29.12.2026, the user's report)
+
+The user, Amiga 1: "Refresh" waits long at its end. The time was in `check_need_data()` (are all files of the installed
+full games there?), called by `refresh_all()` after the "ready" of the TIMES log, so no log showed it; the window took
+no clicks meanwhile. `stamp_find()` looked through the list of files from the first entry for every line read and for
+every file of the game: AmiWargus (2758 lines) 13.6 s, AmiXcom TFTD 5.8 s, Syndicate Wars 3.2 s, Crusader 1.7 s.
+
+- `HubStamps` has a hash index of the names (`idx`, open addressing, twice the entries); without memory for it the
+  slow search stays. Used by all lists: `files-<key>.txt`, `sums.txt`, `versions.txt`.
+- TIMES has the line "lists of the full games: ms, games, without all files".
+- Measured on Amiga 1 (68060 100 MHz, logged in, 43 games, 35 full ones), a second refresh as after a click:
+
+  | | 0.35 | 0.36 |
+  |---|---|---|
+  | lists of the full games | 26.4 s | 1.5 s |
+  | whole refresh | 29.4 s | 4.4 s |
+
+- Compared: 7 real lists on the PC, 31796 lookups (also changed names), 0 different; on Amiga 1 the old and the new search
+  gave the same result for all 34 games, with two lines taken out of one list both said "files missing".
+- Found, not changed: Diablo on Amiga 1 is shown as without all files (also by the old search): its list has the paths with
+  `Work:Games/`, the settings say `WorkSD:Games` (the same drawer under another name).
+- Not tested: a click with the mouse, a 68040. The PC tests: 54 OK, but twice one error that did not come again in 10 runs
+  (not caught).
