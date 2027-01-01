@@ -1,0 +1,25 @@
+# WARP HUB: System Shock (format: tools/game_files.py)
+NAME en System Shock
+DESC en The 1994 classic by Looking Glass: alone on Citadel Station against SHODAN, an artificial intelligence without scruples. Based on amigashock, drawing rewritten for the 68060: about 25 to 35 pictures a second in 320x200 and 320x240. Speech and effects through Paula, MP3 music played through MHI by the Warp card's ARM helper chip, a settings window.
+DESC pl Klasyk Looking Glass z 1994 roku: samotnie na stacji Cytadela przeciw SHODAN, sztucznej inteligencji bez skrupułów. Na podstawie amigashock, rysowanie przepisane dla 68060: około 25-35 obrazów na sekundę w 320x200 i 320x240. Głosy i efekty przez Paulę, muzyka MP3 odtwarzana przez MHI na pomocniczym układzie ARM karty Warp, okno ustawień.
+DESC de Der Klassiker von Looking Glass (1994): allein auf der Citadel-Station gegen SHODAN, eine künstliche Intelligenz ohne Skrupel. Auf Basis von amigashock, das Zeichnen für den 68060 neu geschrieben: etwa 25 bis 35 Bilder pro Sekunde in 320x200 und 320x240. Sprache und Effekte über Paula, MP3-Musik über MHI vom ARM-Hilfschip der Warp-Karte, Einstellungsfenster.
+TAGS warp,cpu060
+REQ en 68060 with FPU, 100 MB or more on the disk
+REQ en AmigaOS 3.2, RTG (8-bit)
+REQ en Data: your own copy of the PC game (CD or Enhanced Edition)
+REQ en Music: MP3 files from the extras of the Enhanced Edition (Steam, GOG)
+REQ en USB keyboard and mouse
+REQ pl 68060 z FPU, co najmniej 100 MB na dysku
+REQ pl AmigaOS 3.2, RTG (8 bitów)
+REQ pl Dane: własna kopia gry na PC (CD albo Enhanced Edition)
+REQ pl Muzyka: pliki MP3 z dodatków do Enhanced Edition (Steam, GOG)
+REQ pl Klawiatura USB i mysz
+REQ de 68060 mit FPU, mindestens 100 MB auf der Platte
+REQ de AmigaOS 3.2, RTG (8 Bit)
+REQ de Daten: eigene Kopie des PC-Spiels (CD oder Enhanced Edition)
+REQ de Musik: MP3-Dateien aus den Extras der Enhanced Edition (Steam, GOG)
+REQ de USB-Tastatur und Maus
+REPO cizar-szymon/Amiga_Game_SystemShock
+ORDER 85
+LOCAL SystemShock
+IMAGE-SOURCE SystemShock/private/kafelek.jpeg
