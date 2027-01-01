@@ -2091,6 +2091,58 @@ FILE 3354 b476e8587b9ec2cb2764412450168cc1473eb08f4c3bc1dffd7001589c51deb7 N Des
 FILE 1010 f68cfc8201e7a549b1412632e7c76c85846bad463c902481989547c8f73515a0 N Descent/doc/Install.txt
 FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N Descent/doc/Install.txt.info
 END
+GAME systemshock
+NAME en System Shock
+DESC en The 1994 classic by Looking Glass: alone on Citadel Station against SHODAN, an artificial intelligence without scruples. Based on amigashock, drawing rewritten for the 68060: about 25 to 35 pictures a second in 320x200 and 320x240. Speech and effects through Paula, MP3 music played through MHI by the Warp card's ARM helper chip, a settings window.
+DESC pl Klasyk Looking Glass z 1994 roku: samotnie na stacji Cytadela przeciw SHODAN, sztucznej inteligencji bez skrupułów. Na podstawie amigashock, rysowanie przepisane dla 68060: około 25-35 obrazów na sekundę w 320x200 i 320x240. Głosy i efekty przez Paulę, muzyka MP3 odtwarzana przez MHI na pomocniczym układzie ARM karty Warp, okno ustawień.
+DESC de Der Klassiker von Looking Glass (1994): allein auf der Citadel-Station gegen SHODAN, eine künstliche Intelligenz ohne Skrupel. Auf Basis von amigashock, das Zeichnen für den 68060 neu geschrieben: etwa 25 bis 35 Bilder pro Sekunde in 320x200 und 320x240. Sprache und Effekte über Paula, MP3-Musik über MHI vom ARM-Hilfschip der Warp-Karte, Einstellungsfenster.
+TAGS warp,cpu060
+REQ en 68060 with FPU, 100 MB or more on the disk
+REQ en AmigaOS 3.2, RTG (8-bit)
+REQ en Data: your own copy of the PC game (CD or Enhanced Edition)
+REQ en Music: MP3 files from the extras of the Enhanced Edition (Steam, GOG)
+REQ en USB keyboard and mouse
+REQ pl 68060 z FPU, co najmniej 100 MB na dysku
+REQ pl AmigaOS 3.2, RTG (8 bitów)
+REQ pl Dane: własna kopia gry na PC (CD albo Enhanced Edition)
+REQ pl Muzyka: pliki MP3 z dodatków do Enhanced Edition (Steam, GOG)
+REQ pl Klawiatura USB i mysz
+REQ de 68060 mit FPU, mindestens 100 MB auf der Platte
+REQ de AmigaOS 3.2, RTG (8 Bit)
+REQ de Daten: eigene Kopie des PC-Spiels (CD oder Enhanced Edition)
+REQ de Musik: MP3-Dateien aus den Extras der Enhanced Edition (Steam, GOG)
+REQ de USB-Tastatur und Maus
+REPO cizar-szymon/Amiga_Game_SystemShock
+BRANCH main
+VERSION 0.03
+ZIP SystemShock-0.03.zip 644769
+SIZE 1190065
+IMAGE 23919 6b6095287595347d7791d0873483d5c1a34ae21a2acabf2a35528f32bb668ff8 images/systemshock.png
+NOTES en SystemShock/doc/SystemShock_release_en.txt
+NOTES pl SystemShock/doc/SystemShock_release.txt
+NOTES de SystemShock/doc/SystemShock_release_de.txt
+README SystemShock/data/ReadMe.txt
+README SystemShock/music/ReadMe.txt
+FILE 28632 69ebec9fbf361a8e6766a275be9bbf5cb1364411ab8daea6f7de45cba81c764d N SystemShock/SystemShock
+FILE 1068004 4ec15cec14d3669ad25e02b967ab282badeff53983628e5228129def8e4d4928 N SystemShock/SystemShock-RTG
+FILE 2318 ec10682b01b00781acece65d447d38ebbaea5e7f9b6c9a46088a1c4fc662e582 K SystemShock/SystemShock.info
+FILE 23620 316fe49530be306cabef021e2e65e3ef9367efd07255c537df1d63cb8925025a N SystemShock/WarpReport
+FILE 415 532b00878695d6c2da79c935514602ac4277ad54059467551c2f81df35e099e7 N SystemShock/data/ReadMe.txt
+FILE 2514 d7b18aa998ab4e9fc405d38800b8bd3aa1c77dd912e01c847192ce160a87ba98 N SystemShock/doc.info
+FILE 35147 8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903 N SystemShock/doc/COPYING.txt
+FILE 3218 fbaac01dc77d87ef051bdd2dff87794e33ca828a548bd5a9f699957c200c30b7 N SystemShock/doc/COPYING.txt.info
+FILE 3174 53957341b82492b06f1101995035b23556653beac510f0b8f291cff479d1d8bb N SystemShock/doc/Install.txt
+FILE 3218 659bf5badbbfbd9f045a97fdeaddc68fa6d6e4b39c935d70b9f69388e1f6dcdb N SystemShock/doc/Install.txt.info
+FILE 3005 74a8de7a4c54a8272b87cd97425d430550f44fa5c41273b1de70ecc6bf230aba N SystemShock/doc/SystemShock.txt
+FILE 3308 f6ca3a09267f0c9baa2abf16f3de2d17a5f179720c777543c34a3558b69f26eb N SystemShock/doc/SystemShock.txt.info
+FILE 3110 a0a83281e4d03fc92aa62b0d77eeb8a4d0d2f6e2caba357c7a1a654c76fe75bb N SystemShock/doc/SystemShock_en.txt
+FILE 3354 f5d26b5dd3e1a7f7ac3872afe846b7298ed9203498da702caec9468fa7bb3832 N SystemShock/doc/SystemShock_en.txt.info
+FILE 805 10d883f9e1cc8647bea8dfa70c3fd01d08e1ba4783a07cca2d731fc20a548bd8 N SystemShock/doc/SystemShock_release.txt
+FILE 3308 4e5ce3aefd43a7b637e4c766933213824b1aadcb7d47870341f91be4d0ae527e N SystemShock/doc/SystemShock_release.txt.info
+FILE 1215 a69d60fb9c7ef8791680ce0605a4e3de9b979c33e1d73e894fb1711e2375cc4d N SystemShock/doc/SystemShock_release_de.txt
+FILE 914 b443b33867ed6dace2bab8fddbc69a4d9a2a9c18b13dd94b0f2b3df62d4347f4 N SystemShock/doc/SystemShock_release_en.txt
+FILE 786 c7c0a1cec76a6653e93445ce8c870e83da36453ce16f41a4f5a69b33b99aabce N SystemShock/music/ReadMe.txt
+END
 GAME amixcomtftd
 NAME en X-COM: Terror from the Deep
 DESC en Terror from the Deep on the OpenXcom engine: the Geoscape, bases and turn-based battles under the sea, up to 640x480, films and music. Made for Warp cards.
