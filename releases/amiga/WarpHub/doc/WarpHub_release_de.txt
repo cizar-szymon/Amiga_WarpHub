@@ -1,10 +1,19 @@
 WARP HUB - Versionen
 ====================
 
-Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.37")
+Fehler melden: die Versionsnummer steht im Bildschirmtitel ("WARP HUB 0.38")
 und in der Shell: Version SYS:WarpApps/WarpHub. Beschreibe, was
 passiert ist, mit der Versionsnummer:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
+
+
+0.38 (2.01.2027, Beta)
+----------------------
+- Ein Spiel kann neuere Software der Warp-Karte brauchen. WARP HUB liest ihre
+  Version von der Karte: ist sie zu alt, ist die Kachel abgedunkelt, die Seite
+  des Spiels nennt die noetige und die vorhandene Version, und das Spiel laesst
+  sich weder installieren noch aktualisieren. Die installierte Version laeuft
+  weiter.
 
 
 0.37 (29.12.2026, Beta)
