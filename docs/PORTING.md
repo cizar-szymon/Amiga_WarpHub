@@ -1742,3 +1742,24 @@ The user: the tile showed "Diablo Hellfire", "Run" started Diablo (the largest p
 - Test, Amiga 1: of 26 installed games only these two share a drawer; `Run` finds `devilutionx` and `Hellfire`. Started as from
   their icons one after the other: Hellfire (`hf=1` in `diablo.ini`), then Diablo (`hf=0`).
 - Not tested: clicks on "Run" and "Uninstall" of these tiles, an install of one of them over the network.
+
+## 0.38: games that need newer software of the Warp card (2.1.2027, user's decision)
+
+New and updated ports may need a newer firmware pack of the card. Such a version is not installed and not updated on an older
+one; the version already on the disk stays and runs.
+
+- Game file: `FIRMWARE 3.076` (one digit, a point, three digits). `catalog.txt` gets the same line. No game has it yet.
+- The number of this Amiga (`hub_card.c`): the older one of `fmwVer` of `getDiagnostic()` (0x3076 = 3.076) and the number of
+  `cswarp.library` (30.76 = 3.076), as card and library come in one pack. A development firmware (0x0900): the
+  library decides. A Warp card without a working `cswarp.library`: too old. **An Amiga without a Warp card is not stopped.**
+- Window: tile dimmed with "Wymaga Warp 3.076" (not when a version is installed), the reason with both numbers on the page,
+  "Install" and "Update" show it in a box and do nothing. `WarpHubCLI INSTALL` refuses too, `INFO` shows both numbers.
+- **WARP HUB 0.37 and older** skip the unknown line. For them such a game has `BRANCH needs-warp-hub-0.38` (no such branch) and the
+  real values are in `BRANCH2` / `SOURCE2`: their download ends with HTTP 404 and nothing of the game is changed.
+- Both editors keep the line (no field for it in the form). The RP4 needs the new `private_upload.py`, `editor.js` and tools.
+- Tests from the Shell: `TESTFIRMWARE=3.075` (window and CLI).
+- Checked on Amiga 1 (Warp 1260X) in `RAM:WarpHub-test`, a catalog with Vastar `FIRMWARE 3.076`: the number read, installed; as
+  3.075: not installed, nothing written; 0.37: HTTP 404, nothing written; a game without the line is not stopped as 3.075; the window
+  with the game not installed and with an older version installed. Unit tests 55 OK.
+- Not checked: a real card with older software, an Amiga without Warp, the box after a click (AmiAgent has no mouse), a private
+  (`SOURCE2`) game, the editors in a browser.

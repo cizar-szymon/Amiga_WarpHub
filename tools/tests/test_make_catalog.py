@@ -185,6 +185,29 @@ class TestCatalog(unittest.TestCase):
             hashlib.sha256(GAME_FILES['Game/Game']).hexdigest()), lines)
         self.assertEqual(lines[-1], 'END')
 
+    def test_firmware(self):
+        """FIRMWARE: 0.38 takes BRANCH2 / SOURCE2, 0.37 and older find no such branch."""
+        g, _ = self.build(repo_with(GAME_FILES))
+        plain = M.write_catalog([g]).splitlines()
+        self.assertFalse([l for l in plain if l.startswith(('FIRMWARE', 'BRANCH2', 'SOURCE'))])
+        real = [l for l in plain if l.startswith('BRANCH ')][0]
+        g['firmware'] = '3.076'
+        g['source'] = 'private'
+        lines = M.write_catalog([g]).splitlines()
+        self.assertIn('FIRMWARE 3.076', lines)
+        self.assertEqual([l for l in lines if l.startswith('BRANCH ')], ['BRANCH ' + M.OLD_HUB_BRANCH])
+        self.assertIn(real.replace('BRANCH ', 'BRANCH2 '), lines)
+        self.assertIn('SOURCE2 private', lines)
+        self.assertFalse([l for l in lines if l.startswith('SOURCE ')])
+        # a block copied from catalog.txt: on, off and again on
+        block = [l for l in lines if not l.startswith(('WARPHUB', '#'))]
+        off = M.firmware_lines(block, None)
+        self.assertIn(real, off)
+        self.assertIn('SOURCE private', off)
+        self.assertFalse([l for l in off if 'FIRMWARE' in l or '2 ' in l[:8]])
+        self.assertEqual(M.firmware_lines(off, '3.076'), block)
+        self.assertEqual(M.firmware_lines(block, '3.076'), block)
+
     def test_flag_of_project_icon(self):
         # a WHDLoad game: the icon of the game is a project (Default Tool WHDLoad,
         # SLAVE= in its Tool Types), there is no program file of that name

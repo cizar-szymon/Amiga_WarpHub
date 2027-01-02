@@ -12,7 +12,7 @@ CFLAGS  = -mcpu=68020 -msoft-float -mtune=68060 -O1 -noixemul -fomit-frame-point
           -Wall -Wno-pointer-sign -Wno-format -I$(AMISSL)/include -DBUILD_UNIX=$(shell date +%s)
 LDFLAGS = -mcpu=68020 -msoft-float -noixemul
 
-OBJS = hub_https.o hub_time.o hub_catalog.o hub_install.o hub_util.o
+OBJS = hub_https.o hub_time.o hub_card.o hub_catalog.o hub_install.o hub_util.o
 
 all: $(OUT)/WarpHubCLI $(OUT)/WarpHub $(OUT)/WBStart $(OUT)/WarpNetTest
 
@@ -21,7 +21,7 @@ $(OUT)/WBStart: tools/wbstart.c
 	mkdir -p $(OUT)
 	$(CC) $(CFLAGS) $(LDFLAGS) -s -o $@ $<
 
-$(OUT)/WarpHub: warphub.o hub_worker.o hub_card.o hub_clock.o hub_report.o hub_autorep.o hub_mygames.o hub_recv.o $(OBJS)
+$(OUT)/WarpHub: warphub.o hub_worker.o hub_clock.o hub_report.o hub_autorep.o hub_mygames.o hub_recv.o $(OBJS)
 	mkdir -p $(OUT)
 	$(CC) $(LDFLAGS) -o $@ $^ -lamiga
 	m68k-amigaos-nm $@ | grep -q ___stkinit && m68k-amigaos-strip -o $@.s $@ && mv $@.s $@

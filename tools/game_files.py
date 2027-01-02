@@ -27,6 +27,10 @@ UTF-8 text, one item per line, "#" starts a comment:
     RUN <file>                the file of the game drawer that "Run" starts (0.37):
                               two games in one drawer (Diablo, Hellfire); without
                               it the largest program
+    FIRMWARE <3.076>          the software of the Warp card the game needs at
+                              least: WARP HUB 0.38 neither installs nor updates
+                              it on a card with older software (older WARP HUB
+                              cannot download it at all)
     ORDER <number>            place in the gallery (smaller first)
     LOCAL <drawer>            PC only: the project drawer (test catalog)
     FULLNAME <Name>           PC only: with LOCAL, takes private/<Name>-<v>-full.zip (two games in one project)
@@ -40,6 +44,7 @@ import os
 import re
 
 KEY_OK = re.compile(r'^[a-z0-9][a-z0-9_-]{0,30}$')
+FIRMWARE_OK = re.compile(r'^[1-9]\.[0-9]{3}$')
 LANGS = ('en', 'pl', 'de')
 TAGS = ('warp', 'warp_arm', 'ppc', 'other', 'apps', 'cpu060')
 
@@ -90,6 +95,10 @@ def parse(key, text):
             g['flat'] = True
         elif word == 'RUN' and rest and '/' not in rest:
             g['run'] = rest
+        elif word == 'FIRMWARE':
+            if not FIRMWARE_OK.match(rest):
+                raise ValueError('%s: FIRMWARE <n.nnn>, e.g. 3.076: %s' % (key, line))
+            g['firmware'] = rest
         elif word == 'ORDER':
             g['order'] = int(rest)
         elif word == 'LOCAL':
@@ -155,6 +164,8 @@ def write(g):
         out.append('FLAT')
     if g.get('run'):
         out.append('RUN ' + g['run'])
+    if g.get('firmware'):
+        out.append('FIRMWARE ' + g['firmware'])
     out.append('ORDER %d' % g.get('order', 1000))
     if g.get('local'):
         out.append('LOCAL ' + g['local'])

@@ -169,7 +169,8 @@ def entry(game, root, version, zip_name, zip_size, files):
             'repo': game.get('repo') or 'private/' + game['key'], 'branch': 'private',
             'version': version, 'zip': (zip_name, zip_size),
             'source': 'private', 'notes': notes, 'readmes': readmes, 'files': entries,
-            'tags': game.get('tags', []), 'req': game.get('req', {}), 'run': game.get('run')}
+            'tags': game.get('tags', []), 'req': game.get('req', {}), 'run': game.get('run'),
+            'firmware': game.get('firmware')}
 
 
 def all_games(public_dir, extra_dir):

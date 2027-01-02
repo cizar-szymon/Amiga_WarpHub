@@ -15,6 +15,7 @@
  *     (TZ: minutes or hours east of UTC; without it the zone of WarpHub.prefs, else UTC+1)
  *
  *   CATALOG=<file or https URL>  another catalog (tests)
+ *   TESTFIRMWARE=<3.075>         as on a Warp card with this software (tests)
  *   CAFILE=<file>                extra trusted certificates (tests)
  *   NTP=<server>                 time server (pool.ntp.org)
  *   USENTP                       always take the time from NTP for the check
@@ -36,11 +37,12 @@
 #include "hub_https.h"
 #include "hub_time.h"
 #include "hub_catalog.h"
+#include "hub_card.h"
 #include "hub_install.h"
 #include "hub_clock.h"
 #include "hub_util.h"
 
-#define WARPHUB_VERSION "0.37"   /* the same as amiga/warphub.c (make_release.py checks) */
+#define WARPHUB_VERSION "0.38"   /* the same as amiga/warphub.c (make_release.py checks) */
 #ifndef BUILD_UNIX
 #define BUILD_UNIX 1795046400UL   /* 2026-11-19 */
 #endif
@@ -334,14 +336,16 @@ static void print_kb(ULONG bytes)
 int main(void)
 {
   static const char tmpl[] =
-      "CMD/A,GAME,TO/K,LANG/K,CATALOG/K,CAFILE/K,NTP/K,USENTP/S,TZ/K,DST/K,EMAIL/K,SERVER/K";
-  enum { A_CMD, A_GAME, A_TO, A_LANG, A_CATALOG, A_CAFILE, A_NTP, A_USENTP, A_TZ, A_DST, A_EMAIL, A_SERVER, A_N };
+      "CMD/A,GAME,TO/K,LANG/K,CATALOG/K,CAFILE/K,NTP/K,USENTP/S,TZ/K,DST/K,EMAIL/K,SERVER/K,TESTFIRMWARE/K";
+  enum { A_CMD, A_GAME, A_TO, A_LANG, A_CATALOG, A_CAFILE, A_NTP, A_USENTP, A_TZ, A_DST, A_EMAIL, A_SERVER, A_TESTFW, A_N };
   LONG args[A_N];
   struct RDArgs *rd;
   const char *cmd, *ntp, *catalog_src;
   char *text;
   HubCatalog *cat = NULL;
   int lang, rc = RETURN_FAIL, i;
+  HubCard card;
+  char fw_need[16], fw_have[32];
 
   memset(args, 0, sizeof(args));
   rd = ReadArgs((CONST_STRPTR)tmpl, args, NULL);
@@ -356,6 +360,14 @@ int main(void)
   ntp = args[A_NTP] ? (const char *)args[A_NTP] : NULL;
   lang = hub_lang((const char *)args[A_LANG]);
   printf("WARP HUB %s (Shell)\n", WARPHUB_VERSION);
+  hub_card_read(&card);
+  if (args[A_TESTFW]) {
+    card.present = card.warp = 1;
+    card.firmware = hub_fw_parse((const char *)args[A_TESTFW]);
+  }
+  if (!card.present) strcpy(fw_have, "no Warp card");
+  else if (!card.warp) strcpy(fw_have, "no cswarp.library");
+  else hub_fw_text(card.firmware, fw_have, sizeof(fw_have));
 
   if (stricmp(cmd, "REPORT") == 0) {
     char result[120], ver[24];
@@ -488,6 +500,10 @@ int main(void)
       printf("\n");
       if (hub_text(g->notes, lang)[0]) printf("History of releases: %s\n", hub_text(g->notes, lang));
       for (i = 0; i < g->readmes; i++) printf("To add yourself: %s\n", g->readme[i]);
+      if (g->firmware) {
+        hub_fw_text(g->firmware, fw_need, sizeof(fw_need));
+        printf("Needs the Warp card software %s or newer, this Amiga: %s\n", fw_need, fw_have);
+      }
       rc = RETURN_OK;
     } else if (dest == NULL) {
       printf("%s needs TO=<drawer> (e.g. TO=Work:Games).\n", cmd);
@@ -507,6 +523,10 @@ int main(void)
           if (g->files[i].need) printf("  %s\n", g->files[i].path);
         }
         rc = RETURN_OK;
+      } else if (hub_fw_old(&card, g->firmware)) {
+        hub_fw_text(g->firmware, fw_need, sizeof(fw_need));
+        printf("Not installed: needs the Warp card software %s or newer, this Amiga: %s.\n"
+               "Nothing of the game was changed.\n", fw_need, fw_have);
       } else if (plan.files == 0) {
         printf("Up to date.\n");
         remember(g->key, g->version, dest);

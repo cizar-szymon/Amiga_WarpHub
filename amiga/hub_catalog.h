@@ -39,6 +39,8 @@ typedef struct HubGame {
                               chosen drawer (a program such as WARP HUB) */
   const char *run;         /* RUN: the file of <Root>/ that "Run" starts (0.37; two
                               games in one drawer), NULL = the largest program */
+  ULONG firmware;          /* FIRMWARE (0.38): the software of the Warp card it needs at least,
+                              0x3076 = 3.076; 0 = any */
   const char *zip;
   ULONG zip_size;
   ULONG size;

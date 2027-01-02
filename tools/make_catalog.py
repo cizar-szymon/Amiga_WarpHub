@@ -34,6 +34,11 @@ space, the last field of a line may contain spaces):
                                   ppc, other, apps; cpu060 = needs a 68060
                                   (dimmed on other processors, WARP HUB 0.32+)
     RUN <file>                    what "Run" starts (0.37; older ones: the largest program)
+    FIRMWARE <3.076>              the software of the Warp card it needs at least (0.38). Such a
+                                  game has its branch and source in BRANCH2 and SOURCE2;
+                                  BRANCH is OLD_HUB_BRANCH, which does not exist: WARP HUB 0.37
+                                  and older cannot read FIRMWARE, their download stops with
+                                  an error and the installed version stays as it is
     FLAT                          a program straight into the chosen drawer: the
                                   files of <Root>/ go there; the rest (doc/, the
                                   drawer icon) has flag X - for the window only
@@ -393,6 +398,10 @@ def one_line(text):
     return ' '.join(str(text).split())
 
 
+# BRANCH of a game with FIRMWARE, for WARP HUB 0.37 and older: no repo has such a branch
+OLD_HUB_BRANCH = 'needs-warp-hub-0.38'
+
+
 # characters WARP HUB takes only from 0.18 ('&') and 0.20 ('(', ')', "'", ',')
 NEW_CHARS = "&()',"
 
@@ -401,6 +410,23 @@ def file_word(path):
     """FILE, or FILE2 for a path with a character older WARP HUB do not take:
     0.17 and older skip the unknown FILE2 line, 0.18 / 0.19 skip that one file."""
     return 'FILE2' if any(c in path for c in NEW_CHARS) else 'FILE'
+
+
+def firmware_lines(lines, firmware):
+    """A copied GAME block with FIRMWARE as the game file says now."""
+    plain = []
+    for l in lines:
+        if l.startswith('FIRMWARE ') or l == 'BRANCH ' + OLD_HUB_BRANCH:
+            continue
+        plain.append(re.sub(r'^(BRANCH|SOURCE)2 ', r'\1 ', l))
+    if not firmware:
+        return plain
+    out = []
+    for l in plain:
+        if l.startswith('BRANCH '):
+            out += ['FIRMWARE ' + firmware, 'BRANCH ' + OLD_HUB_BRANCH]
+        out.append(re.sub(r'^(BRANCH|SOURCE) ', r'\g<1>2 ', l))
+    return out
 
 
 def write_catalog(games):
@@ -415,6 +441,7 @@ def write_catalog(games):
                 lines.insert(1, 'TAGS ' + ','.join(g['tags']))
             for k, line in enumerate(req_lines(g.get('req', {}))):
                 lines.insert(2 + k, line)
+            lines = firmware_lines(lines, g.get('firmware'))
             out.extend(lines)
             continue
         out.append('GAME ' + g['key'])
@@ -429,10 +456,14 @@ def write_catalog(games):
             out.append('TAGS ' + ','.join(g['tags']))
         out.extend(req_lines(g.get('req', {})))
         out.append('REPO ' + g['repo'])
-        out.append('BRANCH ' + g['branch'])
+        place = '2 ' if g.get('firmware') else ' '
+        if g.get('firmware'):
+            out.append('FIRMWARE ' + g['firmware'])
+            out.append('BRANCH ' + OLD_HUB_BRANCH)
+        out.append('BRANCH' + place + g['branch'])
         out.append('VERSION ' + g['version'])
         if g.get('source'):
-            out.append('SOURCE ' + g['source'])
+            out.append('SOURCE' + place + g['source'])
         if g.get('flat'):
             out.append('FLAT')
         if g.get('run'):
@@ -487,6 +518,7 @@ def main(argv=None):
             g['tags'] = game.get('tags', [])
             g['req'] = game.get('req', {})
             g['run'] = game.get('run')
+            g['firmware'] = game.get('firmware')
             if game.get('flat') and 'files' in g:
                 apply_flat(g)          # a block copied from catalog.txt has its flags already
             for lang, data in g.get('local_notes', {}).items():

@@ -6,6 +6,7 @@
 
 #include "hub_mem.h"
 #include "hub_catalog.h"
+#include "hub_card.h"
 
 int hub_lang(const char *name)
 {
@@ -114,6 +115,7 @@ HubCatalog *hub_catalog_parse(char *text, char *err, int errlen)
   HubCatalog *cat;
   HubGame *g = NULL;
   char *line, *next;
+  const char *branch2 = NULL;
   int lines = 0, games = 0, lineno = 0, cap_files = 0;
 
   cat = (HubCatalog *)hub_calloc(1, sizeof(HubCatalog));
@@ -151,6 +153,7 @@ HubCatalog *hub_catalog_parse(char *text, char *err, int errlen)
       if (g != NULL || cat->ngames >= games) goto bad;
       g = &cat->games[cat->ngames];
       g->key = rest;
+      branch2 = NULL;
       cap_files = 0;
       {
         /* count FILE lines up to END for one allocation */
@@ -170,6 +173,7 @@ HubCatalog *hub_catalog_parse(char *text, char *err, int errlen)
     } else if (g == NULL) {
       if (strcmp(cmd, "WARPHUB-CATALOG") != 0) goto bad;
     } else if (strcmp(cmd, "END") == 0) {
+      if (branch2 != NULL) g->branch = branch2;
       cat->ngames++;
       g = NULL;
     } else if ((strcmp(cmd, "NAME") == 0 || strcmp(cmd, "DESC") == 0 ||
@@ -194,7 +198,12 @@ HubCatalog *hub_catalog_parse(char *text, char *err, int errlen)
       g->flat = 1;
     } else if (strcmp(cmd, "RUN") == 0 && rest != NULL) {
       if (hub_path_ok(rest) && strchr(rest, '/') == NULL) g->run = rest;
-    } else if (strcmp(cmd, "SOURCE") == 0 && rest != NULL) {
+    } else if (strcmp(cmd, "FIRMWARE") == 0 && rest != NULL) {
+      g->firmware = hub_fw_parse(rest);
+      if (g->firmware == 0) g->firmware = 0xFFFF;   /* a number of the future: not for this version */
+    } else if (strcmp(cmd, "BRANCH2") == 0 && rest != NULL) {
+      branch2 = rest;      /* with FIRMWARE: BRANCH is there only to stop WARP HUB 0.37 and older */
+    } else if ((strcmp(cmd, "SOURCE") == 0 || strcmp(cmd, "SOURCE2") == 0) && rest != NULL) {
       g->local = strcmp(rest, "local") == 0;
       g->priv = strcmp(rest, "private") == 0;
     } else if (strcmp(cmd, "VERSION") == 0 && rest != NULL) {

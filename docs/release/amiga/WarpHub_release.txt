@@ -1,9 +1,17 @@
 WARP HUB - wydania
 ==================
 
-Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.37") i w
+Zglaszanie bledow: numer wydania widac w tytule ekranu ("WARP HUB 0.38") i w
 Shellu: Version SYS:WarpApps/WarpHub. Opisz, co sie stalo, i podaj
 numer wydania: https://github.com/cizar-szymon/Amiga_WarpHub/issues
+
+
+0.38 (2.01.2027, wydanie beta)
+------------------------------
+- Gra moze wymagac nowszego oprogramowania karty Warp. WARP HUB odczytuje
+  jego wersje z karty: gdy jest za stara, kafelek jest przygaszony, okno
+  gry mowi, jaka wersja jest potrzebna i jaka jest w tej Amidze, a gry nie
+  da sie zainstalowac ani zaktualizowac. Zainstalowana wersja dziala dalej.
 
 
 0.37 (29.12.2026, wydanie beta)

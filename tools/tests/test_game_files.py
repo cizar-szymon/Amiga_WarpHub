@@ -19,6 +19,7 @@ REPO cizar-szymon/Amiga_Game_Miner-2049er
 BRANCH amiga
 FLAT
 RUN Hellfire
+FIRMWARE 3.076
 APPROVED 0.9 0123456789abcdef0123456789abcdef01234567
 ORDER 40
 LOCAL Miner 2049er
@@ -36,6 +37,7 @@ class GameFiles(unittest.TestCase):
         self.assertEqual(g['order'], 40)
         self.assertTrue(g['flat'])
         self.assertEqual(g['run'], 'Hellfire')
+        self.assertEqual(g['firmware'], '3.076')
         self.assertEqual(g['approved'], {'version': '0.9',
                                          'commit': '0123456789abcdef0123456789abcdef01234567'})
         self.assertEqual(g['image'], {'src': 'Miner 2049er/build/port/lv/levels.png',
@@ -52,6 +54,9 @@ class GameFiles(unittest.TestCase):
             G.parse('x', 'NAME en X\nNAME fr Y\n')
         with self.assertRaises(ValueError):
             G.parse('x', 'NAME en X\nCOLOUR red\n')
+        for bad in ('3.1', '3.076a', '30.7', ''):
+            with self.assertRaises(ValueError):
+                G.parse('x', 'NAME en X\nFIRMWARE %s\n' % bad)
 
     def test_tags(self):
         g = G.parse('x', 'NAME en X\nTAGS warp,cpu060,warp,apps\n')

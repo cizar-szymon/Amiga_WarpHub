@@ -1,10 +1,18 @@
 WARP HUB - releases
 ===================
 
-Reporting bugs: the release number is in the screen title ("WARP HUB 0.37")
+Reporting bugs: the release number is in the screen title ("WARP HUB 0.38")
 and in the Shell: Version SYS:WarpApps/WarpHub. Describe what
 happened and give the release number:
 https://github.com/cizar-szymon/Amiga_WarpHub/issues
+
+
+0.38 (2.01.2027, beta release)
+------------------------------
+- A game may need newer software of the Warp card. WARP HUB reads its version
+  from the card: when it is too old, the tile is dimmed, the page of the game
+  says which version is needed and which one this Amiga has, and the game can
+  be neither installed nor updated. The installed version still works.
 
 
 0.37 (29.12.2026, beta release)

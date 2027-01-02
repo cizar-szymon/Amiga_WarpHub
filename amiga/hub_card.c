@@ -14,6 +14,7 @@
 #include <proto/expansion.h>
 #include <inline/macros.h>
 #include <stddef.h>
+#include <stdio.h>
 #include <string.h>
 
 #include "hub_card.h"
@@ -58,6 +59,40 @@ static int name_has(const char *name, const char *what)
   return strstr(s, what) != NULL;
 }
 
+ULONG hub_fw_parse(const char *s)
+{
+  ULONG v;
+  int i;
+  if (s == NULL || s[0] < '1' || s[0] > '9' || s[1] != '.') return 0;
+  v = (ULONG)(s[0] - '0');
+  for (i = 2; i < 5; i++) {
+    if (s[i] < '0' || s[i] > '9') return 0;
+    v = (v << 4) | (ULONG)(s[i] - '0');
+  }
+  return s[5] == 0 ? v : 0;
+}
+
+void hub_fw_text(ULONG fw, char *out, int outlen)
+{
+  if (fw == 0) snprintf(out, outlen, "?");
+  else snprintf(out, outlen, "%lx.%03lx", fw >> 12, fw & 0xFFF);
+}
+
+int hub_fw_old(const HubCard *c, ULONG need)
+{
+  return need != 0 && c->present && c->firmware < need;
+}
+
+/* cswarp.library 30.76 is of the pack 3.076 */
+static ULONG lib_pack(const struct Library *l)
+{
+  ULONG v = l->lib_Version, r = l->lib_Revision;
+  if (v < 10 || v > 99 || r > 99) return 0;
+  return ((v / 10) << 12) | ((v % 10) << 8) | ((r / 10) << 4) | (r % 10);
+}
+
+#define FW_DEVBUILD 0x0900   /* a development build: newer than anything, the library decides */
+
 void hub_card_read(HubCard *c)
 {
   struct Library *ExpansionBase, *cs;
@@ -71,6 +106,7 @@ void hub_card_read(HubCard *c)
     CloseLibrary(ExpansionBase);
   }
   if (!present) return;
+  c->present = 1;
   cs = OpenLibrary((CONST_STRPTR)"cswarp.library", 0);
   if (cs == NULL) return;
   d = (CardDiag *)AllocVec(sizeof(CardDiag), MEMF_PUBLIC | MEMF_CLEAR);
@@ -78,6 +114,8 @@ void hub_card_read(HubCard *c)
     if (cswGetDiagnostic(cs, d) && d->boardName[0]) {
       d->boardName[sizeof(d->boardName) - 1] = 0;
       c->warp = 1;
+      c->firmware = lib_pack(cs);
+      if (d->fmwVer != FW_DEVBUILD && d->fmwVer < c->firmware) c->firmware = d->fmwVer;
       strcpy(c->name, d->boardName);
       c->type = d->warpBoardType;
       if (c->type == WBT_WARP7060 || c->type == WBT_WARP1260X) c->arm = 1;
